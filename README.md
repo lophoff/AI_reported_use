@@ -1,0 +1,95 @@
+# AI use trends: what published surveys say
+
+Four figures on how adults use AI chatbots and generative AI, built only from
+published survey numbers, with a link to each source, the code for each plot,
+and a written record of which questions are treated as comparable.
+
+## Figures
+
+| Figure | What it shows | Code |
+|---|---|---|
+| ![a](out/figures/fig_a_trends.png) (a) | US adults: any use, weekly use, use for politics, use for news, 2023-2026 | `code/02_fig_a_trends.R` |
+| ![b](out/figures/fig_b_purposes.png) (b) | Among US AI users: use for politics, news, work, entertainment | `code/03_fig_b_purposes.R` |
+| ![c](out/figures/fig_c_demographics.png) (c) | US use by age, education, gender and party, any and weekly use | `code/04_fig_c_demographics.R` |
+| ![d](out/figures/fig_d_regions.png) (d) | The US compared with other world regions | `code/05_fig_d_regions.R` |
+
+How to read the lines: a **solid line** joins the same question asked again by
+the same survey; a **dashed line** joins different but comparable questions.
+Triangles are opt-in samples; hollow points are derived from published
+categories or not yet checked against the source.
+
+## Data and comparability
+
+- `data/estimates.csv`: every number collected (about 1,260 rows), one row per
+  published figure, with organization, field dates, population, base, exact
+  question wording, sample type, source link and check status.
+- `data/plot_*.csv`: the rows each figure uses, written by
+  `code/01_build_plot_data.py`. Derived values (sums of published categories,
+  or 1 minus a published "never") are flagged with their formula.
+- `docs/comparability_decisions.md`: every call on which questions count as
+  comparable, region coding, what was left out, and why.
+
+## Run
+
+```
+python code/01_build_plot_data.py
+Rscript code/02_fig_a_trends.R
+Rscript code/03_fig_b_purposes.R
+Rscript code/04_fig_c_demographics.R
+Rscript code/05_fig_d_regions.R
+```
+
+Python 3.9+ with pandas. R 4.5.2+ with dplyr, ggplot2, ggrepel, patchwork,
+readr and scales. Run from the repository root.
+
+## Sources used in the figures
+
+All sources are public. No microdata are used. "Checked" says whether every
+number taken from that source was matched against the source itself.
+
+| Source | Field year | Sample | Figure | Checked | Link |
+|---|---|---|---|---|---|
+| AP-NORC / UChicago Harris | 2023 | prob | a | yes | [link](https://apnorc.org/wp-content/uploads/2023/11/Harris-AI-Poll-Topline-FINAL-10.30.pdf) |
+| Brookings Institution (NORC AmeriSpeak) | 2025 | prob | a | yes | [link](https://brookings.edu/articles/how-are-americans-using-ai-evidence-from-a-nationwide-survey/) |
+| Elon University, Imagining the Digital Future | 2024 | prob | a | yes | [link](https://imaginingthedigitalfuture.org/reports-and-publications/ai-politics-24/news-release-ai-politics-24/) |
+| Elon University, Imagining the Digital Future | 2025 | prob | a, b, c | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2025/03/ITDF-LLM-User-Report-3-12-25.pdf) |
+| Elon University, Imagining the Digital Future | 2026 | prob | a, b | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-Resilience-topline-methodology.pdf) |
+| Elon University, Imagining the Digital Future | 2026 | prob | c | no | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-resilience-report-9-15-26.pdf) |
+| Epoch AI / Ipsos | 2026 | prob | a | yes | [link](https://www.ipsos.com/en-us/half-americans-report-using-ai-services-information-and-productivity-leading-use-cases) |
+| Epoch AI / Ipsos | 2026 | prob | a, c | yes | [link](https://epoch.ai/data/polling/polling_on_ai_usage_oct_2026.csv) |
+| Gallup World Poll (with Microsoft) | 2026 | prob | a, d | yes | [link](https://news.gallup.com/poll/714593/ai-optimism-globally-widespread-despite-uneven-use.aspx) |
+| Google / Ipsos | 2023 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2024-01/Google%20Ipsos%20Multi%20Country%20AI%20Survey%20Topline%2001%2011%202024.pdf) |
+| Google / Ipsos | 2024 | opt-in, prob | a, b, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2025-01/Google%20Ipsos%20Multi%20Country%20AI%20Study%20Topline%20for%202025%20.pdf) |
+| Google / Ipsos | 2025 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2026-01/Google%20Ipsos%20Our%20Life%20With%20AI%202025%20Topline.pdf) |
+| Menlo Ventures / Morning Consult | 2025 | opt-in | a | yes | [link](https://menlovc.com/perspective/2025-the-state-of-consumer-ai/) |
+| Menlo Ventures / Morning Consult | 2026 | opt-in | a | yes | [link](https://www.menlovc.com/perspective/2026-the-state-of-consumer-ai/) |
+| Mernyk et al. (preprint) | 2025 | opt-in | a | no | [link](https://osf.io/preprints/psyarxiv/whsm8_v1) |
+| NCoC / The Carter Center | 2026 | prob | a | yes | [link](https://ncoc.org/ai-midterms-report/) |
+| NY Fed Survey of Consumer Expectations | 2024 | mixed | a, b | yes | [link](https://libertystreeteconomics.newyorkfed.org/2024/10/exposure-to-generative-ai-and-expectations-about-inequality/) |
+| Pew Research Center | 2023 | prob | a | yes | [link](https://www.pewresearch.org/short-reads/2023/05/24/a-majority-of-americans-have-heard-of-chatgpt-but-few-have-tried-it-themselves) |
+| Pew Research Center | 2023, 2024, 2025 | prob | c | yes | [link](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-appendix-detailed-chart-and-tables) |
+| Pew Research Center | 2023, 2025 | prob | a | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/SR_25.06.24_chat-gpt_topline.pdf) |
+| Pew Research Center | 2024 | prob | a | yes | [link](https://www.pewresearch.org/wp-content/uploads/2024/03/SR_24.03.26_chat-bot_topline.pdf) |
+| Pew Research Center | 2024 | prob | c | yes | [link](https://www.pewresearch.org/internet/2026/06/17/the-gender-gap-in-ai) |
+| Pew Research Center | 2024, 2026 | prob | a, b | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_TOPLINE.pdf) |
+| Pew Research Center | 2025 | prob | c | yes | [link](https://www.pewresearch.org/short-reads/2025/06/25/34-of-us-adults-have-used-chatgpt-about-double-the-share-in-2023) |
+| Pew Research Center | 2025, 2026 | prob | a | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/PJ_26.12.07_search-news_topline.pdf) |
+| Pew Research Center | 2026 | prob | a | yes | [link](https://www.pewresearch.org/short-reads/2026/10/23/few-americans-say-they-are-asking-ai-chatbots-for-2026-election-information) |
+| Pew Research Center | 2026 | prob | b | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/SR_26.10.21_chatbots_election_AI-and-elections-topline.pdf) |
+| Pew Research Center | 2026 | prob | c | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_REPORT.pdf) |
+| Polarization Research Lab / YouGov | 2026 | opt-in | a | yes | [link](https://americaspoliticalpulse.com/report/trust-llms-and-the-ballot-box-americans-views-on-ai-and-elections) |
+| Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREALL) |
+| Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWNONWO) |
+| Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | no | [link](https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2025-10/Gen_AI_and_News_Report_2025.pdf) |
+| Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society) |
+| Reuters Institute (YouGov fieldwork) | 2025 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | no | [link](https://www.niemanlab.org/2026/11/ai-is-becoming-an-information-gateway-audiences-still-dont-want-it-making-their-news/) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a, d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://statista.com/chart/36329/share-of-respondents-who-consume-news-via-ai-chatbots/) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) |
+| Verasight | 2025 | mixed | a | yes | [link](https://data.verasight.io/ai/few-americans-use-large-language-models-to-get-political-information) |
+| Verasight | 2026 | mixed | a | yes | [link](https://data.verasight.io/ai/adults-views-on-ai-in-elections) |
+
+The full list of sources collected, including ones not plotted, is in the
+`source_url` column of `data/estimates.csv`.

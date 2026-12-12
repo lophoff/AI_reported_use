@@ -1,0 +1,124 @@
+row_id,org,series_id,plot_date,estimate,sample_type,status,country,subgroup_var,subgroup_level,base,derived,derivation,panel,region,wave_year,balanced,family,label
+xn_002,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.38,opt-in,verified,AUS,overall,all,all,False,,1,Canada & Oceania,2023,True,1,AUS
+xn_003,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.3,opt-in,verified,BEL,overall,all,all,False,,1,Europe,2023,True,1,BEL
+xn_004,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.28,opt-in,verified,FRA,overall,all,all,False,,1,Europe,2023,True,1,FRA
+xn_005,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.34,opt-in,verified,DEU,overall,all,all,False,,1,Europe,2023,True,1,DEU
+xn_006,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.21,opt-in,verified,JPN,overall,all,all,False,,1,Asia,2023,True,1,JPN
+xn_007,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.35,opt-in,verified,NLD,overall,all,all,False,,1,Europe,2023,False,1,NLD
+xn_008,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.49,opt-in,verified,SGP,overall,all,all,False,,1,Asia,2023,True,1,SGP
+xn_009,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.35,opt-in,verified,ESP,overall,all,all,False,,1,Europe,2023,True,1,ESP
+xn_010,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.34,opt-in,verified,SWE,overall,all,all,False,,1,Europe,2023,False,1,SWE
+xn_011,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.34,opt-in,verified,GBR,overall,all,all,False,,1,Europe,2023,True,1,GBR
+xn_012,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.2,prob,verified,USA,overall,all,all,False,,1,United States,2023,True,1,USA
+xn_013,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.46,opt-in,verified,BRA,overall,all,all,False,,1,Latin America,2023,True,1,BRA
+xn_014,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.6,opt-in,verified,IND,overall,all,all,False,,1,Asia,2023,True,1,IND
+xn_015,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.36,opt-in,verified,MEX,overall,all,all,False,,1,Latin America,2023,True,1,MEX
+xn_016,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.39,opt-in,verified,POL,overall,all,all,False,,1,Europe,2023,True,1,POL
+xn_017,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.45,opt-in,verified,ZAF,overall,all,all,False,,1,Sub-Saharan Africa,2023,True,1,ZAF
+xn_018,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.62,opt-in,verified,ARE,overall,all,all,False,,1,Middle East & N. Africa,2023,True,1,ARE
+xn_024,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.29,prob,verified,USA,overall,all,all,False,,1,United States,2024,True,1,USA
+xn_025,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.41,opt-in,verified,CAN,overall,all,all,False,,1,Canada & Oceania,2024,False,1,CAN
+xn_026,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.44,opt-in,verified,BEL,overall,all,all,False,,1,Europe,2024,True,1,BEL
+xn_027,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.35,opt-in,verified,FRA,overall,all,all,False,,1,Europe,2024,True,1,FRA
+xn_028,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.45,opt-in,verified,DEU,overall,all,all,False,,1,Europe,2024,True,1,DEU
+xn_029,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.42,opt-in,verified,NLD,overall,all,all,False,,1,Europe,2024,False,1,NLD
+xn_030,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.41,opt-in,verified,POL,overall,all,all,False,,1,Europe,2024,True,1,POL
+xn_031,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.45,opt-in,verified,ESP,overall,all,all,False,,1,Europe,2024,True,1,ESP
+xn_032,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.43,opt-in,verified,ITA,overall,all,all,False,,1,Europe,2024,False,1,ITA
+xn_033,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.41,opt-in,verified,GBR,overall,all,all,False,,1,Europe,2024,True,1,GBR
+xn_034,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.49,opt-in,verified,AUS,overall,all,all,False,,1,Canada & Oceania,2024,True,1,AUS
+xn_035,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.69,opt-in,verified,IND,overall,all,all,False,,1,Asia,2024,True,1,IND
+xn_036,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.28,opt-in,verified,JPN,overall,all,all,False,,1,Asia,2024,True,1,JPN
+xn_037,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.59,opt-in,verified,SGP,overall,all,all,False,,1,Asia,2024,True,1,SGP
+xn_038,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.55,opt-in,verified,KOR,overall,all,all,False,,1,Asia,2024,False,1,KOR
+xn_039,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.54,opt-in,verified,BRA,overall,all,all,False,,1,Latin America,2024,True,1,BRA
+xn_040,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.53,opt-in,verified,CHL,overall,all,all,False,,1,Latin America,2024,False,1,CHL
+xn_041,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.43,opt-in,verified,MEX,overall,all,all,False,,1,Latin America,2024,True,1,MEX
+xn_042,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.7,opt-in,verified,NGA,overall,all,all,False,,1,Sub-Saharan Africa,2024,False,1,NGA
+xn_043,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.55,opt-in,verified,ZAF,overall,all,all,False,,1,Sub-Saharan Africa,2024,True,1,ZAF
+xn_044,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.71,opt-in,verified,ARE,overall,all,all,False,,1,Middle East & N. Africa,2024,True,1,ARE
+xn_136,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.4,prob,verified,USA,overall,all,all,False,,1,United States,2025,True,1,USA
+xn_138,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.52,opt-in,verified,CAN,overall,all,all,False,,1,Canada & Oceania,2025,False,1,CAN
+xn_140,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.56,opt-in,verified,BEL,overall,all,all,False,,1,Europe,2025,True,1,BEL
+xn_142,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.51,opt-in,verified,FRA,overall,all,all,False,,1,Europe,2025,True,1,FRA
+xn_144,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.47,opt-in,verified,DEU,overall,all,all,False,,1,Europe,2025,True,1,DEU
+xn_146,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.62,opt-in,verified,POL,overall,all,all,False,,1,Europe,2025,True,1,POL
+xn_148,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.64,opt-in,verified,ESP,overall,all,all,False,,1,Europe,2025,True,1,ESP
+xn_150,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.59,opt-in,verified,ITA,overall,all,all,False,,1,Europe,2025,False,1,ITA
+xn_152,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.56,opt-in,verified,GBR,overall,all,all,False,,1,Europe,2025,True,1,GBR
+xn_154,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.62,opt-in,verified,IRL,overall,all,all,False,,1,Europe,2025,False,1,IRL
+xn_156,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.56,opt-in,verified,AUS,overall,all,all,False,,1,Canada & Oceania,2025,True,1,AUS
+xn_158,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.83,opt-in,verified,IND,overall,all,all,False,,1,Asia,2025,True,1,IND
+xn_160,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.42,opt-in,verified,JPN,overall,all,all,False,,1,Asia,2025,True,1,JPN
+xn_162,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.71,opt-in,verified,SGP,overall,all,all,False,,1,Asia,2025,True,1,SGP
+xn_164,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.64,opt-in,verified,KOR,overall,all,all,False,,1,Asia,2025,False,1,KOR
+xn_166,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.74,opt-in,verified,BRA,overall,all,all,False,,1,Latin America,2025,True,1,BRA
+xn_168,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.66,opt-in,verified,MEX,overall,all,all,False,,1,Latin America,2025,True,1,MEX
+xn_170,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.84,opt-in,verified,NGA,overall,all,all,False,,1,Sub-Saharan Africa,2025,False,1,NGA
+xn_172,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.7,opt-in,verified,ZAF,overall,all,all,False,,1,Sub-Saharan Africa,2025,True,1,ZAF
+xn_174,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.85,opt-in,verified,ARE,overall,all,all,False,,1,Middle East & N. Africa,2025,True,1,ARE
+xn_176,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.65,opt-in,verified,ARG,overall,all,all,False,,1,Latin America,2025,False,1,ARG
+drv_gallup_weekly_AFG,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.056,prob,derived from verified,AFG,overall,all,all,True,xn_345 + xn_346,2,Asia,2026,False,2,AFG
+drv_gallup_weekly_BGD,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.052,prob,derived from verified,BGD,overall,all,all,True,xn_348 + xn_349,2,Asia,2026,False,2,BGD
+drv_gallup_weekly_BGR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.37,prob,derived from verified,BGR,overall,all,all,True,xn_300 + xn_301,2,Europe,2026,False,2,BGR
+drv_gallup_weekly_BHR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.419,prob,derived from verified,BHR,overall,all,all,True,xn_255 + xn_256,2,Middle East & N. Africa,2026,False,2,BHR
+drv_gallup_weekly_BIH,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.355,prob,derived from verified,BIH,overall,all,all,True,xn_306 + xn_307,2,Europe,2026,False,2,BIH
+drv_gallup_weekly_BRA,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.303,prob,derived from verified,BRA,overall,all,all,True,xn_294 + xn_295,2,Latin America,2026,True,2,BRA
+drv_gallup_weekly_CAN,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.471,prob,derived from verified,CAN,overall,all,all,True,xn_264 + xn_265,2,Canada & Oceania,2026,False,2,CAN
+drv_gallup_weekly_CHN,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.616,prob,derived from verified,CHN,overall,all,all,True,xn_249 + xn_250,2,Asia,2026,False,2,CHN
+drv_gallup_weekly_COL,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.267,prob,derived from verified,COL,overall,all,all,True,xn_312 + xn_313,2,Latin America,2026,False,2,COL
+drv_gallup_weekly_COM,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.066,prob,derived from verified,COM,overall,all,all,True,xn_342 + xn_343,2,Sub-Saharan Africa,2026,False,2,COM
+drv_gallup_weekly_CZE,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.518,prob,derived from verified,CZE,overall,all,all,True,xn_258 + xn_259,2,Europe,2026,False,2,CZE
+drv_gallup_weekly_ECU,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.308,prob,derived from verified,ECU,overall,all,all,True,xn_288 + xn_289,2,Latin America,2026,False,2,ECU
+drv_gallup_weekly_EGY,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.145,prob,derived from verified,EGY,overall,all,all,True,xn_336 + xn_337,2,Middle East & N. Africa,2026,False,2,EGY
+drv_gallup_weekly_GAB,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.263,prob,derived from verified,GAB,overall,all,all,True,xn_309 + xn_310,2,Sub-Saharan Africa,2026,False,2,GAB
+drv_gallup_weekly_GBR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.455,prob,derived from verified,GBR,overall,all,all,True,xn_270 + xn_271,2,Europe,2026,True,2,GBR
+drv_gallup_weekly_GHA,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.205,prob,derived from verified,GHA,overall,all,all,True,xn_321 + xn_322,2,Sub-Saharan Africa,2026,False,2,GHA
+drv_gallup_weekly_IDN,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.208,prob,derived from verified,IDN,overall,all,all,True,xn_330 + xn_331,2,Asia,2026,False,2,IDN
+drv_gallup_weekly_IRL,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.426,prob,derived from verified,IRL,overall,all,all,True,xn_276 + xn_277,2,Europe,2026,False,2,IRL
+drv_gallup_weekly_ISR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.561,prob,derived from verified,ISR,overall,all,all,True,xn_246 + xn_247,2,Middle East & N. Africa,2026,False,2,ISR
+drv_gallup_weekly_KAZ,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.449,prob,derived from verified,KAZ,overall,all,all,True,xn_279 + xn_280,2,Asia,2026,False,2,KAZ
+drv_gallup_weekly_KEN,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.187,prob,derived from verified,KEN,overall,all,all,True,xn_327 + xn_328,2,Sub-Saharan Africa,2026,False,2,KEN
+drv_gallup_weekly_KGZ,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.243,prob,derived from verified,KGZ,overall,all,all,True,xn_315 + xn_316,2,Asia,2026,False,2,KGZ
+drv_gallup_weekly_MAR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.234,prob,derived from verified,MAR,overall,all,all,True,xn_297 + xn_298,2,Middle East & N. Africa,2026,False,2,MAR
+drv_gallup_weekly_MEX,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.178,prob,derived from verified,MEX,overall,all,all,True,xn_333 + xn_334,2,Latin America,2026,True,2,MEX
+drv_gallup_weekly_MLT,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.468,prob,derived from verified,MLT,overall,all,all,True,xn_252 + xn_253,2,Europe,2026,False,2,MLT
+drv_gallup_weekly_MWI,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.022,prob,derived from verified,MWI,overall,all,all,True,xn_351 + xn_352,2,Sub-Saharan Africa,2026,False,2,MWI
+drv_gallup_weekly_NGA,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.15,prob,derived from verified,NGA,overall,all,all,True,xn_339 + xn_340,2,Sub-Saharan Africa,2026,False,2,NGA
+drv_gallup_weekly_NLD,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.498,prob,derived from verified,NLD,overall,all,all,True,xn_261 + xn_262,2,Europe,2026,False,2,NLD
+drv_gallup_weekly_NZL,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.509,prob,derived from verified,NZL,overall,all,all,True,xn_267 + xn_268,2,Canada & Oceania,2026,False,2,NZL
+drv_gallup_weekly_PSE,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.347,prob,derived from verified,PSE,overall,all,all,True,xn_303 + xn_304,2,Middle East & N. Africa,2026,False,2,PSE
+drv_gallup_weekly_RUS,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.374,prob,derived from verified,RUS,overall,all,all,True,xn_285 + xn_286,2,Europe,2026,False,2,RUS
+drv_gallup_weekly_SGP,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.622,prob,derived from verified,SGP,overall,all,all,True,xn_243 + xn_244,2,Asia,2026,True,2,SGP
+drv_gallup_weekly_SVK,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.5,prob,derived from verified,SVK,overall,all,all,True,xn_273 + xn_274,2,Europe,2026,False,2,SVK
+drv_gallup_weekly_UKR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.396,prob,derived from verified,UKR,overall,all,all,True,xn_291 + xn_292,2,Europe,2026,False,2,UKR
+drv_gallup_weekly_USA,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.448,prob,derived from verified,USA,overall,all,all,True,xn_282 + xn_283,2,United States,2026,True,2,USA
+drv_gallup_weekly_VNM,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.328,prob,derived from verified,VNM,overall,all,all,True,xn_324 + xn_325,2,Asia,2026,False,2,VNM
+drv_gallup_weekly_ZAF,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.209,prob,derived from verified,ZAF,overall,all,all,True,xn_318 + xn_319,2,Sub-Saharan Africa,2026,True,2,ZAF
+risj_003,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.18,opt-in,verified,IND,overall,all,all,False,,3,Asia,2025,True,3,IND
+risj_004,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.03,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2025,True,3,GBR
+risj_012,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.14,opt-in,verified,KOR,overall,all,all,False,,3,Asia,2026,False,3,KOR
+risj_013,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.12,opt-in,verified,GRC,overall,all,all,False,,3,Europe,2026,False,3,GRC
+risj_014,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.04,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2026,True,3,GBR
+risj_015,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.13,opt-in,to_verify,BRA,overall,all,all,False,,3,Latin America,2026,True,3,BRA
+risj_016,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.12,opt-in,to_verify,IDN,overall,all,all,False,,3,Asia,2026,False,3,IDN
+risj_017,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.11,opt-in,to_verify,MYS,overall,all,all,False,,3,Asia,2026,False,3,MYS
+risj_018,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.11,opt-in,to_verify,PER,overall,all,all,False,,3,Latin America,2026,False,3,PER
+risj_019,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.1,opt-in,to_verify,CHE,overall,all,all,False,,3,Europe,2026,False,3,CHE
+risj_020,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,BGR,overall,all,all,False,,3,Europe,2026,False,3,BGR
+risj_021,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,JPN,overall,all,all,False,,3,Asia,2026,True,3,JPN
+risj_022,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,AUS,overall,all,all,False,,3,Canada & Oceania,2026,True,3,AUS
+risj_023,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,ARG,overall,all,all,False,,3,Latin America,2026,False,3,ARG
+risj_024,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.08,opt-in,to_verify,ESP,overall,all,all,False,,3,Europe,2026,True,3,ESP
+risj_025,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,SWE,overall,all,all,False,,3,Europe,2026,False,3,SWE
+risj_026,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,BEL,overall,all,all,False,,3,Europe,2026,True,3,BEL
+risj_027,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,TWN,overall,all,all,False,,3,Asia,2026,False,3,TWN
+risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,USA,overall,all,all,False,,3,United States,2026,True,3,USA
+risj_029,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,ITA,overall,all,all,False,,3,Europe,2026,False,3,ITA
+risj_030,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,DEU,overall,all,all,False,,3,Europe,2026,True,3,DEU
+risj_031,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,DNK,overall,all,all,False,,3,Europe,2026,False,3,DNK
+risj_032,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.14,opt-in,to_verify,TUR,overall,all,all,False,,3,Europe,2026,False,3,TUR
+risj_033,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,HUN,overall,all,all,False,,3,Europe,2026,False,3,HUN
+risj_034,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,HRV,overall,all,all,False,,3,Europe,2026,False,3,HRV
+risj_035,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FIN,overall,all,all,False,,3,Europe,2026,False,3,FIN
+risj_036,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FRA,overall,all,all,False,,3,Europe,2026,True,3,FRA
