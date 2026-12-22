@@ -20,7 +20,7 @@ drawn as a hollow point.
 
 **D-03. Status.** `verified` = value read from the source page or file.
 `to_verify` = taken from a chart read by a tool, a secondary write-up, or
-Lucas's source sheet, and not yet matched to the source. Plotted as hollow
+an earlier source list, and not yet matched to the source. Plotted as hollow
 points.
 
 **D-04. Plot date.** Field end date where printed. Where only a field window
@@ -30,7 +30,11 @@ SCE, HTOPS). Where only a publication date is known, the publication date.
 **D-05. Sample type.** `prob` = probability panel or probability-based sample;
 `opt-in` = non-probability online panel with quotas and weights; `mixed` =
 probability recruitment topped up with non-probability sample (Verasight,
-NY Fed SCE). Opt-in points are triangles.
+NY Fed SCE). Opt-in points are triangles in figures (a) and (b); in figure (c)
+the shape shows the survey. Rutgers NAIOM and CHIP50 (PureSpectrum panels) and
+the University of South Carolina tracker (Qualtrics, then Dynata panels) are
+coded opt-in. The first South Carolina reports call their sample
+probability-based, but the respondents come from online panels. **[check]**
 
 **D-06. "AI" versus "AI chatbots / genAI".** In figure (a), items that ask
 about "AI" or "AI tools" in general (no chatbot examples, or AI products of any
@@ -47,19 +51,24 @@ comparable questions, joined in date order. Different families are never
 joined. A dashed line that zigzags shows the gap between wordings, not a
 change over time.
 
-**D-a2. Any use: three families.**
+**D-a2. Any use: five families** (plus RPS, D-a4).
 - *ChatGPT, ever or past year:* Pew ChatGPT any purpose (Mar 2023), Pew "ever
   used ChatGPT" (2023, 2024, 2025, solid), Pew 2026 ChatGPT in its list of
   chatbots "do you ever use" (44%; Pew plots it as the continuation but the
   wording changed), PRL/YouGov ChatGPT in the past 12 months (42%, opt-in).
-- *Any AI chatbot or genAI tool, ever / past year / current:* AP-NORC (Oct
-  2023), NY Fed SCE genAI ever (Feb 2024, 31%, mixed sample), Elon (Apr 2024),
-  Pew (Aug 2024), Elon (Jan 2025), Brookings/NORC "currently use genAI" for any
-  personal purpose (Jun 2025, 57%), Google/Ipsos US (2023, 2024, 2025 genAI
-  item), Pew (Feb 2026), PRL/YouGov any of nine listed chatbots and assistants
-  in the past 12 months (66% = 1 - 34% "none of the above", derived; the 66%
-  in `01_survey`). **[check]** Levels still differ by survey at the same date
-  (Google/Ipsos 40% vs Brookings 57% vs PRL 66%), so this line still zigzags.
+- *Any AI chatbot or genAI tool, probability or mixed samples (ever / past year
+  / current):* AP-NORC (Oct 2023), USC Understanding America Study (Sep-Oct
+  2023 and Apr-Jul 2024, 17.8% then 23.6%, solid), NY Fed SCE genAI ever (Feb
+  2024, 31%, mixed sample), Elon (Apr 2024), Pew (Aug 2024), Elon (Jan 2025),
+  Poynter/Minnesota (Mar 2025, 44%, derived), Brookings/NORC "currently use
+  genAI" for any personal purpose (Jun 2025, 57%), Google/Ipsos US (2023, 2024,
+  2025 genAI item), Pew (Feb 2026). Levels still differ by survey at the same
+  date (Google/Ipsos 40% vs Brookings 57%), so this line still zigzags.
+- *Any AI chatbot or genAI tool, opt-in samples:* Rutgers NAIOM (Oct-Nov 2024,
+  Jul-Aug 2025, Jul-Aug 2026; 50%, 62%, 72%, solid), CHIP50 (Apr-Jun 2025, 50%),
+  PRL/YouGov any of nine listed chatbots and assistants in the past 12 months
+  (66% = 1 - 34% "none of the above", derived; the 66% in `01_survey`).
+- *Any AI chatbot or virtual companion:* NCHS (Feb-Mar 2026, 34.5%). See D-a8.
 - *Any AI at all (broad wording):* Google/Ipsos 2025 "any AI tool or
   application" (54%), Menlo Ventures / Morning Consult "used AI in the past 6
   months" (2025 61%, 2026 64%, opt-in, solid; wording not printed), Gallup World
@@ -72,34 +81,44 @@ volunteered and DK/NA is 4-11%, so 1 - never is not a clean any-use rate);
 Census HTOPS Jun 2025 (household measure, secondary source, not checked);
 Gallup/Telescope Dec 2024 (past 7 days, any AI-enabled product); AP-NORC Oct
 2026 "used or plan to use" (mixes plans with use). PRL/YouGov field dates are
-not printed on the report page; 2026-03-01 is the placeholder from Lucas's
-source sheet. **[check]**
+not printed on the report page; 2026-03-01 is a placeholder. **[check]**
 
 **D-a4. RPS (Real-Time Population Survey).** Opt-in, ages 18-64, includes work
 use. Its own family, never joined to the probability family.
 
-**D-a5. Weekly family (probability samples).** Elon Jan 2025 weekly-or-more
-(derived from the frequency categories printed in its release), Pew Feb 2026
-weekly-or-more (derived), Ipsos/Epoch Mar 2026 past week (50%), Elon May 2026
-past week (65%), Ipsos/Epoch Oct 2026 personal use in the past 7 days (derived
-as 1 minus "no personal use"; work-only use counts as no use here). RISJ
-weekly genAI use (US, opt-in; 31%, 36%, 49%) and RPS non-work use last week
-(opt-in, 18-64) are separate families. Gallup World Poll US weekly-or-more
-(44.8%) is left out of the weekly panel: it asks about AI in general, and the
-weekly panel has no broad-wording family yet (the any-use panel does, D-a2);
-it appears in figure (d). **[check]** "Weekly or more" and "in the past week"
-are treated as the same family.
+**D-a5. Weekly family (probability or mixed samples).** NY Fed SCE Feb 2024 at
+least once a week (13.7%, mixed sample, as reweighted to individuals by
+Loschiavo et al.; the same survey as the 31% any-use point, which uses the NY
+Fed's own weights), Elon Jan 2025 weekly-or-more (derived from the frequency
+categories printed in its release), Poynter/Minnesota Mar 2025 daily or weekly
+(19%, derived), Pew Feb 2026 weekly-or-more (derived), Ipsos/Epoch Mar 2026
+past week (50%), Elon May 2026 past week (65%), Ipsos/Epoch Oct 2026 personal
+use in the past 7 days (derived as 1 minus "no personal use"; work-only use
+counts as no use here). RISJ weekly genAI use (US, opt-in; 31%, 36%, 49%) and
+RPS non-work use last week (opt-in, 18-64) are separate families. Gallup World
+Poll US weekly-or-more (44.8%) is left out of the weekly panel: it asks about
+AI in general, and the weekly panel has no broad-wording family yet (the
+any-use panel does, D-a2); it appears in figure (d). **[check]** "Weekly or
+more" and "in the past week" are treated as the same family.
 
-**D-a6. Politics.** Two families. (1) "Use AI to learn about politics, any
-frequency": Verasight Sep 2025 (47%, derived as 1 minus "never"), Verasight
-Mar 2026 (44%, derived as 1 minus "never use chatbots for this" in a reasons
-item; different wording), PRL/YouGov Mar 2026 (39%, opt-in, at least rarely).
-Verasight Sep 2025 weekly-or-more (24%, derived) stands alone. (2) "Election,
-candidate or ballot information": Pew Feb 2024 (2%, ChatGPT for 2024 election
-information), Mernyk et al. (13.9%, ever used a chatbot to learn about the
-ballot, opt-in), NCoC Oct 2026 (14% then 25%, learning about candidates, two
-waves, solid), Pew Oct 2026 (8%, chatbots for 2026 election information).
-**[check]** Whether the two families should be one.
+**D-a6. Politics.** Four families and one single point. (1) "Use AI to learn
+about politics, any frequency": Verasight Sep 2025 (47%, derived as 1 minus
+"never"), Verasight Mar 2026 (44%, derived as 1 minus "never use chatbots for
+this" in a reasons item; different wording), PRL/YouGov Mar 2026 (39%, opt-in,
+at least rarely). Verasight Sep 2025 weekly-or-more (24%, derived) stands
+alone. (2) "Election, candidate or ballot information": Pew Feb 2024 (2%,
+ChatGPT for 2024 election information), Mernyk et al. (13.9%, ever used a
+chatbot to learn about the ballot, opt-in), NCoC Oct 2026 (14% then 25%,
+learning about candidates, two waves, solid), Pew Oct 2026 (8%, chatbots for
+2026 election information). (3) "Politics, weekly or more (opt-in)": University
+of South Carolina, Nov 2024 (35%) and Nov 2026 (36%). The question is the same,
+but the panel provider changed from Qualtrics to Dynata and the report asks for
+caution across that change, so the two waves are joined by a dashed line, not a
+solid one. The item also covers "matters of public interest", which is broader
+than Verasight's. (4) "Politics, picked from a topic list (opt-in)": Rutgers
+NAIOM, any time (19% in 2025 and 2026, solid). Ticking politics in a list of
+topics is a different format from a question about how often, so it is not
+joined to family (1). **[check]** Whether these families should be fewer.
 
 **D-a7. News.** Pew news-platform item, any frequency (25% Aug 2025, 35% Aug
 2026, derived as 1 minus "never"; the stricter often/sometimes net is 9% and
@@ -107,15 +126,31 @@ waves, solid), Pew Oct 2026 (8%, chatbots for 2026 election information).
 purpose list "ever used a chatbot to get news" (13%) is a different question
 and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; the
 2024-25 values re-stated in the 2025 report and not yet checked) and DNR 2026
-US (6%) form an opt-in past-week family. PRL/YouGov "AI for news in a typical
-week" (46%, any frequency including less than once a week) stands alone.
-**[check]** The RISJ 2024 report printed 10% for the US under its own coding;
-the 2025 report re-states 2024 as 8%. The re-stated value is used.
+US (6%) form an opt-in past-week family, with the University of South Carolina
+item on chatbots for news in the past week (Nov 2026, 14%). PRL/YouGov "AI for
+news in a typical week" (46%, any frequency including less than once a week)
+stands alone. **[check]** The RISJ 2024 report printed 10% for the US under its
+own coding; the 2025 report re-states 2024 as 8%. The re-stated value is used.
+
+**D-a8. Sample type and the chatbot family.** The chatbot family is split into
+probability or mixed samples and opt-in samples, as the weekly panel already
+is. On one shared line, each step would mix a change over time with a change of
+sample type. The gap between the two is not constant: in early 2025 they
+overlap (opt-in 50%, probability 44% to 57%), and in 2026 the opt-in surveys
+are higher (66% and 72%, against 49% for Pew). PRL/YouGov is in the opt-in
+family. NCHS asks "have you ever used an AI chatbot or companion" after
+describing tools that "talk to people", with Wysa and Replika next to ChatGPT
+as examples. That is a different idea from the other items, so it stands alone.
+It is 14 points below Pew's chatbot item from about the same time (49%); the
+wording may explain part of that, but no source tests it. **[check]** Rutgers'
+any-use share counts the same five tools in every wave; its earlier reports
+print 53% (2024) and 68% (2025) on wider tool lists.
 
 ## Figure (b): purposes among users
 
 **D-b1. Base.** Every point is a share of AI users, not of all adults. Color
-shows the base: ever users or past-week users (Elon 2026). Pew 2026 and
+shows the base: ever users, past-week users (Elon 2026) or ChatGPT users only
+(Rutgers NAIOM 2024: politics 29%, entertainment 42%, opt-in). Pew 2026 and
 Google/Ipsos 2024 work items are asked of employed users only (marked in the
 label).
 
@@ -130,20 +165,26 @@ no source prints it.
 ## Figure (c): demographics
 
 **D-c1. Lines join only within one organization.** Pew ChatGPT 2023-25 (solid)
-then Pew AI chatbots 2026 (dashed). Elon and Ipsos/Epoch are not joined to Pew,
-because their levels differ too much by wording.
+then Pew AI chatbots 2026 (dashed). Rutgers NAIOM 2024-26 and USC 2023-24 repeat
+one question each (solid). No survey is joined to another, because their levels
+differ too much by wording and sample.
 
 **D-c2. Group harmonization.** Age 18-29, 30-49, 50-64, 65+; Ipsos/Epoch's
 30-44, 45-59 and 60+ are plotted with the nearest band (noted on the figure).
 Education: high school or less, some college, college+; Pew 2025's bachelor's
 only (51%) stands for college+, and its postgraduate value (52%) is dropped;
 Ipsos/Epoch's "high school" stands for high school or less and its "less than
-high school" is dropped. **[check]** Party: Pew counts leaners, Elon does not;
-independents dropped.
+high school" is dropped. The same rules apply to the academic surveys: Rutgers'
+18-24, 25-44 and 45-64 and Poynter's 30-44, 45-59 and 60+ go with the nearest
+band; their "high school graduate" stands for high school or less, and their
+bachelor's-level group for college+ (less than high school and postgraduate are
+dropped). USC's age groups are not plotted, because it prints 30-39 and 40-49
+apart; they are in `data/estimates.csv`. **[check]** Party: Pew and USC count
+leaners, Elon does not, Rutgers does not say; independents dropped.
 
-**D-c3. Weekly row.** Only 2026 cross-sections exist (Elon May 2026, its
-breakdowns not yet checked; Ipsos/Epoch Oct 2026, derived). No weekly trend by
-group can be drawn yet.
+**D-c3. Weekly row.** Three cross-sections exist (Poynter/Minnesota Mar 2025;
+Elon May 2026, its breakdowns not yet checked; Ipsos/Epoch Oct 2026, derived).
+No survey repeats a weekly item by group, so no weekly trend is drawn.
 
 ## Figure (d): US vs regions
 

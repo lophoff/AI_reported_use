@@ -107,16 +107,18 @@ def manual(row_id, parent, value, how, **labels):
 # series_id : exact repeats of one question by one org on one base; joined
 #             by a SOLID line (D-a1)
 # label     : short source label printed next to points
-FAM_WK = "Weekly or past week (probability samples)"
+FAM_WK = "Weekly or past week (probability or mixed samples)"
 a = []
 
 #--- Any use (D-a2, D-a3, D-a8)
-# Three families, so ChatGPT-only items and broad "any AI" items no longer
-# share a dashed line with chatbot items (the old zigzag). Opt-in surveys sit
-# in the same family as probability ones (as in 01_survey
-# fig_chatbot_use_trends) and are told apart by the triangle shape.
+# ChatGPT-only items and broad "any AI" items do not share a dashed line with
+# chatbot items. Chatbot items are split by sample type, as in the weekly
+# panel: on one shared line, each step would mix a change over time with a
+# change of sample type (D-a8).
 FAM_GPT = "ChatGPT, ever or past year"
-FAM_BOT = "Any AI chatbot or genAI tool, ever / past year / current"
+FAM_BOT = "Any AI chatbot or genAI tool (probability or mixed samples)"
+FAM_BOT_OPT = "Any AI chatbot or genAI tool (opt-in samples)"
+FAM_COMP = "Any AI chatbot or virtual companion, ever (NCHS)"
 FAM_BROAD = "Any AI at all (broad wording)"
 # ChatGPT: Pew 2023-25 repeats (solid), Pew 2026 list item, PRL past year
 a.append(pick(["pew_026"], panel="Any use", family=FAM_GPT, label="Pew"))
@@ -137,7 +139,19 @@ a.append(pick(["xn_012", "xn_024", "xn_136"], panel="Any use", family=FAM_BOT,
 # the past 12 months: any use = 1 - none (derived; 66% in 01_survey)
 a.append(derive(["sheet_005"], -1, "drv_prl_anytool_2026",
                 series_id="prl_tools_past12m_any",
-                panel="Any use", family=FAM_BOT, label="PRL/YouGov"))
+                panel="Any use", family=FAM_BOT_OPT, label="PRL/YouGov"))
+# Academic surveys (D-a8). USC and NAIOM repeat one question (solid lines);
+# NAIOM and CHIP50 are opt-in
+a.append(pick(["uas_001", "uas_002"], panel="Any use", family=FAM_BOT, label="USC"))
+a.append(pick(["naiom_001", "naiom_002", "naiom_003"], panel="Any use", family=FAM_BOT_OPT,
+              label="Rutgers"))
+a.append(pick(["chip_001"], panel="Any use", family=FAM_BOT_OPT, label="CHIP50"))
+# NCHS asks about "an AI chatbot or companion": its own family, no line
+a.append(pick(["nchs_001"], panel="Any use", family=FAM_COMP, label="NCHS"))
+# Poynter/Minnesota prints the full frequency scale but no net: daily +
+# weekly + monthly + once or twice (derived; "don't know" stays out)
+a.append(derive(["umn_001", "umn_002", "umn_003", "umn_004"], 1, "drv_umn_any_2025",
+                series_id="umn_any_use", panel="Any use", family=FAM_BOT, label="Poynter"))
 # Broad "any AI" wording (no chatbot examples, or AI products in general)
 a.append(pick(["xn_135"], panel="Any use", family=FAM_BROAD, label="Google/Ipsos"))
 a.append(pick(["us_375", "us_383"], panel="Any use", family=FAM_BROAD,
@@ -168,6 +182,11 @@ a.append(pick(["us_033"], panel="Weekly use", family=FAM_WK, label="Elon"))
 # past 7 days: take the complement (derived). Personal use only.
 a.append(derive(["us_170"], -1, "drv_epoch_pastweek_oct2026",
                 panel="Weekly use", family=FAM_WK, label="Ipsos/Epoch"))
+# NY Fed SCE Feb 2024, at least once a week (same survey as us_247)
+a.append(pick(["losch_001"], panel="Weekly use", family=FAM_WK, label="NY Fed"))
+# Poynter/Minnesota Mar 2025: daily + weekly (derived)
+a.append(derive(["umn_001", "umn_002"], 1, "drv_umn_weekly_2025",
+                series_id="umn_ai_weekly", panel="Weekly use", family=FAM_WK, label="Poynter"))
 # Reuters Institute GenAI and News, US (opt-in, YouGov): same item each year
 a.append(pick(["risj_061", "risj_062", "risj_100"], panel="Weekly use",
               family="RISJ: weekly genAI use (opt-in)", label="RISJ"))
@@ -187,6 +206,13 @@ a.append(derive(["us_390", "us_391"], 1, "drv_verasight_pol_weekly_2025",
                 series_id="verasight_llm_politics_freq_weeklyplus",
                 panel="Politics use", family="Politics, weekly or more",
                 label="Verasight"))
+# South Carolina: same question in 2024 and 2026, but the panel provider
+# changed, so the two waves are separate series joined by a dashed line
+a.append(pick(["sc_001", "sc_002"], panel="Politics use",
+              family="Politics, weekly or more (opt-in)", label="S. Carolina"))
+# NAIOM: politics picked from a list of topics, any time
+a.append(pick(["naiom_046", "naiom_047"], panel="Politics use",
+              family="Politics, picked from a topic list (opt-in)", label="Rutgers"))
 a.append(pick(["pew_068"], panel="Politics use", family=FAM_ELEC, label="Pew"))
 a.append(pick(["sheet_001"], panel="Politics use", family=FAM_ELEC, label="Mernyk et al."))
 a.append(pick(["us_075", "us_076"], panel="Politics use", family=FAM_ELEC, label="NCoC"))
@@ -211,6 +237,8 @@ a.append(pick(["risj_091", "risj_092", "risj_110"], panel="News use",
               family="News, past week (opt-in)", label="RISJ"))
 a.append(pick(["risj_028"], panel="News use",
               family="News, past week (opt-in)", label="DNR"))
+a.append(pick(["sc_003"], panel="News use",
+              family="News, past week (opt-in)", label="S. Carolina"))
 a.append(pick(["sheet_003"], panel="News use",
               family="News, typical week, any frequency (opt-in)", label="PRL/YouGov"))
 
@@ -224,14 +252,16 @@ b = []
 b.append(pick(["pew_254"], panel="Politics / elections", user_base="Ever users",
               label="Pew: 2026 election info"))
 b.append(pick(["us_031"], panel="Politics / elections", user_base="Ever users",
-              label="Elon: news + political info"))
+              label="Elon: news + politics"))
 b.append(pick(["us_058"], panel="Politics / elections", user_base="Past-week users",
-              label="Elon: news + political info"))
+              label="Elon: news + politics"))
+b.append(pick(["naiom_048"], panel="Politics / elections", user_base="ChatGPT users",
+              label="Rutgers"))
 b.append(pick(["pew_145"], panel="News", user_base="Ever users", label="Pew"))
 b.append(pick(["us_031"], panel="News", user_base="Ever users",
-              label="Elon: news + political info"))
+              label="Elon: news + politics"))
 b.append(pick(["us_058"], panel="News", user_base="Past-week users",
-              label="Elon: news + political info"))
+              label="Elon: news + politics"))
 b.append(pick(["pew_217"], panel="Work", user_base="Ever users", label="Pew (employed)"))
 b.append(pick(["us_030"], panel="Work", user_base="Ever users", label="Elon"))
 b.append(pick(["us_250"], panel="Work", user_base="Ever users", label="NY Fed SCE"))
@@ -241,6 +271,8 @@ b.append(pick(["us_029"], panel="Entertainment", user_base="Ever users", label="
 b.append(pick(["us_057"], panel="Entertainment", user_base="Past-week users", label="Elon"))
 b.append(pick(["us_249"], panel="Entertainment", user_base="Ever users", label="NY Fed SCE"))
 b.append(pick(["xn_046"], panel="Entertainment", user_base="Ever users", label="Google/Ipsos"))
+b.append(pick(["naiom_049"], panel="Entertainment", user_base="ChatGPT users",
+              label="Rutgers"))
 fig_b = pd.concat(b, ignore_index=True)
 
 # -------------------------------------------------------------------------
@@ -251,9 +283,11 @@ fig_b = pd.concat(b, ignore_index=True)
 #    `level_note` and drawn as hollow points (D-c2)
 LEVEL = {
     "age": {"18-29": "18-29", "30-49": "30-49", "50-64": "50-64", "65+": "65+",
-            "30-44": "30-49", "45-59": "50-64", "60+": "65+"},
+            "30-44": "30-49", "45-59": "50-64", "60+": "65+",
+            "18-24": "18-29", "25-44": "30-49", "45-64": "50-64"},
     "education": {"High school or less": "HS or less", "HS or less": "HS or less",
-                  "High school": "HS or less", "Some college": "Some college",
+                  "High school": "HS or less", "High school graduate": "HS or less",
+                  "HS graduate or equivalent": "HS or less", "Some college": "Some college",
                   "College degree": "College+", "College +": "College+",
                   "College+": "College+", "Bachelor+": "College+",
                   "Bachelor's degree only": "College+"},
@@ -268,20 +302,44 @@ NOTE = {("epoch_ipsos_oct2026_no_personal_use_7d", "30-44"): "age band 30-44",
             "high school only (less than HS shown apart by source, dropped)",
         ("pew_chatgpt_ever", "Bachelor's degree only"):
             "bachelor's only (postgraduate 52% shown apart by source, dropped)"}
+for band in ("18-24", "25-44", "45-64"):
+    NOTE[("naiom_any5_ever", band)] = f"age band {band}"
+NOTE[("naiom_any5_ever", "High school graduate")] = \
+    "high school only (less than HS shown apart by source, dropped)"
+NOTE[("naiom_any5_ever", "College degree")] = \
+    "college degree only (graduate degree shown apart by source, dropped)"
+for ser in ("umn_any_use", "umn_ai_weekly"):
+    for band in ("30-44", "45-59", "60+"):
+        NOTE[(ser, band)] = f"age band {band}"
+    NOTE[(ser, "HS graduate or equivalent")] = \
+        "high school only (less than HS shown apart by source, dropped)"
+    NOTE[(ser, "Bachelor's degree only")] = \
+        "bachelor's only (postgraduate shown apart by source, dropped)"
 
 ANY_SERIES = ["pew_chatgpt_ever", "pew_chatbot_ever_2024", "elon_llm_use_2025",
-              "pew_chatbot_use_2026"]
-WK_SERIES = ["elon_llm_pastweek_2026"]
+              "pew_chatbot_use_2026", "naiom_any5_ever", "uas_llm_ever"]
+WK_SERIES = ["elon_llm_pastweek_2026", "umn_ai_weekly"]
 c_rows = EST[(EST["country"] == "USA") & (EST["base"] == "all")
              & (EST["series_id"].isin(ANY_SERIES + WK_SERIES))
              & (EST["subgroup_var"].isin(LEVEL.keys()))]
+#--- USC prints 30-39 and 40-49 apart, so its age groups do not fit the four
+#    bands and stay out of the figure (D-c2)
+c_rows = c_rows[~((c_rows["series_id"] == "uas_llm_ever") & (c_rows["subgroup_var"] == "age"))]
 c = pick(c_rows.index)
 c["use"] = c["series_id"].map(lambda x: "Weekly use" if x in WK_SERIES else "Any use")
 ep = EST[(EST["series_id"] == "epoch_ipsos_oct2026_no_personal_use_7d")
          & (EST["subgroup_var"].isin(LEVEL.keys()))]
 c_ep = pd.concat([derive([rid], -1, "drv_" + rid, use="Weekly use") for rid in ep.index],
                  ignore_index=True)
-fig_c = pd.concat([c, c_ep], ignore_index=True)
+#--- Poynter/Minnesota prints a weekly net and an occasional-use share per
+#    group; any use is their sum (derived)
+um_wk = EST[EST["series_id"] == "umn_ai_weekly"]
+um_oc = EST[EST["series_id"] == "umn_ai_occasional"].set_index(["subgroup_var", "subgroup_level"])
+c_um = pd.concat([
+    derive([x["row_id"], um_oc.loc[(x["subgroup_var"], x["subgroup_level"]), "row_id"]], 1,
+           "drv_any_" + x["row_id"], series_id="umn_any_use", use="Any use")
+    for _, x in um_wk.iterrows()], ignore_index=True)
+fig_c = pd.concat([c, c_ep, c_um], ignore_index=True)
 fig_c["level"] = [LEVEL[v].get(l) for v, l in zip(fig_c["subgroup_var"], fig_c["subgroup_level"])]
 fig_c["level_note"] = [NOTE.get((s, l), "") for s, l in
                        zip(fig_c["series_id"], fig_c["subgroup_level"])]

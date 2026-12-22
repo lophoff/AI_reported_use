@@ -8,7 +8,7 @@
 # Usage   : Rscript code/02_fig_a_trends.R   # from repo root
 # Notes   : Input data/plot_a_trends.csv (built by 01_build_plot_data.py).
 #           Solid line = same question repeated; dashed = comparable
-#           questions (docs/comparability_decisions.md, D-a1 to D-a7)
+#           questions (docs/comparability_decisions.md, D-a1 to D-a8)
 # -------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------
@@ -43,7 +43,27 @@ PANELS <- base::c(
 )
 
 #--- Colors per family (Dark2, as in the 01_survey figures)
-PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e")
+PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#a6761d")
+
+#--- Starting offsets (days, share) for names that sit in a crowded spot;
+#    ggrepel moves every other name on its own
+LABEL_NUDGE <- dplyr::tribble(
+  ~row_id,                       ~nudge_x, ~nudge_y,
+  "us_268",                          -110,    0.075,
+  "us_001",                            35,   -0.035,
+  "drv_prl_anytool_2026",             -40,    0.045,
+  "naiom_003",                         15,    0.020,
+  "drv_epoch_pastweek_oct2026",        20,   -0.040,
+  "risj_100",                          60,   -0.030,
+  "us_153",                            60,    0.035,
+  "drv_verasight_pol_any_2026",        40,    0.025,
+  "sheet_002",                       -260,    0.012,
+  "sc_002",                           -60,   -0.025,
+  "drv_verasight_pol_weekly_2025",    -20,    0.028,
+  "sheet_001",                        -90,    0.025,
+  "pew_068",                          -50,    0.022,
+  "drv_pew_weekly_2026",               90,   -0.028
+)
 
 # -------------------------------------------------------------------------
 # Plot
@@ -59,6 +79,19 @@ panel_plot <- function(key, label_all = FALSE, wrap = 60) {
   } else {
     last_points(d)
   }
+  #--- Survey names keep clear of the lines (solid and dashed) and points
+  lab <- dplyr::bind_rows(
+    lab,
+    line_obstacles(d, path_cols = base::c("series_id", "family")) |>
+      dplyr::mutate(row_id = "")
+  ) |>
+    dplyr::left_join(LABEL_NUDGE, by = "row_id") |>
+    dplyr::mutate(
+      nudge_x = dplyr::coalesce(nudge_x, 0),
+      nudge_y = dplyr::coalesce(nudge_y, 0),
+      #--- Two lines keep this name inside the narrow weekly panel
+      label   = base::ifelse(row_id == "drv_epoch_pastweek_oct2026", "Ipsos/\nEpoch", label)
+    )
   brk <- if (label_all) "6 months" else "1 year"
   fam <- base::unique(d$family[base::order(d$plot_date)])
   pal <- stats::setNames(PAL[base::seq_along(fam)], fam)
@@ -73,9 +106,18 @@ panel_plot <- function(key, label_all = FALSE, wrap = 60) {
       ggplot2::aes(label = label),
       size          = 2.0,
       fontface      = "bold",
-      min.segment.length = 0.3,
+      lineheight    = 0.9,
+      nudge_x       = lab$nudge_x,
+      nudge_y       = lab$nudge_y,
+      min.segment.length = 0.2,
       segment.size  = 0.2,
-      box.padding   = 0.25,
+      box.padding   = 0.12,
+      point.padding = 0.15,
+      force         = 2,
+      force_pull    = 0.5,
+      max.overlaps  = Inf,
+      max.iter      = 50000,
+      max.time      = 10,
       seed          = 1,
       show.legend   = FALSE
     ) +
@@ -87,7 +129,7 @@ panel_plot <- function(key, label_all = FALSE, wrap = 60) {
     ) +
     ggplot2::scale_y_continuous(
       labels = scales::label_percent(accuracy = 1),
-      limits = base::c(0, 0.70),
+      limits = base::c(0, 0.75),
       breaks = base::seq(0, 0.70, by = 0.10),
       expand = ggplot2::expansion(mult = base::c(0, 0.02))
     ) +

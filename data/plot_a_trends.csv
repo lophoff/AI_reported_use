@@ -5,17 +5,25 @@ pew_002,Pew Research Center,pew_chatgpt_ever,2024-02-11,0.23,prob,verified,USA,o
 pew_003,Pew Research Center,pew_chatgpt_ever,2025-03-02,0.34,prob,verified,USA,overall,all,all,False,,Any use,"ChatGPT, ever or past year",Pew
 pew_111,Pew Research Center,pew_chatgpt_use_2026,2026-02-23,0.44,prob,verified,USA,overall,all,all,False,,Any use,"ChatGPT, ever or past year",Pew
 sheet_004,Polarization Research Lab / YouGov,prl_tools_past12m_chatgpt,2026-03-01,0.42,opt-in,verified,USA,overall,all,all,False,,Any use,"ChatGPT, ever or past year",PRL/YouGov
-us_060,AP-NORC / UChicago Harris,apnorc_ai_tools_ever_chatbot,2023-10-23,0.26,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",AP-NORC
-us_247,Federal Reserve Bank of New York,nyfed_sce_genai_ever_2024,2024-03-17,0.31,mixed,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",NY Fed
-us_001,Elon University Imagining the Digital Future Center,elon_llm_ever_2024,2024-04-21,0.23,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Elon
-pew_069,Pew Research Center,pew_chatbot_ever_2024,2024-08-18,0.33,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Pew
-us_003,Elon University Imagining the Digital Future Center,elon_llm_use_2025,2025-01-23,0.52,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Elon
-us_268,Brookings Institution (NORC AmeriSpeak Omnibus),brookings_genai_personal_any,2025-06-30,0.57,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Brookings
-pew_073,Pew Research Center,pew_chatbot_use_2026,2026-02-23,0.49,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Pew
-xn_012,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.2,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Google/Ipsos
-xn_024,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.29,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Google/Ipsos
-xn_136,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.4,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or genAI tool, ever / past year / current",Google/Ipsos
-drv_prl_anytool_2026,Polarization Research Lab / YouGov,prl_tools_past12m_any,2026-03-01,0.66,opt-in,derived from verified,USA,overall,all,all,True,1 - sheet_005,Any use,"Any AI chatbot or genAI tool, ever / past year / current",PRL/YouGov
+us_060,AP-NORC / UChicago Harris,apnorc_ai_tools_ever_chatbot,2023-10-23,0.26,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),AP-NORC
+us_247,Federal Reserve Bank of New York,nyfed_sce_genai_ever_2024,2024-03-17,0.31,mixed,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),NY Fed
+us_001,Elon University Imagining the Digital Future Center,elon_llm_ever_2024,2024-04-21,0.23,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Elon
+pew_069,Pew Research Center,pew_chatbot_ever_2024,2024-08-18,0.33,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Pew
+us_003,Elon University Imagining the Digital Future Center,elon_llm_use_2025,2025-01-23,0.52,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Elon
+us_268,Brookings Institution (NORC AmeriSpeak Omnibus),brookings_genai_personal_any,2025-06-30,0.57,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Brookings
+pew_073,Pew Research Center,pew_chatbot_use_2026,2026-02-23,0.49,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Pew
+xn_012,Google / Ipsos,googleipsos_ai_app_chatgpt_bard,2023-11-06,0.2,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Google/Ipsos
+xn_024,Google / Ipsos,googleipsos_ai_app_chatgpt_gemini_claude,2024-10-08,0.29,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Google/Ipsos
+xn_136,Google / Ipsos,googleipsos_genai_tools_or_media,2025-10-10,0.4,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Google/Ipsos
+drv_prl_anytool_2026,Polarization Research Lab / YouGov,prl_tools_past12m_any,2026-03-01,0.66,opt-in,derived from verified,USA,overall,all,all,True,1 - sheet_005,Any use,Any AI chatbot or genAI tool (opt-in samples),PRL/YouGov
+uas_001,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.178,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),USC
+uas_002,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.236,prob,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (probability or mixed samples),USC
+naiom_001,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.5,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (opt-in samples),Rutgers
+naiom_002,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.62,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (opt-in samples),Rutgers
+naiom_003,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.72,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (opt-in samples),Rutgers
+chip_001,CHIP50 (Civic Health and Institutions Project),chip50_any6_use,2025-06-05,0.5,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI chatbot or genAI tool (opt-in samples),CHIP50
+nchs_001,"NCHS Rapid Surveys System (Andrew et al., preprint)",nchs_chatbot_companion_ever,2026-03-23,0.345,prob,verified,USA,overall,all,all,False,,Any use,"Any AI chatbot or virtual companion, ever (NCHS)",NCHS
+drv_umn_any_2025,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.44,prob,derived from verified,USA,overall,all,all,True,umn_001 + umn_002 + umn_003 + umn_004,Any use,Any AI chatbot or genAI tool (probability or mixed samples),Poynter
 xn_135,Google / Ipsos,googleipsos_ai_tool_or_app,2025-10-10,0.54,prob,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Google/Ipsos
 us_375,Menlo Ventures / Morning Consult,menlo_ai_6mo,2025-05-16,0.61,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Menlo
 us_383,Menlo Ventures / Morning Consult,menlo_ai_6mo,2026-08-15,0.64,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Menlo
@@ -29,11 +37,13 @@ us_123,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_an
 us_124,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-02-15,0.5756,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 us_125,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-05-16,0.6178,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 us_126,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-08-15,0.6081,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
-drv_pew_weekly_2026,Pew Research Center,pew_chatbot_freq_2026,2026-02-23,0.34,prob,derived from verified,USA,overall,all,all,True,pew_101 + pew_103 + pew_105 + pew_107,Weekly use,Weekly or past week (probability samples),Pew
-drv_elon_weekly_2025,Elon University Imagining the Digital Future Center,elon_llm_use_2025_weekly,2025-01-23,0.27,prob,derived from verified,USA,overall,all,all,True,us_003 notes: 0.05 + 0.07 + 0.05 + 0.10,Weekly use,Weekly or past week (probability samples),Elon
-us_165,Epoch AI / Ipsos,epoch_ipsos_pastweek_any,2026-03-06,0.5,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability samples),Ipsos/Epoch
-us_033,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.65,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability samples),Elon
-drv_epoch_pastweek_oct2026,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.5998,prob,derived from verified,USA,overall,all,all,True,1 - us_170,Weekly use,Weekly or past week (probability samples),Ipsos/Epoch
+drv_pew_weekly_2026,Pew Research Center,pew_chatbot_freq_2026,2026-02-23,0.34,prob,derived from verified,USA,overall,all,all,True,pew_101 + pew_103 + pew_105 + pew_107,Weekly use,Weekly or past week (probability or mixed samples),Pew
+drv_elon_weekly_2025,Elon University Imagining the Digital Future Center,elon_llm_use_2025_weekly,2025-01-23,0.27,prob,derived from verified,USA,overall,all,all,True,us_003 notes: 0.05 + 0.07 + 0.05 + 0.10,Weekly use,Weekly or past week (probability or mixed samples),Elon
+us_165,Epoch AI / Ipsos,epoch_ipsos_pastweek_any,2026-03-06,0.5,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
+us_033,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.65,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),Elon
+drv_epoch_pastweek_oct2026,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.5998,prob,derived from verified,USA,overall,all,all,True,1 - us_170,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
+losch_001,NY Fed Survey of Consumer Expectations (Loschiavo et al.),nyfed_sce_genai_weekly_2024,2024-03-17,0.137,mixed,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),NY Fed
+drv_umn_weekly_2025,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.19,prob,derived from verified,USA,overall,all,all,True,umn_001 + umn_002,Weekly use,Weekly or past week (probability or mixed samples),Poynter
 risj_061,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_any_weekly,2024-04-05,0.31,opt-in,verified,USA,overall,all,all,False,,Weekly use,RISJ: weekly genAI use (opt-in),RISJ
 risj_062,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_any_weekly,2025-06-19,0.36,opt-in,verified,USA,overall,all,all,False,,Weekly use,RISJ: weekly genAI use (opt-in),RISJ
 risj_100,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_any_weekly,2026-09-28,0.49,opt-in,to_verify,USA,overall,all,all,False,,Weekly use,RISJ: weekly genAI use (opt-in),RISJ
@@ -50,8 +60,12 @@ drv_verasight_pol_any_2025,Verasight,verasight_llm_politics_freq,2025-09-29,0.47
 drv_verasight_pol_any_2026,Verasight,verasight_chatbot_politics_reason_never,2026-03-16,0.444,mixed,derived from verified,USA,overall,all,all,True,1 - us_395,Politics use,"Politics, any frequency",Verasight
 sheet_002,Polarization Research Lab / YouGov,prl_ai_understand_politics,2026-03-01,0.39,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, any frequency",PRL/YouGov
 drv_verasight_pol_weekly_2025,Verasight,verasight_llm_politics_freq_weeklyplus,2025-09-29,0.244,mixed,derived from verified,USA,overall,all,all,True,us_390 + us_391,Politics use,"Politics, weekly or more",Verasight
+sc_001,University of South Carolina AI Public Opinion Tracker,sc_politics_weekly_qualtrics,2024-12-02,0.35,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, weekly or more (opt-in)",S. Carolina
+sc_002,University of South Carolina AI Public Opinion Tracker,sc_politics_weekly_dynata,2026-11-17,0.36,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, weekly or more (opt-in)",S. Carolina
+naiom_046,Rutgers National AI Opinion Monitor (NAIOM),naiom_politics_topic,2025-08-18,0.19,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, picked from a topic list (opt-in)",Rutgers
+naiom_047,Rutgers National AI Opinion Monitor (NAIOM),naiom_politics_topic,2026-08-01,0.19,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, picked from a topic list (opt-in)",Rutgers
 pew_068,Pew Research Center,pew_chatgpt_election2024,2024-02-11,0.02,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Pew
-sheet_001,"Mernyk, Kamphorst, Sivakumar, Bonica & Willer",mernyk_ballot_ai_ever,2025-08-31,0.139,opt-in,to_verify,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Mernyk et al.
+sheet_001,"Mernyk, Kamphorst, Sivakumar, Bonica & Willer",mernyk_ballot_ai_ever,2025-08-31,0.139,opt-in,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Mernyk et al.
 us_075,National Conference on Citizenship / The Carter Center,ncoc_ai_candidates,2026-10-04,0.14,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",NCoC
 us_076,National Conference on Citizenship / The Carter Center,ncoc_ai_candidates,2026-10-18,0.25,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",NCoC
 pew_253,Pew Research Center,pew_chatbot_election2026,2026-10-18,0.08,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Pew
@@ -62,4 +76,5 @@ risj_091,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_g
 risj_092,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_outputs_news_lastweek,2025-06-19,0.09,opt-in,to_verify,USA,overall,all,all,False,,News use,"News, past week (opt-in)",RISJ
 risj_110,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_outputs_news_lastweek,2026-09-28,0.12,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",RISJ
 risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,USA,overall,all,all,False,,News use,"News, past week (opt-in)",DNR
+sc_003,University of South Carolina AI Public Opinion Tracker,sc_news_pastweek,2026-11-17,0.14,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",S. Carolina
 sheet_003,Polarization Research Lab / YouGov,prl_ai_news_typicalweek,2026-03-01,0.46,opt-in,verified,USA,overall,all,all,False,,News use,"News, typical week, any frequency (opt-in)",PRL/YouGov

@@ -79,6 +79,31 @@ mixed_families <- function(df, ...) {
     dplyr::ungroup()
 }
 
+#--- Unlabeled points along every drawn line, added to the label data so that
+#    ggrepel keeps survey names off the lines and off unlabeled points.
+#    `df` holds one panel; `path_cols` are the columns that define one path
+line_obstacles <- function(df, path_cols, step_days = 6) {
+  along <- function(d, ...) {
+    if (base::nrow(d) < 2) return(d[0, ])
+    d    <- d[base::order(d$plot_date), ]
+    segs <- base::lapply(base::seq_len(base::nrow(d) - 1), function(i) {
+      span <- base::abs(base::as.numeric(d$plot_date[i + 1] - d$plot_date[i]))
+      rise <- base::abs(d$estimate[i + 1] - d$estimate[i])
+      n    <- base::max(3, base::ceiling(span / step_days), base::ceiling(rise / 0.01))
+      out  <- d[base::rep(i, n), ]
+      w    <- base::seq(0, 1, length.out = n)
+      out$plot_date <- d$plot_date[i] + w * base::as.numeric(d$plot_date[i + 1] - d$plot_date[i])
+      out$estimate  <- d$estimate[i] + w * (d$estimate[i + 1] - d$estimate[i])
+      out
+    })
+    dplyr::bind_rows(segs)
+  }
+  lines <- base::lapply(path_cols, function(col) {
+    dplyr::bind_rows(base::lapply(base::split(df, df[[col]]), along))
+  })
+  dplyr::bind_rows(df, lines) |> dplyr::mutate(label = "")
+}
+
 #--- Theme additions used by every figure (title/subtitle as in 05_viz)
 fig_theme <- function() {
   grant_theme(base_size = 8) +
