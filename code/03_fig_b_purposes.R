@@ -48,6 +48,15 @@ df <- read_plot_data("plot_b_purposes.csv") |>
 PAL <- base::c("Ever users" = "#1b9e77", "Past-week users" = "#d95f02",
                "ChatGPT users" = "#7570b3")
 
+#--- Survey names keep clear of the dashed lines
+lab <- dplyr::bind_rows(
+  df,
+  dplyr::bind_rows(base::lapply(
+    base::split(mixed_families(df), mixed_families(df)$family),
+    line_obstacles, path_cols = "family"
+  ))
+)
+
 # -------------------------------------------------------------------------
 # Plot
 # -------------------------------------------------------------------------
@@ -58,13 +67,17 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate)) +
   ggplot2::geom_point(ggplot2::aes(color = user_base, shape = point_key),
                       size = 2.0, stroke = 0.6) +
   ggrepel::geom_text_repel(
+    data          = lab,
     ggplot2::aes(label = label, color = user_base),
     size          = 1.9,
     fontface      = "bold",
     min.segment.length = 0.2,
     segment.size  = 0.2,
-    box.padding   = 0.3,
-    point.padding = 0.35,
+    box.padding   = 0.2,
+    point.padding = 0.25,
+    max.overlaps  = Inf,
+    max.iter      = 50000,
+    max.time      = 10,
     seed          = 1,
     show.legend   = FALSE
   ) +

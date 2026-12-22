@@ -82,29 +82,31 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level
                      linewidth = 0.6) +
   ggplot2::geom_point(ggplot2::aes(shape = src_key), size = 1.7, stroke = 0.6) +
   ggrepel::geom_text_repel(
+    #--- Group names sit right of the last point in each panel, clear of the
+    #    lines; colors mean the same group in both rows
     data          = df |>
-      dplyr::filter(source == "Pew") |>
       dplyr::group_by(use, var, level) |>
       dplyr::slice_max(plot_date, n = 1, with_ties = FALSE) |>
-      dplyr::ungroup() |>
-      dplyr::bind_rows(df |> dplyr::filter(source != "Pew", !(use %in% "Any use (ever / currently)"),
-                                           source == "Ipsos/Epoch")),
+      dplyr::ungroup(),
     ggplot2::aes(label = level),
     size          = 1.8,
     fontface      = "bold",
     direction     = "y",
-    nudge_x       = 60,
+    xlim          = base::c(NA, Inf),
+    nudge_x       = 80,
     hjust         = 0,
-    min.segment.length = 0.2,
+    min.segment.length = 0.3,
+    box.padding   = 0.12,
     segment.size  = 0.2,
     seed          = 1,
     show.legend   = FALSE
   ) +
   ggplot2::facet_grid(use ~ var) +
+  ggplot2::coord_cartesian(clip = "off") +
   ggplot2::scale_x_date(
     breaks = base::as.Date(base::c("2023-01-01", "2024-01-01", "2025-01-01", "2026-01-01", "2027-01-01")),
     labels = scales::label_date("%Y"),
-    limits = base::as.Date(base::c("2023-01-01", "2027-03-01"))
+    limits = base::as.Date(base::c("2023-01-01", "2028-05-01"))
   ) +
   ggplot2::scale_y_continuous(
     labels = scales::label_percent(accuracy = 1),
