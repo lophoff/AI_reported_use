@@ -1,10 +1,11 @@
 row_id,org,series_id,plot_date,estimate,sample_type,status,country,subgroup_var,subgroup_level,base,derived,derivation,panel,user_base,label
 pew_254,Pew Research Center,pew_chatbot_election2026,2026-10-18,0.15,prob,verified,USA,overall,all,users_ever,False,,Politics / elections,Ever users,Pew: 2026 election info
-us_031,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2025-01-23,0.34,prob,verified,USA,overall,all,users_ever,False,,Politics / elections,Ever users,Elon: news + political info
-us_058,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2026-05-18,0.31,prob,verified,USA,overall,all,users_weekly,False,,Politics / elections,Past-week users,Elon: news + political info
+us_031,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2025-01-23,0.34,prob,verified,USA,overall,all,users_ever,False,,Politics / elections,Ever users,Elon: news + politics
+us_058,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2026-05-18,0.31,prob,verified,USA,overall,all,users_weekly,False,,Politics / elections,Past-week users,Elon: news + politics
+naiom_048,Rutgers National AI Opinion Monitor (NAIOM),naiom_chatgpt_topic_politics,2024-11-08,0.29,opt-in,verified,USA,overall,all,other(ChatGPT users),False,,Politics / elections,ChatGPT users,Rutgers
 pew_145,Pew Research Center,pew_chatbot_purpose_news_2026,2026-02-23,0.27,prob,verified,USA,overall,all,users_ever,False,,News,Ever users,Pew
-us_031,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2025-01-23,0.34,prob,verified,USA,overall,all,users_ever,False,,News,Ever users,Elon: news + political info
-us_058,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2026-05-18,0.31,prob,verified,USA,overall,all,users_weekly,False,,News,Past-week users,Elon: news + political info
+us_031,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2025-01-23,0.34,prob,verified,USA,overall,all,users_ever,False,,News,Ever users,Elon: news + politics
+us_058,Elon University Imagining the Digital Future Center,elon_llm_purpose_news_use,2026-05-18,0.31,prob,verified,USA,overall,all,users_weekly,False,,News,Past-week users,Elon: news + politics
 pew_217,Pew Research Center,pew_chatbot_purpose_work_2026,2026-02-23,0.63,prob,verified,USA,overall,all,other(employed chatbot users),False,,Work,Ever users,Pew (employed)
 us_030,Elon University Imagining the Digital Future Center,elon_llm_purpose_work_use,2025-01-23,0.52,prob,verified,USA,overall,all,users_ever,False,,Work,Ever users,Elon
 us_250,Federal Reserve Bank of New York,nyfed_sce_genai_use_work_use,2024-03-17,0.39,mixed,verified,USA,overall,all,users_ever,False,,Work,Ever users,NY Fed SCE
@@ -14,3 +15,4 @@ us_029,Elon University Imagining the Digital Future Center,elon_llm_purpose_ente
 us_057,Elon University Imagining the Digital Future Center,elon_llm_purpose_entertainment_use,2026-05-18,0.52,prob,verified,USA,overall,all,users_weekly,False,,Entertainment,Past-week users,Elon
 us_249,Federal Reserve Bank of New York,nyfed_sce_genai_use_entertainment_use,2024-03-17,0.48,mixed,verified,USA,overall,all,users_ever,False,,Entertainment,Ever users,NY Fed SCE
 xn_046,Google / Ipsos,googleipsos_purpose_entertainment,2024-10-08,0.69,prob,verified,USA,overall,all,users_ever,False,,Entertainment,Ever users,Google/Ipsos
+naiom_049,Rutgers National AI Opinion Monitor (NAIOM),naiom_chatgpt_topic_entertainment,2024-11-08,0.42,opt-in,verified,USA,overall,all,other(ChatGPT users),False,,Entertainment,ChatGPT users,Rutgers

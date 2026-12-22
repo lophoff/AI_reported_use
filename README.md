@@ -15,12 +15,12 @@ and a written record of which questions are treated as comparable.
 
 How to read the lines: a **solid line** joins the same question asked again by
 the same survey; a **dashed line** joins different but comparable questions.
-Triangles are opt-in samples; hollow points are derived from published
-categories or not yet checked against the source.
+Triangles are opt-in samples in figures (a) and (b). Hollow points are derived
+from published categories or not yet checked against the source.
 
 ## Data and comparability
 
-- `data/estimates.csv`: every number collected (about 1,260 rows), one row per
+- `data/estimates.csv`: every number collected (about 1,370 rows), one row per
   published figure, with organization, field dates, population, base, exact
   question wording, sample type, source link and check status.
 - `data/plot_*.csv`: the rows each figure uses, written by
@@ -51,6 +51,7 @@ number taken from that source was matched against the source itself.
 |---|---|---|---|---|---|
 | AP-NORC / UChicago Harris | 2023 | prob | a | yes | [link](https://apnorc.org/wp-content/uploads/2023/11/Harris-AI-Poll-Topline-FINAL-10.30.pdf) |
 | Brookings Institution (NORC AmeriSpeak) | 2025 | prob | a | yes | [link](https://brookings.edu/articles/how-are-americans-using-ai-evidence-from-a-nationwide-survey/) |
+| CHIP50 (Civic Health and Institutions Project) | 2025 | opt-in | a | yes | [link](https://raw.githubusercontent.com/kateto/CHIP50/main/REPORTS/CHIP50%20REPORT%20116%20AI%20Usage.pdf) |
 | Elon University, Imagining the Digital Future | 2024 | prob | a | yes | [link](https://imaginingthedigitalfuture.org/reports-and-publications/ai-politics-24/news-release-ai-politics-24/) |
 | Elon University, Imagining the Digital Future | 2025 | prob | a, b, c | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2025/03/ITDF-LLM-User-Report-3-12-25.pdf) |
 | Elon University, Imagining the Digital Future | 2026 | prob | a, b | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-Resilience-topline-methodology.pdf) |
@@ -63,9 +64,11 @@ number taken from that source was matched against the source itself.
 | Google / Ipsos | 2025 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2026-01/Google%20Ipsos%20Our%20Life%20With%20AI%202025%20Topline.pdf) |
 | Menlo Ventures / Morning Consult | 2025 | opt-in | a | yes | [link](https://menlovc.com/perspective/2025-the-state-of-consumer-ai/) |
 | Menlo Ventures / Morning Consult | 2026 | opt-in | a | yes | [link](https://www.menlovc.com/perspective/2026-the-state-of-consumer-ai/) |
-| Mernyk et al. (preprint) | 2025 | opt-in | a | no | [link](https://osf.io/preprints/psyarxiv/whsm8_v1) |
+| Mernyk et al. (preprint) | 2025 | opt-in | a | yes | [link](https://osf.io/preprints/psyarxiv/whsm8_v3) |
+| NCHS Rapid Surveys System (Andrew et al., preprint) | 2026 | prob | a | yes | [link](https://www.researchsquare.com/article/rs-11988074) |
 | NCoC / The Carter Center | 2026 | prob | a | yes | [link](https://ncoc.org/ai-midterms-report/) |
 | NY Fed Survey of Consumer Expectations | 2024 | mixed | a, b | yes | [link](https://libertystreeteconomics.newyorkfed.org/2024/10/exposure-to-generative-ai-and-expectations-about-inequality/) |
+| NY Fed Survey of Consumer Expectations (Loschiavo et al.) | 2024 | mixed | a | yes | [link](https://www.bancaditalia.it/pubblicazioni/qef/2025-0989/QEF_989_25.pdf) |
 | Pew Research Center | 2023 | prob | a | yes | [link](https://www.pewresearch.org/short-reads/2023/05/24/a-majority-of-americans-have-heard-of-chatgpt-but-few-have-tried-it-themselves) |
 | Pew Research Center | 2023, 2024, 2025 | prob | c | yes | [link](https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-appendix-detailed-chart-and-tables) |
 | Pew Research Center | 2023, 2025 | prob | a | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/SR_25.06.24_chat-gpt_topline.pdf) |
@@ -78,6 +81,7 @@ number taken from that source was matched against the source itself.
 | Pew Research Center | 2026 | prob | b | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/10/SR_26.10.21_chatbots_election_AI-and-elections-topline.pdf) |
 | Pew Research Center | 2026 | prob | c | yes | [link](https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_REPORT.pdf) |
 | Polarization Research Lab / YouGov | 2026 | opt-in | a | yes | [link](https://americaspoliticalpulse.com/report/trust-llms-and-the-ballot-box-americans-views-on-ai-and-elections) |
+| Poynter / University of Minnesota (NORC AmeriSpeak) | 2025 | prob | a, c | yes | [link](https://hubbardschool.umn.edu/report-newsrooms-look-innovate-ai-americans-remain-skeptical-and-distrusting) |
 | Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHAREALL) |
 | Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWNONWO) |
 | Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | no | [link](https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2025-10/Gen_AI_and_News_Report_2025.pdf) |
@@ -88,6 +92,11 @@ number taken from that source was matched against the source itself.
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a, d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://statista.com/chart/36329/share-of-respondents-who-consume-news-via-ai-chatbots/) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) |
+| Rutgers National AI Opinion Monitor (NAIOM) | 2024 | opt-in | b | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2001%20AI%20Use%202024.pdf) |
+| Rutgers National AI Opinion Monitor (NAIOM) | 2024, 2025, 2026 | opt-in | a, c | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2004%20AI%20Attitudes%20Work%20and%20Regulation.pdf) |
+| University of South Carolina AI Public Opinion Tracker | 2024 | opt-in | a | yes | [link](https://apple.sc.edu/study/colleges_schools/cic/docs/pdfs/ai_index_vol2.pdf) |
+| University of South Carolina AI Public Opinion Tracker | 2026 | opt-in | a | yes | [link](https://sc.edu/study/colleges_schools/cic/docs/pdfs/globalpublicopiniontracker.pdf) |
+| USC Understanding America Study (Angrisani et al.) | 2023, 2024 | prob | a, c | yes | [link](https://dornsife.usc.edu/cesr/wp-content/uploads/sites/54/2025/09/WP_2025_006_.pdf) |
 | Verasight | 2025 | mixed | a | yes | [link](https://data.verasight.io/ai/few-americans-use-large-language-models-to-get-political-information) |
 | Verasight | 2026 | mixed | a | yes | [link](https://data.verasight.io/ai/adults-views-on-ai-in-elections) |
 

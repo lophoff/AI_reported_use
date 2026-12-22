@@ -46,6 +46,60 @@ us_046,Elon University Imagining the Digital Future Center,elon_llm_pastweek_202
 us_048,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.58,prob,to_verify,USA,education,HS or less,all,False,,Weekly use,HS or less,,Elon,Weekly use
 us_049,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.64,prob,to_verify,USA,education,Some college,all,False,,Weekly use,Some college,,Elon,Weekly use
 us_050,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.7,prob,to_verify,USA,education,College +,all,False,,Weekly use,College+,,Elon,Weekly use
+naiom_004,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.56,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
+naiom_005,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.68,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
+naiom_006,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.75,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
+naiom_007,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.44,opt-in,verified,USA,gender,Women,all,False,,Any use,Women,,Rutgers,Any use
+naiom_008,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.56,opt-in,verified,USA,gender,Women,all,False,,Any use,Women,,Rutgers,Any use
+naiom_009,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.69,opt-in,verified,USA,gender,Women,all,False,,Any use,Women,,Rutgers,Any use
+naiom_010,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.67,opt-in,verified,USA,age,18-24,all,False,,Any use,18-29,age band 18-24,Rutgers,Any use
+naiom_011,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.81,opt-in,verified,USA,age,18-24,all,False,,Any use,18-29,age band 18-24,Rutgers,Any use
+naiom_012,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.82,opt-in,verified,USA,age,18-24,all,False,,Any use,18-29,age band 18-24,Rutgers,Any use
+naiom_013,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.62,opt-in,verified,USA,age,25-44,all,False,,Any use,30-49,age band 25-44,Rutgers,Any use
+naiom_014,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.73,opt-in,verified,USA,age,25-44,all,False,,Any use,30-49,age band 25-44,Rutgers,Any use
+naiom_015,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.8,opt-in,verified,USA,age,25-44,all,False,,Any use,30-49,age band 25-44,Rutgers,Any use
+naiom_016,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.44,opt-in,verified,USA,age,45-64,all,False,,Any use,50-64,age band 45-64,Rutgers,Any use
+naiom_017,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.58,opt-in,verified,USA,age,45-64,all,False,,Any use,50-64,age band 45-64,Rutgers,Any use
+naiom_018,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.7,opt-in,verified,USA,age,45-64,all,False,,Any use,50-64,age band 45-64,Rutgers,Any use
+naiom_019,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.3,opt-in,verified,USA,age,65+,all,False,,Any use,65+,,Rutgers,Any use
+naiom_020,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.39,opt-in,verified,USA,age,65+,all,False,,Any use,65+,,Rutgers,Any use
+naiom_021,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.55,opt-in,verified,USA,age,65+,all,False,,Any use,65+,,Rutgers,Any use
+naiom_025,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.42,opt-in,verified,USA,education,High school graduate,all,False,,Any use,HS or less,"high school only (less than HS shown apart by source, dropped)",Rutgers,Any use
+naiom_026,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.53,opt-in,verified,USA,education,High school graduate,all,False,,Any use,HS or less,"high school only (less than HS shown apart by source, dropped)",Rutgers,Any use
+naiom_027,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.64,opt-in,verified,USA,education,High school graduate,all,False,,Any use,HS or less,"high school only (less than HS shown apart by source, dropped)",Rutgers,Any use
+naiom_028,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.51,opt-in,verified,USA,education,Some college,all,False,,Any use,Some college,,Rutgers,Any use
+naiom_029,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.6,opt-in,verified,USA,education,Some college,all,False,,Any use,Some college,,Rutgers,Any use
+naiom_030,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.72,opt-in,verified,USA,education,Some college,all,False,,Any use,Some college,,Rutgers,Any use
+naiom_031,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.57,opt-in,verified,USA,education,College degree,all,False,,Any use,College+,"college degree only (graduate degree shown apart by source, dropped)",Rutgers,Any use
+naiom_032,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.72,opt-in,verified,USA,education,College degree,all,False,,Any use,College+,"college degree only (graduate degree shown apart by source, dropped)",Rutgers,Any use
+naiom_033,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.78,opt-in,verified,USA,education,College degree,all,False,,Any use,College+,"college degree only (graduate degree shown apart by source, dropped)",Rutgers,Any use
+naiom_037,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.55,opt-in,verified,USA,party,Democrat,all,False,,Any use,Dem,,Rutgers,Any use
+naiom_038,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.61,opt-in,verified,USA,party,Democrat,all,False,,Any use,Dem,,Rutgers,Any use
+naiom_039,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.74,opt-in,verified,USA,party,Democrat,all,False,,Any use,Dem,,Rutgers,Any use
+naiom_040,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.51,opt-in,verified,USA,party,Republican,all,False,,Any use,Rep,,Rutgers,Any use
+naiom_041,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.67,opt-in,verified,USA,party,Republican,all,False,,Any use,Rep,,Rutgers,Any use
+naiom_042,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.74,opt-in,verified,USA,party,Republican,all,False,,Any use,Rep,,Rutgers,Any use
+uas_003,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.216,prob,verified,USA,gender,Men,all,False,,Any use,Men,,USC,Any use
+uas_004,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.272,prob,verified,USA,gender,Men,all,False,,Any use,Men,,USC,Any use
+uas_005,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.141,prob,verified,USA,gender,Women,all,False,,Any use,Women,,USC,Any use
+uas_006,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.2,prob,verified,USA,gender,Women,all,False,,Any use,Women,,USC,Any use
+uas_017,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.085,prob,verified,USA,education,High school or less,all,False,,Any use,HS or less,,USC,Any use
+uas_018,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.106,prob,verified,USA,education,High school or less,all,False,,Any use,HS or less,,USC,Any use
+uas_019,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.147,prob,verified,USA,education,Some college,all,False,,Any use,Some college,,USC,Any use
+uas_020,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.192,prob,verified,USA,education,Some college,all,False,,Any use,Some college,,USC,Any use
+uas_021,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.298,prob,verified,USA,education,Bachelor+,all,False,,Any use,College+,,USC,Any use
+uas_022,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.395,prob,verified,USA,education,Bachelor+,all,False,,Any use,College+,,USC,Any use
+uas_023,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.206,prob,verified,USA,party,Dem/Lean Dem,all,False,,Any use,Dem,,USC,Any use
+uas_024,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.279,prob,verified,USA,party,Dem/Lean Dem,all,False,,Any use,Dem,,USC,Any use
+uas_025,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2023-10-31,0.122,prob,verified,USA,party,Rep/Lean Rep,all,False,,Any use,Rep,,USC,Any use
+uas_026,USC Understanding America Study (Angrisani et al.),uas_llm_ever,2024-07-31,0.162,prob,verified,USA,party,Rep/Lean Rep,all,False,,Any use,Rep,,USC,Any use
+umn_005,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.23,prob,verified,USA,age,18-29,all,False,,Weekly use,18-29,,Poynter,Weekly use
+umn_007,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.23,prob,verified,USA,age,30-44,all,False,,Weekly use,30-49,age band 30-44,Poynter,Weekly use
+umn_009,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.23,prob,verified,USA,age,45-59,all,False,,Weekly use,50-64,age band 45-59,Poynter,Weekly use
+umn_011,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.09,prob,verified,USA,age,60+,all,False,,Weekly use,65+,age band 60+,Poynter,Weekly use
+umn_015,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.15,prob,verified,USA,education,HS graduate or equivalent,all,False,,Weekly use,HS or less,"high school only (less than HS shown apart by source, dropped)",Poynter,Weekly use
+umn_017,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.16,prob,verified,USA,education,Some college,all,False,,Weekly use,Some college,,Poynter,Weekly use
+umn_019,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.25,prob,verified,USA,education,Bachelor's degree only,all,False,,Weekly use,College+,"bachelor's only (postgraduate shown apart by source, dropped)",Poynter,Weekly use
 drv_us_171,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.6768,prob,derived from verified,USA,age,18-29,all,True,1 - us_171,Weekly use,18-29,,Epoch,Weekly use
 drv_us_172,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.6729,prob,derived from verified,USA,age,30-44,all,True,1 - us_172,Weekly use,30-49,age band 30-44,Epoch,Weekly use
 drv_us_173,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.6326,prob,derived from verified,USA,age,45-59,all,True,1 - us_173,Weekly use,50-64,age band 45-59,Epoch,Weekly use
@@ -55,3 +109,10 @@ drv_us_176,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.
 drv_us_182,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.5389,prob,derived from verified,USA,education,High school,all,True,1 - us_182,Weekly use,HS or less,"high school only (less than HS shown apart by source, dropped)",Epoch,Weekly use
 drv_us_183,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.5897,prob,derived from verified,USA,education,Some college,all,True,1 - us_183,Weekly use,Some college,,Epoch,Weekly use
 drv_us_184,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.6821,prob,derived from verified,USA,education,Bachelor+,all,True,1 - us_184,Weekly use,College+,,Epoch,Weekly use
+drv_any_umn_005,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.53,prob,derived from verified,USA,age,18-29,all,True,umn_005 + umn_006,Any use,18-29,,Poynter,Any use
+drv_any_umn_007,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.55,prob,derived from verified,USA,age,30-44,all,True,umn_007 + umn_008,Any use,30-49,age band 30-44,Poynter,Any use
+drv_any_umn_009,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.48,prob,derived from verified,USA,age,45-59,all,True,umn_009 + umn_010,Any use,50-64,age band 45-59,Poynter,Any use
+drv_any_umn_011,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.26,prob,derived from verified,USA,age,60+,all,True,umn_011 + umn_012,Any use,65+,age band 60+,Poynter,Any use
+drv_any_umn_015,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.34,prob,derived from verified,USA,education,HS graduate or equivalent,all,True,umn_015 + umn_016,Any use,HS or less,"high school only (less than HS shown apart by source, dropped)",Poynter,Any use
+drv_any_umn_017,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.4,prob,derived from verified,USA,education,Some college,all,True,umn_017 + umn_018,Any use,Some college,,Poynter,Any use
+drv_any_umn_019,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use,2025-03-10,0.58,prob,derived from verified,USA,education,Bachelor's degree only,all,True,umn_019 + umn_020,Any use,College+,"bachelor's only (postgraduate shown apart by source, dropped)",Poynter,Any use

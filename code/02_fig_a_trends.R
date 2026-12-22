@@ -8,7 +8,7 @@
 # Usage   : Rscript code/02_fig_a_trends.R   # from repo root
 # Notes   : Input data/plot_a_trends.csv (built by 01_build_plot_data.py).
 #           Solid line = same question repeated; dashed = comparable
-#           questions (docs/comparability_decisions.md, D-a1 to D-a7)
+#           questions (docs/comparability_decisions.md, D-a1 to D-a8)
 # -------------------------------------------------------------------------
 
 # -------------------------------------------------------------------------
@@ -43,7 +43,7 @@ PANELS <- base::c(
 )
 
 #--- Colors per family (Dark2, as in the 01_survey figures)
-PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e")
+PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#a6761d")
 
 # -------------------------------------------------------------------------
 # Plot
@@ -87,7 +87,7 @@ panel_plot <- function(key, label_all = FALSE, wrap = 60) {
     ) +
     ggplot2::scale_y_continuous(
       labels = scales::label_percent(accuracy = 1),
-      limits = base::c(0, 0.70),
+      limits = base::c(0, 0.75),
       breaks = base::seq(0, 0.70, by = 0.10),
       expand = ggplot2::expansion(mult = base::c(0, 0.02))
     ) +

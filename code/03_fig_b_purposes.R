@@ -7,8 +7,8 @@
 # Author  : lophoff
 # Usage   : Rscript code/03_fig_b_purposes.R   # from repo root
 # Notes   : Input data/plot_b_purposes.csv. Bases differ (ever users vs
-#           past-week users; some work items among employed users only);
-#           color shows the base (docs/comparability_decisions.md, D-b1
+#           past-week or ChatGPT users; some work items among employed users
+#           only); color shows the base (docs/comparability_decisions.md, D-b1
 #           to D-b3). Dashed line joins one survey's item across waves
 #           when the wording is the same but the base changed
 # -------------------------------------------------------------------------
@@ -41,10 +41,12 @@ df <- read_plot_data("plot_b_purposes.csv") |>
     panel     = base::factor(panel, levels = base::c(
       "Politics / elections", "News", "Work", "Entertainment"
     )),
-    user_base = base::factor(user_base, levels = base::c("Ever users", "Past-week users"))
+    user_base = base::factor(user_base, levels = base::c("Ever users", "Past-week users",
+                                                         "ChatGPT users"))
   )
 
-PAL <- base::c("Ever users" = "#1b9e77", "Past-week users" = "#d95f02")
+PAL <- base::c("Ever users" = "#1b9e77", "Past-week users" = "#d95f02",
+               "ChatGPT users" = "#7570b3")
 
 # -------------------------------------------------------------------------
 # Plot
@@ -62,6 +64,7 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate)) +
     min.segment.length = 0.2,
     segment.size  = 0.2,
     box.padding   = 0.3,
+    point.padding = 0.35,
     seed          = 1,
     show.legend   = FALSE
   ) +
@@ -83,7 +86,7 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate)) +
     title    = "What US AI users use it for: politics, news, work and entertainment",
     subtitle = base::paste0(
       "Share of AI chatbot / genAI users who say they have used it for each purpose. ",
-      "All probability samples.\n",
+      "Circle: probability or mixed sample. Triangle: opt-in.\n",
       "Elon's item pools news and political information, so it appears in both panels. ",
       "Dashed line: same item, different user base."
     ),

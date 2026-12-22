@@ -40,6 +40,9 @@ df <- read_plot_data("plot_c_demographics.csv") |>
     source   = dplyr::case_when(
       base::grepl("^Pew", org)   ~ "Pew",
       base::grepl("^Elon", org)  ~ "Elon",
+      base::grepl("^Rutgers", org) ~ "Rutgers",
+      base::grepl("^USC", org)     ~ "USC",
+      base::grepl("^Poynter", org) ~ "Poynter",
       .default                   = "Ipsos/Epoch"
     ),
     #--- Join only within one survey org and one level (D-c1)
@@ -62,14 +65,17 @@ PAL <- base::c(
 SRC_SHAPES <- base::c(
   "Pew filled" = 16, "Pew hollow" = 1,
   "Elon filled" = 15, "Elon hollow" = 0,
-  "Ipsos/Epoch filled" = 18, "Ipsos/Epoch hollow" = 5
+  "Ipsos/Epoch filled" = 18, "Ipsos/Epoch hollow" = 5,
+  "Rutgers filled" = 17, "USC filled" = 8,
+  "Poynter filled" = 25, "Poynter hollow" = 6
 )
 
 # -------------------------------------------------------------------------
 # Plot
 # -------------------------------------------------------------------------
 
-p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level)) +
+p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level,
+                                    fill = level)) +
   ggplot2::geom_path(data = mixed_families(df), ggplot2::aes(group = family),
                      linewidth = 0.4, linetype = "dashed") +
   ggplot2::geom_line(data = repeat_series(df), ggplot2::aes(group = series_id),
@@ -102,23 +108,30 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level
   ) +
   ggplot2::scale_y_continuous(
     labels = scales::label_percent(accuracy = 1),
-    limits = base::c(0, 0.85),
+    limits = base::c(0, 0.88),
     breaks = base::seq(0, 0.80, by = 0.20),
     expand = ggplot2::expansion(mult = base::c(0, 0.02))
   ) +
   ggplot2::scale_color_manual(values = PAL, guide = "none") +
+  ggplot2::scale_fill_manual(values = PAL, guide = "none") +
   ggplot2::scale_shape_manual(
     values = SRC_SHAPES, name = "Survey",
-    breaks = base::c("Pew filled", "Elon filled", "Elon hollow", "Ipsos/Epoch hollow"),
+    breaks = base::c("Pew filled", "Elon filled", "Elon hollow", "Ipsos/Epoch hollow",
+                     "USC filled", "Rutgers filled", "Poynter hollow", "Poynter filled"),
     labels = base::c("Pew", "Elon", "Elon (2026 breakdowns not yet checked)",
-                     "Ipsos/Epoch (1 - no personal use in past 7 days)")
+                     "Ipsos/Epoch (1 - no personal use in past 7 days)",
+                     "USC", "Rutgers (opt-in)", "Poynter (sum of printed categories)",
+                     "Poynter")
   ) +
+  ggplot2::guides(shape = ggplot2::guide_legend(
+    ncol = 4, override.aes = base::list(fill = "black"))) +
   ggplot2::labs(
     title    = "Who uses AI chatbots in the US, by group",
     subtitle = base::paste0(
       "Share of US adults in each group. Pew 2023-25 asks about ChatGPT, Pew 2026 about AI chatbots (dashed). ",
       "Elon asks about LLMs.\nSurveys are not joined to each other. ",
-      "Party: Pew counts leaners, Elon does not.\nIpsos/Epoch age bands 30-44, 45-59 and 60+ are plotted with 30-49, 50-64 and 65+."
+      "Party: Pew and USC count leaners, Elon does not, Rutgers does not say.\n",
+      "Other age bands go with the nearest one shown (18-24 with 18-29, 25-44 and 30-44 with 30-49, and so on)."
     ),
     caption  = "Sources, wording and comparability calls: README.md and docs/comparability_decisions.md.",
     x        = "Survey end date",
@@ -131,4 +144,4 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level
 # Save
 # -------------------------------------------------------------------------
 
-save_fig(p, "fig_c_demographics", height = 4.8)
+save_fig(p, "fig_c_demographics", height = 6.4)
