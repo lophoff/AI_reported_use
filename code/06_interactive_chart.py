@@ -43,7 +43,8 @@ KINDS = ["general use", "work", "personal", "news", "politics", "election",
 # Most figures are the share who use AI (for something). The other types
 # would mislead if read that way, so the page marks and filters them.
 TYPES = {"use": "use", "non-use": "never", "single category": "single",
-         "contact or comparison": "contact", "plans": "plans"}
+         "contact or comparison": "contact", "plans": "plans",
+         "household use": "household", "superseded": "old"}
 
 # -------------------------------------------------------------------------
 # How often, and who was asked
@@ -66,7 +67,7 @@ def frequency(row):
                  r"most days|6-7 days", recall):
         if "every day or a few" not in recall:
             return "daily"
-    if re.search(r"week|7 days", recall):
+    if re.search(r"week(?!s after)|7 days", recall):
         return "weekly"
     if re.search(r"past month|last month|28 days|30 days|times a month",
                  recall):
@@ -105,6 +106,14 @@ def interval(row):
         raise ValueError(f"{row['row_id']}: interval {lo}-{hi} does not "
                          f"contain {row['p']}")
     return lo, hi
+
+
+def interval_source(row):
+    """Where the interval comes from, with the pollster's note on its margin."""
+    source = row["ci_source"]
+    if row["moe_note"] and "margin of error" in source:
+        source += f". On the margin: {row['moe_note']}"
+    return source
 
 
 def pretty_date(text):
@@ -190,7 +199,7 @@ def build(rows):
             "p": round(r["p"], 5),
             "lo": round(ci[0], 5) if ci else None,
             "hi": round(ci[1], 5) if ci else None,
-            "cs": intern(r["ci_source"]),
+            "cs": intern(interval_source(r)),
             "n": int(r["n"]) if r["n"] else None,
             "k": KINDS.index(r["category"]), "f": frequency(r), "t": TYPES[r["value_type"]],
             "a": asked_of(r),

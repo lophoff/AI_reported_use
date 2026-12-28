@@ -219,7 +219,8 @@ question; figure (a) is the place for trends.
 share of everyone surveyed; hollow = share of workers or another subset; hollow
 with a dot = share of AI users only. A slash marks a number that is not a share
 who use AI (`value_type` other than `use`): never-use shares, single answer
-options, contact or comparison items, plans.
+options, contact or comparison items, plans, use by anyone in the household
+(never shown as personal use), and figures the source later revised.
 
 **D-e3. Starting view.** Overall results, asked of everyone or of workers,
 `value_type = use`. Everything else is one click away, and the page says how
@@ -238,6 +239,7 @@ any-frequency items; the details show each item's own period. Thresholds such as
 stated". **[check]**
 
 **D-e6. Error bars.** Read from `ci_lo` and `ci_hi`; a row without them is
-drawn without a bar and says so. Most bars assume simple random sampling, which
-understates the uncertainty of weighted samples and has no strict meaning for
-opt-in samples; the page says this.
+drawn without a bar and says so. The details show `ci_source` and the
+pollster's note on its margin. Some bars assume simple random sampling, which
+is too narrow for a weighted sample, and no margin of error has a strict
+meaning for an opt-in sample; the page says both.
