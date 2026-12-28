@@ -5,9 +5,9 @@
 # Purpose : Figure (d): the US compared with Europe and other world regions
 # Author  : lophoff
 # Usage   : Rscript code/05_fig_d_regions.R   # from repo root
-# Notes   : Input data/plot_d_regions.csv. Three cross-national sources,
+# Notes   : Input data/plot_d_regions.csv. Four cross-national sources,
 #           one panel each; they are never pooled with each other
-#           (docs/comparability_decisions.md, D-d1 to D-d4). Region value =
+#           (docs/comparability_decisions.md, D-d1 to D-d5). Region value =
 #           unweighted mean of the countries the source covers; the
 #           Google/Ipsos trend uses only countries in all three waves
 # -------------------------------------------------------------------------
@@ -123,6 +123,77 @@ p3 <- strip_plot(
 )
 
 # -------------------------------------------------------------------------
+# Panel 4: Europe by country, Eurostat 2025 and 2026
+# -------------------------------------------------------------------------
+
+#--- Countries in order of their 2026 value; the UK stands apart on the right
+#    because it comes from another survey with another age range (D-d5)
+eu <- df |>
+  dplyr::filter(panel == 4) |>
+  dplyr::mutate(
+    set  = base::ifelse(org == "Eurostat", "Eurostat", "UK"),
+    wave = base::ifelse(set == "UK", "UK survey (DSIT), Nov 2025 to Mar 2026, ages 16+",
+                        base::paste("Eurostat", year))
+  )
+ord <- eu |>
+  dplyr::filter(year == 2026) |>
+  dplyr::arrange(set, dplyr::desc(estimate)) |>
+  dplyr::pull(label)
+eu <- eu |> dplyr::mutate(label = base::factor(label, levels = ord))
+
+eu_change <- eu |>
+  dplyr::filter(set == "Eurostat") |>
+  dplyr::group_by(label) |>
+  dplyr::filter(dplyr::n() == 2) |>
+  dplyr::summarize(lo = base::min(estimate), hi = base::max(estimate), .groups = "drop")
+
+WAVES <- base::c("Eurostat 2025", "Eurostat 2026",
+                 "UK survey (DSIT), Nov 2025 to Mar 2026, ages 16+")
+
+p4 <- ggplot2::ggplot(eu, ggplot2::aes(x = label, y = estimate)) +
+  ggplot2::geom_segment(data = eu_change,
+                        ggplot2::aes(xend = label, y = lo, yend = hi),
+                        linewidth = 0.4, color = "gray70") +
+  ggplot2::geom_point(ggplot2::aes(color = wave, shape = wave), size = 1.9) +
+  ggplot2::geom_vline(xintercept = base::length(ord) - 0.5, linewidth = 0.3,
+                      linetype = "dotted", color = "gray50") +
+  ggplot2::geom_text(
+    data = eu |> dplyr::filter(year == 2026, country %in% base::c("MULTI", "GBR")),
+    ggplot2::aes(label = scales::percent(estimate, accuracy = 1)),
+    size = 2.1, fontface = "bold", vjust = -0.9
+  ) +
+  ggplot2::scale_x_discrete(limits = ord) +
+  ggplot2::scale_color_manual(
+    values = stats::setNames(base::c("#bcbddc", "#54278f", "#d95f02"), WAVES),
+    breaks = WAVES, name = NULL
+  ) +
+  ggplot2::scale_shape_manual(
+    values = stats::setNames(base::c(16, 16, 18), WAVES), breaks = WAVES, name = NULL
+  ) +
+  ggplot2::scale_y_continuous(labels = scales::label_percent(accuracy = 1),
+                              limits = base::c(0, 0.8), breaks = base::seq(0, 0.8, by = 0.2),
+                              expand = ggplot2::expansion(mult = base::c(0, 0.02))) +
+  ggplot2::labs(
+    title    = "Europe: used generative AI in the past 3 months, 2025 and 2026",
+    subtitle = base::paste0(
+      "Eurostat, ages 16-74 (probability). Same definition and reference period in both years. ",
+      "This survey does not cover the US or the UK; the UK figure is from a national survey."
+    ),
+    x = NULL, y = "Share of people"
+  ) +
+  fig_theme() +
+  ggplot2::theme(
+    plot.title      = ggplot2::element_text(size = 8, face = "bold"),
+    plot.subtitle   = ggplot2::element_text(size = 6, color = "gray45"),
+    axis.text.x     = ggplot2::element_text(
+      size = 6, angle = 45, hjust = 1,
+      face = base::ifelse(ord == "EU average", "bold", "plain")
+    ),
+    legend.position = "bottom",
+    legend.margin   = ggplot2::margin(0, 0, 0, 0)
+  )
+
+# -------------------------------------------------------------------------
 # Combine
 # -------------------------------------------------------------------------
 
@@ -143,13 +214,14 @@ p1 <- p1 + common + ggplot2::theme(axis.text.x = ggplot2::element_text(size = 6,
 p2 <- p2 + common
 p3 <- p3 + common + ggplot2::coord_cartesian(ylim = base::c(-0.03, 0.40))
 
-p <- (p1 | p2 | p3) +
-  patchwork::plot_layout(widths = base::c(1.15, 1, 0.85)) +
+top <- (p1 | p2 | p3) + patchwork::plot_layout(widths = base::c(1.15, 1, 0.85))
+p <- top / p4 +
+  patchwork::plot_layout(heights = base::c(1.25, 1)) +
   patchwork::plot_annotation(
     title    = "The US compared with other regions",
     subtitle = base::paste0(
       "Each panel is one cross-national survey; the panels use different questions and are not comparable ",
-      "with each other.\nRegion value = unweighted mean of the countries each survey covers. ",
+      "with each other.\nTop row: region value = unweighted mean of the countries each survey covers. ",
       "US in black."
     ),
     caption  = "Sources, wording, region coding and comparability calls: README.md and docs/comparability_decisions.md.",
@@ -160,4 +232,4 @@ p <- (p1 | p2 | p3) +
 # Save
 # -------------------------------------------------------------------------
 
-save_fig(p, "fig_d_regions", width = 9.0, height = 4.2)
+save_fig(p, "fig_d_regions", width = 9.0, height = 7.2)

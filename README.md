@@ -11,7 +11,7 @@ and a written record of which questions are treated as comparable.
 | ![a](out/figures/fig_a_trends.png) (a) | US adults: any use, weekly use, use for politics, use for news, 2023-2026 | `code/02_fig_a_trends.R` |
 | ![b](out/figures/fig_b_purposes.png) (b) | Among US AI users: use for politics, news, work, entertainment | `code/03_fig_b_purposes.R` |
 | ![c](out/figures/fig_c_demographics.png) (c) | US use by age, education, gender and party, any and weekly use | `code/04_fig_c_demographics.R` |
-| ![d](out/figures/fig_d_regions.png) (d) | The US compared with other world regions | `code/05_fig_d_regions.R` |
+| ![d](out/figures/fig_d_regions.png) (d) | The US compared with other world regions, and Europe by country | `code/05_fig_d_regions.R` |
 
 How to read the lines: a **solid line** joins the same question asked again by
 the same survey; a **dashed line** joins different but comparable questions.
@@ -67,6 +67,7 @@ number taken from that source was matched against the source itself.
 | Epoch AI / Ipsos | 2026 | prob | a | yes | [link](https://www.ipsos.com/en-us/half-americans-report-using-ai-services-information-and-productivity-leading-use-cases) |
 | Epoch AI / Ipsos | 2026 | prob | a, c | yes | [October](https://epoch.ai/data/polling/polling_on_ai_usage_oct_2026_microdata.csv), [November](https://epoch.ai/data/polling/polling_on_ai_usage_nov_2026_microdata.csv) |
 | Epoch AI / PF Global | 2026 | opt-in | a | yes | [link](https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms) |
+| Eurostat, ICT use in households and by individuals | 2025, 2026 | prob | d | yes | [link](https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table?lang=en) |
 | Gallup World Poll (with Microsoft) | 2026 | prob | a, d | yes | [link](https://news.gallup.com/poll/714593/ai-optimism-globally-widespread-despite-uneven-use.aspx) |
 | Google / Ipsos | 2023 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2024-01/Google%20Ipsos%20Multi%20Country%20AI%20Survey%20Topline%2001%2011%202024.pdf) |
 | Google / Ipsos | 2024 | opt-in, prob | a, b, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2025-01/Google%20Ipsos%20Multi%20Country%20AI%20Study%20Topline%20for%202025%20.pdf) |
@@ -104,6 +105,7 @@ number taken from that source was matched against the source itself.
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024 | opt-in | b | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2001%20AI%20Use%202024.pdf) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024, 2025, 2026 | opt-in | a, c | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2004%20AI%20Attitudes%20Work%20and%20Regulation.pdf) |
+| UK Department for Science, Innovation and Technology, Public Engagement Survey | 2025-26 | prob | d | yes | [link](https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026) |
 | University of South Carolina AI Public Opinion Tracker | 2024 | opt-in | a | yes | [link](https://apple.sc.edu/study/colleges_schools/cic/docs/pdfs/ai_index_vol2.pdf) |
 | University of South Carolina AI Public Opinion Tracker | 2026 | opt-in | a | yes | [link](https://sc.edu/study/colleges_schools/cic/docs/pdfs/globalpublicopiniontracker.pdf) |
 | USC Understanding America Study (Angrisani et al.) | 2023, 2024 | prob | a, c | yes | [link](https://dornsife.usc.edu/cesr/wp-content/uploads/sites/54/2025/09/WP_2025_006_.pdf) |
