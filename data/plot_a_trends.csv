@@ -27,6 +27,7 @@ drv_umn_any_2025,Poynter / University of Minnesota (NORC AmeriSpeak),umn_any_use
 xn_135,Google / Ipsos,googleipsos_ai_tool_or_app,2025-10-10,0.54,prob,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Google/Ipsos
 us_375,Menlo Ventures / Morning Consult,menlo_ai_6mo,2025-05-16,0.61,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Menlo
 us_383,Menlo Ventures / Morning Consult,menlo_ai_6mo,2026-08-15,0.64,opt-in,verified,USA,overall,all,all,False,,Any use,Any AI at all (broad wording),Menlo
+us_1058,Ipsos,ipsos_kp_ai_freq_any,2026-12-06,0.68,prob,verified,USA,overall,all,all,True,13 + 9 + 15 + 15 + 5 + 11,Any use,Any AI at all (broad wording),Ipsos
 drv_gallup_us_any_2026,Gallup / Microsoft,gallup_ai_freq_any,2026-07-31,0.683,prob,derived from verified,USA,overall,all,all,True,xn_282 + xn_283 + xn_284,Any use,Any AI at all (broad wording),Gallup
 us_118,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2024-08-15,0.4462,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 us_119,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2024-11-15,0.4634,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
@@ -37,11 +38,13 @@ us_123,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_an
 us_124,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-02-15,0.5756,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 us_125,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-05-16,0.6178,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 us_126,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-08-15,0.6081,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
+us_845,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_any,2026-11-15,0.6104,opt-in,verified,USA,overall,all,all,False,,Any use,"RPS: uses genAI, ages 18-64 (opt-in)",RPS
 drv_pew_weekly_2026,Pew Research Center,pew_chatbot_freq_2026,2026-02-23,0.34,prob,derived from verified,USA,overall,all,all,True,pew_101 + pew_103 + pew_105 + pew_107,Weekly use,Weekly or past week (probability or mixed samples),Pew
 drv_elon_weekly_2025,Elon University Imagining the Digital Future Center,elon_llm_use_2025_weekly,2025-01-23,0.27,prob,derived from verified,USA,overall,all,all,True,us_003 notes: 0.05 + 0.07 + 0.05 + 0.10,Weekly use,Weekly or past week (probability or mixed samples),Elon
 us_165,Epoch AI / Ipsos,epoch_ipsos_pastweek_any,2026-03-06,0.5,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
 us_033,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.65,prob,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),Elon
-drv_epoch_pastweek_oct2026,Epoch AI / Ipsos,epoch_ipsos_oct2026_no_personal_use_7d,2026-10-11,0.5998,prob,derived from verified,USA,overall,all,all,True,1 - us_170,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
+us_848,Epoch AI / Ipsos,epoch_ipsos_personal_7d,2026-10-11,0.5912,prob,verified,USA,overall,all,all,True,weighted share naming at least one service; no answer counts as non-use,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
+us_871,Epoch AI / Ipsos,epoch_ipsos_personal_7d,2026-11-15,0.6122,prob,verified,USA,overall,all,all,True,weighted share naming at least one service; no answer counts as non-use,Weekly use,Weekly or past week (probability or mixed samples),Ipsos/Epoch
 losch_001,NY Fed Survey of Consumer Expectations (Loschiavo et al.),nyfed_sce_genai_weekly_2024,2024-03-17,0.137,mixed,verified,USA,overall,all,all,False,,Weekly use,Weekly or past week (probability or mixed samples),NY Fed
 drv_umn_weekly_2025,Poynter / University of Minnesota (NORC AmeriSpeak),umn_ai_weekly,2025-03-10,0.19,prob,derived from verified,USA,overall,all,all,True,umn_001 + umn_002,Weekly use,Weekly or past week (probability or mixed samples),Poynter
 risj_061,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_any_weekly,2024-04-05,0.31,opt-in,verified,USA,overall,all,all,False,,Weekly use,RISJ: weekly genAI use (opt-in),RISJ
@@ -56,6 +59,7 @@ us_150,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_no
 us_151,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_nonwork_lastweek,2026-02-15,0.4419,opt-in,verified,USA,overall,all,all,False,,Weekly use,"RPS: outside work, last week, 18-64 (opt-in)",RPS
 us_152,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_nonwork_lastweek,2026-05-16,0.4792,opt-in,verified,USA,overall,all,all,False,,Weekly use,"RPS: outside work, last week, 18-64 (opt-in)",RPS
 us_153,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_nonwork_lastweek,2026-08-15,0.4868,opt-in,verified,USA,overall,all,all,False,,Weekly use,"RPS: outside work, last week, 18-64 (opt-in)",RPS
+us_846,"Bick, Blandin & Deming / Federal Reserve Bank of St. Louis",rps_genai_nonwork_lastweek,2026-11-15,0.4797,opt-in,verified,USA,overall,all,all,False,,Weekly use,"RPS: outside work, last week, 18-64 (opt-in)",RPS
 drv_verasight_pol_any_2025,Verasight,verasight_llm_politics_freq,2025-09-29,0.47,mixed,derived from verified,USA,overall,all,all,True,us_390 + us_391 + us_392 + us_393,Politics use,"Politics, any frequency",Verasight
 drv_verasight_pol_any_2026,Verasight,verasight_chatbot_politics_reason_never,2026-03-16,0.444,mixed,derived from verified,USA,overall,all,all,True,1 - us_395,Politics use,"Politics, any frequency",Verasight
 sheet_002,Polarization Research Lab / YouGov,prl_ai_understand_politics,2026-03-01,0.39,opt-in,verified,USA,overall,all,all,False,,Politics use,"Politics, any frequency",PRL/YouGov
@@ -69,6 +73,9 @@ sheet_001,"Mernyk, Kamphorst, Sivakumar, Bonica & Willer",mernyk_ballot_ai_ever,
 us_075,National Conference on Citizenship / The Carter Center,ncoc_ai_candidates,2026-10-04,0.14,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",NCoC
 us_076,National Conference on Citizenship / The Carter Center,ncoc_ai_candidates,2026-10-18,0.25,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",NCoC
 pew_253,Pew Research Center,pew_chatbot_election2026,2026-10-18,0.08,prob,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Pew
+us_1061,Epoch AI / PF Global,epoch_midterm_source_chatbot,2026-11-27,0.11,opt-in,verified,USA,overall,all,all,False,,Politics use,"Election, candidate or ballot info",Epoch
+us_1062,Epoch AI / PF Global,epoch_midterm_topics_any_ai,2026-11-27,0.27,opt-in,verified,USA,overall,all,all,False,,Politics use,"Election topics, any AI (prompted list, opt-in)",Epoch
+us_1063,Verasight,verasight_election_ai_tools,2026-09-30,0.3789,mixed,verified,USA,overall,all,all,True,1 - none (0.6211),Politics use,"Politics for the election, named AI tools (prompted list)",Verasight
 drv_pew_news_any_2025,Pew Research Center,pew_news_aichatbot,2025-08-24,0.25,prob,derived from verified,USA,overall,all,all,True,1 - pew_234,News use,"News from chatbots, any frequency (probability)",Pew
 drv_pew_news_any_2026,Pew Research Center,pew_news_aichatbot,2026-08-30,0.35,prob,derived from verified,USA,overall,all,all,True,1 - pew_235,News use,"News from chatbots, any frequency (probability)",Pew
 pew_144,Pew Research Center,pew_chatbot_purpose_news_2026,2026-02-23,0.13,prob,verified,USA,overall,all,all,False,,News use,"Ever used chatbot for news, purpose list (Pew)",Pew

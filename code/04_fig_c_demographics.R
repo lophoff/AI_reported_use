@@ -121,7 +121,7 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level
     breaks = base::c("Pew filled", "Elon filled", "Elon hollow", "Ipsos/Epoch hollow",
                      "USC filled", "Rutgers filled", "Poynter hollow", "Poynter filled"),
     labels = base::c("Pew", "Elon", "Elon (2026 breakdowns not yet checked)",
-                     "Ipsos/Epoch (1 - no personal use in past 7 days)",
+                     "Ipsos/Epoch (personal use, past 7 days)",
                      "USC", "Rutgers (opt-in)", "Poynter (sum of printed categories)",
                      "Poynter")
   ) +
