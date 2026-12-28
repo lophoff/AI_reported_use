@@ -304,7 +304,7 @@ $("plot").addEventListener("keydown", e => {
   const order = [...hits].sort((a, b) => a.r.x - b.r.x || a.r.p - b.r.p); let i = order.indexOf(cur);
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); if (!order.length) return;
     i = e.key === "ArrowRight" ? (i + 1) % order.length : (i <= 0 ? order.length : i) - 1; show(order[i], false); }
-  else if (e.key === "Enter" && cur && e.target === $("plot")) { show(cur, true); $("card").querySelector("button")?.focus(); } });
+  else if (e.key === "Enter" && cur && e.target === $("plot")) { e.preventDefault(); show(cur, true); $("card").querySelector("button")?.focus(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { close(); $("plot").focus(); } });
 
 // --------------------------------------------------------------- details
@@ -347,7 +347,7 @@ function show(it, pin) {
     const bar = el("div", {class: "bar"});
     if (near.length > 1) { const p = el("button", {type: "button", "data-b": "", "aria-label": "Previous mark here", text: "\u2039"}), n = el("button", {type: "button", "data-n": "", "aria-label": "Next mark here", text: "\u203a"});
       p.onclick = () => go(-1); n.onclick = () => go(1); bar.append(el("span", {}, p, ` ${i + 1} of ${near.length} here `, n)); } else bar.append(el("span"));
-    const x = el("button", {type: "button", "aria-label": "Close", text: "\u2715"}); x.onclick = () => close(); bar.append(x); C.append(bar); }
+    const x = el("button", {type: "button", "aria-label": "Close", text: "\u2715"}); x.onclick = () => { close(); $("plot").focus({preventScroll: true}); }; bar.append(x); C.append(bar); }
   C.append(details(r, pin));
   if (!pin) C.append(el("p", {class: "tip", text: near.length > 1 ? `Click to keep this open and use the link. ${near.length - 1} more ${near.length > 2 ? "marks" : "mark"} right here.` : "Click to keep this open and use the link."}));
   C.scrollTop = 0; hot?.remove(); hot = sv("g");
