@@ -223,7 +223,7 @@ function update() {
   $("l-one").setAttribute("aria-pressed", !split); $("l-split").setAttribute("aria-pressed", split);
   const undated = shown.filter(r => r.x === null).length, plotted = shown.length - undated;
   const waves = new Set(shown.map(r => r.o + "|" + r.d)).size;
-  $("count").replaceChildren("Showing ", el("b", {text: plotted.toLocaleString("en-US")}), ` of ${ROWS.length.toLocaleString("en-US")} figures, from ${waves.toLocaleString("en-US")} survey waves.` +
+  $("count").replaceChildren("Showing ", el("b", {text: plotted.toLocaleString("en-US")}), ` of ${ROWS.length.toLocaleString("en-US")} figures, from ${waves.toLocaleString("en-US")} survey ${waves === 1 ? "wave" : "waves"}.` +
     (undated ? ` ${undated} more ${undated === 1 ? "has" : "have"} no date and ${undated === 1 ? "is" : "are"} only in the table.` : "") +
     (same(st, MAIN()) ? " Main figures leave out subgroups, shares of AI users only and numbers that are not a share who use AI." : ""));
   const num = n => n.toLocaleString("en-US"), barred = shown.filter(r => r.lo !== null);
