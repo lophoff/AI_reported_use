@@ -251,7 +251,7 @@ a.append(pick(["pew_144"], panel="News use",
               family="Ever used chatbot for news, purpose list (Pew)", label="Pew"))
 a.append(pick(["risj_091", "risj_092", "risj_110"], panel="News use",
               family="News, past week (opt-in)", label="RISJ"))
-a.append(pick(["risj_028"], panel="News use",
+a.append(pick(["risj_147", "risj_028"], panel="News use",
               family="News, past week (opt-in)", label="DNR"))
 a.append(pick(["sc_003"], panel="News use",
               family="News, past week (opt-in)", label="S. Carolina"))
@@ -373,6 +373,7 @@ REGION = {
     "ARG": "Latin America", "COL": "Latin America", "ECU": "Latin America",
     "PER": "Latin America",
     "IND": "Asia", "JPN": "Asia", "KOR": "Asia", "SGP": "Asia", "CHN": "Asia",
+    "HKG": "Asia", "PHL": "Asia", "THA": "Asia",
     "IDN": "Asia", "VNM": "Asia", "BGD": "Asia", "KAZ": "Asia", "KGZ": "Asia",
     "AFG": "Asia", "MYS": "Asia", "TWN": "Asia",
     "ARE": "Middle East & N. Africa", "ISR": "Middle East & N. Africa",
@@ -416,7 +417,8 @@ gw = EST[(EST["series_id"] == "gallup_ai_freq_weekly_excl_daily") & (EST["countr
 for iso in sorted(set(gd["country"]) & set(gw["country"])):
     d.append(derive([gd.index[gd["country"] == iso][0], gw.index[gw["country"] == iso][0]],
                     1, "drv_gallup_weekly_" + iso, panel="2"))
-#--- Panel 3: Reuters Digital News Report, chatbot for news last week
+#--- Panel 3: Reuters Digital News Report, chatbot for news last week; samples
+#    by language (subgroup_var "language") are not country values (D-d6)
 dn = EST[(EST["series_id"] == "risj_dnr_chatbot_news_lastweek") & (EST["country"] != "MULTI")
          & (EST["subgroup_var"] == "overall")]
 d.append(pick(dn.index, panel="3"))

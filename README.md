@@ -20,7 +20,7 @@ from published categories or not yet checked against the source.
 
 ## Data and comparability
 
-- `data/estimates.csv`: every number collected (2,079 rows, 1,486 of them for the
+- `data/estimates.csv`: every number collected (2,161 rows, 1,487 of them for the
   US), one row per figure, with organization, field dates, population, base,
   question wording, sample type, sample size, 95% interval, source link and check
   status. `category` says what the use was for (work, personal, news, politics,
@@ -97,12 +97,10 @@ number taken from that source was matched against the source itself.
 | Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWNONWO) |
 | Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | no | [link](https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2025-10/Gen_AI_and_News_Report_2025.pdf) |
 | Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society) |
-| Reuters Institute (YouGov fieldwork) | 2025 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary) |
+| Reuters Institute (YouGov fieldwork), Digital News Report, country table in Shen et al. | 2025, 2026 | opt-in | a, d | yes | [link](https://arxiv.org/pdf/2612.00847) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | no | [link](https://www.niemanlab.org/2026/11/ai-is-becoming-an-information-gateway-audiences-still-dont-want-it-making-their-news/) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a, d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://statista.com/chart/36329/share-of-respondents-who-consume-news-via-ai-chatbots/) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024 | opt-in | b | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2001%20AI%20Use%202024.pdf) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024, 2025, 2026 | opt-in | a, c | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2004%20AI%20Attitudes%20Work%20and%20Regulation.pdf) |
 | UK Department for Science, Innovation and Technology, Public Engagement Survey | 2025-26 | prob | d | yes | [link](https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026) |

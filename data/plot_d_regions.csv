@@ -95,33 +95,95 @@ drv_gallup_weekly_UKR,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.396,p
 drv_gallup_weekly_USA,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.448,prob,derived from verified,USA,overall,all,all,True,xn_282 + xn_283,2,United States,2026,True,2,USA
 drv_gallup_weekly_VNM,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.328,prob,derived from verified,VNM,overall,all,all,True,xn_324 + xn_325,2,Asia,2026,False,2,VNM
 drv_gallup_weekly_ZAF,Gallup / Microsoft,gallup_ai_freq_daily,2026-07-31,0.209,prob,derived from verified,ZAF,overall,all,all,True,xn_318 + xn_319,2,Sub-Saharan Africa,2026,True,2,ZAF
-risj_003,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.18,opt-in,verified,IND,overall,all,all,False,,3,Asia,2025,True,3,IND
-risj_004,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.03,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2025,True,3,GBR
-risj_012,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.14,opt-in,verified,KOR,overall,all,all,False,,3,Asia,2026,False,3,KOR
-risj_013,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.12,opt-in,verified,GRC,overall,all,all,False,,3,Europe,2026,False,3,GRC
-risj_014,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.04,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2026,True,3,GBR
-risj_015,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.13,opt-in,to_verify,BRA,overall,all,all,False,,3,Latin America,2026,True,3,BRA
-risj_016,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.12,opt-in,to_verify,IDN,overall,all,all,False,,3,Asia,2026,False,3,IDN
+risj_003,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.182,opt-in,verified,IND,overall,all,all,False,,3,Asia,2025,True,3,IND
+risj_004,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.027,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2025,True,3,GBR
+risj_012,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.138,opt-in,verified,KOR,overall,all,all,False,,3,Asia,2026,False,3,KOR
+risj_013,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.124,opt-in,verified,GRC,overall,all,all,False,,3,Europe,2026,False,3,GRC
+risj_014,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.038,opt-in,verified,GBR,overall,all,all,False,,3,Europe,2026,True,3,GBR
+risj_015,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.126,opt-in,verified,BRA,overall,all,all,False,,3,Latin America,2026,True,3,BRA
+risj_016,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.117,opt-in,verified,IDN,overall,all,all,False,,3,Asia,2026,False,3,IDN
 risj_017,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.11,opt-in,to_verify,MYS,overall,all,all,False,,3,Asia,2026,False,3,MYS
-risj_018,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.11,opt-in,to_verify,PER,overall,all,all,False,,3,Latin America,2026,False,3,PER
+risj_018,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.108,opt-in,verified,PER,overall,all,all,False,,3,Latin America,2026,False,3,PER
 risj_019,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.1,opt-in,to_verify,CHE,overall,all,all,False,,3,Europe,2026,False,3,CHE
-risj_020,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,BGR,overall,all,all,False,,3,Europe,2026,False,3,BGR
-risj_021,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,JPN,overall,all,all,False,,3,Asia,2026,True,3,JPN
-risj_022,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,AUS,overall,all,all,False,,3,Canada & Oceania,2026,True,3,AUS
-risj_023,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,to_verify,ARG,overall,all,all,False,,3,Latin America,2026,False,3,ARG
-risj_024,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.08,opt-in,to_verify,ESP,overall,all,all,False,,3,Europe,2026,True,3,ESP
-risj_025,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,SWE,overall,all,all,False,,3,Europe,2026,False,3,SWE
+risj_020,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.089,opt-in,verified,BGR,overall,all,all,False,,3,Europe,2026,False,3,BGR
+risj_021,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.09,opt-in,verified,JPN,overall,all,all,False,,3,Asia,2026,True,3,JPN
+risj_022,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.086,opt-in,verified,AUS,overall,all,all,False,,3,Canada & Oceania,2026,True,3,AUS
+risj_023,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.092,opt-in,verified,ARG,overall,all,all,False,,3,Latin America,2026,False,3,ARG
+risj_024,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.077,opt-in,verified,ESP,overall,all,all,False,,3,Europe,2026,True,3,ESP
+risj_025,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.067,opt-in,verified,SWE,overall,all,all,False,,3,Europe,2026,False,3,SWE
 risj_026,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,BEL,overall,all,all,False,,3,Europe,2026,True,3,BEL
-risj_027,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.07,opt-in,to_verify,TWN,overall,all,all,False,,3,Asia,2026,False,3,TWN
-risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,USA,overall,all,all,False,,3,United States,2026,True,3,USA
-risj_029,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,ITA,overall,all,all,False,,3,Europe,2026,False,3,ITA
-risj_030,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,DEU,overall,all,all,False,,3,Europe,2026,True,3,DEU
-risj_031,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,DNK,overall,all,all,False,,3,Europe,2026,False,3,DNK
-risj_032,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.14,opt-in,to_verify,TUR,overall,all,all,False,,3,Europe,2026,False,3,TUR
-risj_033,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,HUN,overall,all,all,False,,3,Europe,2026,False,3,HUN
-risj_034,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,HRV,overall,all,all,False,,3,Europe,2026,False,3,HRV
-risj_035,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FIN,overall,all,all,False,,3,Europe,2026,False,3,FIN
-risj_036,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FRA,overall,all,all,False,,3,Europe,2026,True,3,FRA
+risj_027,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.075,opt-in,verified,TWN,overall,all,all,False,,3,Asia,2026,False,3,TWN
+risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.064,opt-in,verified,USA,overall,all,all,False,,3,United States,2026,True,3,USA
+risj_029,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.062,opt-in,verified,ITA,overall,all,all,False,,3,Europe,2026,False,3,ITA
+risj_030,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,verified,DEU,overall,all,all,False,,3,Europe,2026,True,3,DEU
+risj_031,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.052,opt-in,verified,DNK,overall,all,all,False,,3,Europe,2026,False,3,DNK
+risj_032,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.142,opt-in,verified,TUR,overall,all,all,False,,3,Europe,2026,False,3,TUR
+risj_033,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.051,opt-in,verified,HUN,overall,all,all,False,,3,Europe,2026,False,3,HUN
+risj_034,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.051,opt-in,verified,HRV,overall,all,all,False,,3,Europe,2026,False,3,HRV
+risj_035,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.048,opt-in,verified,FIN,overall,all,all,False,,3,Europe,2026,False,3,FIN
+risj_036,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.054,opt-in,verified,FRA,overall,all,all,False,,3,Europe,2026,True,3,FRA
+risj_114,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.248,opt-in,verified,NGA,overall,all,all,False,,3,Sub-Saharan Africa,2025,False,3,NGA
+risj_115,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.204,opt-in,verified,KEN,overall,all,all,False,,3,Sub-Saharan Africa,2025,False,3,KEN
+risj_116,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.105,opt-in,verified,ZAF,overall,all,all,False,,3,Sub-Saharan Africa,2025,True,3,ZAF
+risj_117,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.072,opt-in,verified,KOR,overall,all,all,False,,3,Asia,2025,False,3,KOR
+risj_118,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.101,opt-in,verified,MAR,overall,all,all,False,,3,Middle East & N. Africa,2025,False,3,MAR
+risj_119,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.081,opt-in,verified,TUR,overall,all,all,False,,3,Europe,2025,False,3,TUR
+risj_120,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.063,opt-in,verified,GRC,overall,all,all,False,,3,Europe,2025,False,3,GRC
+risj_121,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.086,opt-in,verified,HKG,overall,all,all,False,,3,Asia,2025,False,3,HKG
+risj_122,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.092,opt-in,verified,BRA,overall,all,all,False,,3,Latin America,2025,True,3,BRA
+risj_123,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.091,opt-in,verified,IDN,overall,all,all,False,,3,Asia,2025,False,3,IDN
+risj_124,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.051,opt-in,verified,JPN,overall,all,all,False,,3,Asia,2025,True,3,JPN
+risj_125,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.075,opt-in,verified,SGP,overall,all,all,False,,3,Asia,2025,True,3,SGP
+risj_126,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.061,opt-in,verified,CZE,overall,all,all,False,,3,Europe,2025,False,3,CZE
+risj_127,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.068,opt-in,verified,POL,overall,all,all,False,,3,Europe,2025,True,3,POL
+risj_128,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.051,opt-in,verified,BGR,overall,all,all,False,,3,Europe,2025,False,3,BGR
+risj_129,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.065,opt-in,verified,PER,overall,all,all,False,,3,Latin America,2025,False,3,PER
+risj_130,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.055,opt-in,verified,SRB,overall,all,all,False,,3,Europe,2025,False,3,SRB
+risj_131,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.059,opt-in,verified,AUS,overall,all,all,False,,3,Canada & Oceania,2025,True,3,AUS
+risj_132,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.067,opt-in,verified,MEX,overall,all,all,False,,3,Latin America,2025,True,3,MEX
+risj_133,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.051,opt-in,verified,ARG,overall,all,all,False,,3,Latin America,2025,False,3,ARG
+risj_134,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.045,opt-in,verified,ROU,overall,all,all,False,,3,Europe,2025,False,3,ROU
+risj_135,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.06,opt-in,verified,COL,overall,all,all,False,,3,Latin America,2025,False,3,COL
+risj_136,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.057,opt-in,verified,THA,overall,all,all,False,,3,Asia,2025,False,3,THA
+risj_137,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.036,opt-in,verified,ESP,overall,all,all,False,,3,Europe,2025,True,3,ESP
+risj_138,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.052,opt-in,verified,IRL,overall,all,all,False,,3,Europe,2025,False,3,IRL
+risj_139,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.057,opt-in,verified,TWN,overall,all,all,False,,3,Asia,2025,False,3,TWN
+risj_140,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.04,opt-in,verified,PRT,overall,all,all,False,,3,Europe,2025,False,3,PRT
+risj_141,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.045,opt-in,verified,NOR,overall,all,all,False,,3,Europe,2025,False,3,NOR
+risj_142,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.042,opt-in,verified,SWE,overall,all,all,False,,3,Europe,2025,False,3,SWE
+risj_143,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.047,opt-in,verified,NLD,overall,all,all,False,,3,Europe,2025,False,3,NLD
+risj_144,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.044,opt-in,verified,ITA,overall,all,all,False,,3,Europe,2025,False,3,ITA
+risj_145,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.037,opt-in,verified,CHL,overall,all,all,False,,3,Latin America,2025,False,3,CHL
+risj_146,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.053,opt-in,verified,AUT,overall,all,all,False,,3,Europe,2025,False,3,AUT
+risj_147,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.068,opt-in,verified,USA,overall,all,all,False,,3,United States,2025,True,3,USA
+risj_148,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.036,opt-in,verified,SVK,overall,all,all,False,,3,Europe,2025,False,3,SVK
+risj_149,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.038,opt-in,verified,FRA,overall,all,all,False,,3,Europe,2025,True,3,FRA
+risj_150,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.043,opt-in,verified,DNK,overall,all,all,False,,3,Europe,2025,False,3,DNK
+risj_151,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.03,opt-in,verified,HRV,overall,all,all,False,,3,Europe,2025,False,3,HRV
+risj_152,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.043,opt-in,verified,DEU,overall,all,all,False,,3,Europe,2025,True,3,DEU
+risj_153,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.044,opt-in,verified,HUN,overall,all,all,False,,3,Europe,2025,False,3,HUN
+risj_154,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.029,opt-in,verified,FIN,overall,all,all,False,,3,Europe,2025,False,3,FIN
+risj_165,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.32,opt-in,verified,NGA,overall,all,all,False,,3,Sub-Saharan Africa,2026,False,3,NGA
+risj_166,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.258,opt-in,verified,KEN,overall,all,all,False,,3,Sub-Saharan Africa,2026,False,3,KEN
+risj_167,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.215,opt-in,verified,IND,overall,all,all,False,,3,Asia,2026,True,3,IND
+risj_168,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.176,opt-in,verified,ZAF,overall,all,all,False,,3,Sub-Saharan Africa,2026,True,3,ZAF
+risj_169,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.147,opt-in,verified,MAR,overall,all,all,False,,3,Middle East & N. Africa,2026,False,3,MAR
+risj_170,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.13,opt-in,verified,HKG,overall,all,all,False,,3,Asia,2026,False,3,HKG
+risj_171,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.108,opt-in,verified,SGP,overall,all,all,False,,3,Asia,2026,True,3,SGP
+risj_172,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.094,opt-in,verified,CZE,overall,all,all,False,,3,Europe,2026,False,3,CZE
+risj_173,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.102,opt-in,verified,POL,overall,all,all,False,,3,Europe,2026,True,3,POL
+risj_174,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.089,opt-in,verified,SRB,overall,all,all,False,,3,Europe,2026,False,3,SRB
+risj_175,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.096,opt-in,verified,MEX,overall,all,all,False,,3,Latin America,2026,True,3,MEX
+risj_176,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.076,opt-in,verified,ROU,overall,all,all,False,,3,Europe,2026,False,3,ROU
+risj_177,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.091,opt-in,verified,COL,overall,all,all,False,,3,Latin America,2026,False,3,COL
+risj_178,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.08,opt-in,verified,THA,overall,all,all,False,,3,Asia,2026,False,3,THA
+risj_179,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.073,opt-in,verified,IRL,overall,all,all,False,,3,Europe,2026,False,3,IRL
+risj_180,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.068,opt-in,verified,PRT,overall,all,all,False,,3,Europe,2026,False,3,PRT
+risj_181,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.072,opt-in,verified,NOR,overall,all,all,False,,3,Europe,2026,False,3,NOR
+risj_182,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.066,opt-in,verified,NLD,overall,all,all,False,,3,Europe,2026,False,3,NLD
+risj_183,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.069,opt-in,verified,CHL,overall,all,all,False,,3,Latin America,2026,False,3,CHL
+risj_184,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.062,opt-in,verified,AUT,overall,all,all,False,,3,Europe,2026,False,3,AUT
+risj_185,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.061,opt-in,verified,SVK,overall,all,all,False,,3,Europe,2026,False,3,SVK
 xn_361,Eurostat,eurostat_genai_3m,2025-06-30,0.3942,prob,verified,AUT,overall,all,all,False,,4,Europe,2025,False,4,Austria
 xn_362,Eurostat,eurostat_genai_3m,2025-06-30,0.4201,prob,verified,BEL,overall,all,all,False,,4,Europe,2025,True,4,Belgium
 xn_364,Eurostat,eurostat_genai_3m,2025-06-30,0.225,prob,verified,BGR,overall,all,all,False,,4,Europe,2025,False,4,Bulgaria
