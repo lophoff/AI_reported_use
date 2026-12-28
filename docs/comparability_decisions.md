@@ -208,3 +208,36 @@ probability-based everywhere, puts the US (45%) near the top. **[check]**
 **D-d4. Region value.** Unweighted mean of the countries each source covers;
 the Google/Ipsos trend uses only the 15 countries in all three waves. Regions
 with one or two countries are labeled with the count.
+
+## Interactive chart: every US figure
+
+**D-e1. No lines.** The chart shows every US row, so neighboring marks usually
+come from different questions. No marks are joined, not even repeats of one
+question; figure (a) is the place for trends.
+
+**D-e2. Three things must not be confused, so each has its own mark.** Filled =
+share of everyone surveyed; hollow = share of workers or another subset; hollow
+with a dot = share of AI users only. A slash marks a number that is not a share
+who use AI (`value_type` other than `use`): never-use shares, single answer
+options, contact or comparison items, plans.
+
+**D-e3. Starting view.** Overall results, asked of everyone or of workers,
+`value_type = use`. Everything else is one click away, and the page says how
+many figures are showing. **[check]**
+
+**D-e4. Colors.** Thirteen categories are more than a reader can tell apart, so
+learning, entertainment, information search, shopping and other share one color
+and keep their own names in the details and a filter. The nine colors were
+chosen so that every pair stays apart (OKLab distance x 100 of at least 15 in
+normal vision and at least 8 under simulated protanopia and deuteranopia), on
+the light and the dark page.
+
+**D-e5. How often.** "Any use" pools ever, past-year, past-3-month and
+any-frequency items; the details show each item's own period. Thresholds such as
+"often or sometimes", and items with no printed period, are "Other or not
+stated". **[check]**
+
+**D-e6. Error bars.** Read from `ci_lo` and `ci_hi`; a row without them is
+drawn without a bar and says so. Most bars assume simple random sampling, which
+understates the uncertainty of weighted samples and has no strict meaning for
+opt-in samples; the page says this.

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI use in US surveys</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Kind-of-use colors: every pair clears OKLab distance 15 in normal vision
+   and 8 under simulated protanopia and deuteranopia, in both themes. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16191d);--ink:light-dark(#101418,#eceef0);--soft:light-dark(#59626b,#a3abb3);
+--line:light-dark(#e3e6e9,#2c3137);--axis:light-dark(#b9bfc5,#4a5158);--wash:light-dark(#f3f5f6,#1f2429);
+--card:light-dark(#ffffff,#20252a);--link:light-dark(#1d4fc4,#8db4ff);
+--k0:light-dark(#9aa3ad,#7d8791);--k1:light-dark(#3e55df,#3969d9);--k2:light-dark(#af761e,#b44f00);
+--k3:light-dark(#177f8e,#58e6ea);--k4:light-dark(#ba6fe4,#ba7cf5);--k5:light-dark(#c33355,#e399a8);
+--k6:light-dark(#702759,#a840a2);--k7:light-dark(#28bc5e,#3eb044);--k8:light-dark(#5f4f00,#fcc447)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+main{position:relative;max-width:1320px;margin:0 auto;padding:24px 20px 56px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:20px;margin:40px 0 8px}
+p{margin:0 0 10px;max-width:74ch}.soft{color:var(--soft)}
+#draft{background:var(--wash);border-radius:8px;padding:8px 12px;font-size:14px;margin:0 0 16px;max-width:none}
+#draft:empty{display:none}
+a{color:var(--link);overflow-wrap:anywhere}
+button,select,input{font:inherit;font-size:14px;color:inherit}
+.row{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.row>span{font-size:13px;color:var(--soft);width:98px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 11px;border:1px solid var(--line);border-radius:17px;background:none;cursor:pointer;text-align:start}
+.chip svg{flex:none}.chip i{font-style:normal;color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.off{opacity:.5}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.views{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:18px 0 12px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 14px;min-height:38px;cursor:pointer}
+.seg button+button{border-inline-start:1px solid var(--axis)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+details>summary{cursor:pointer;font-size:14px;padding:8px 0}
+.more{display:flex;flex-wrap:wrap;gap:12px 16px;padding:4px 0 10px}
+.more label{display:grid;gap:3px;font-size:13px;color:var(--soft)}
+.more select,.more input{min-height:38px;padding:4px 8px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}
+#count{font-size:15px;margin:12px 0 4px;max-width:none}#count b{font-size:20px}
+#plot{position:relative;outline-offset:4px;touch-action:pan-y pinch-zoom}
+#plot.split{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px 22px}
+figure{margin:0}figcaption{font-size:14px;font-weight:600;display:flex;gap:7px;align-items:center}
+figcaption span{font-weight:400;color:var(--soft)}
+svg.chart{display:block;width:100%;cursor:crosshair}
+svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+.views label{display:inline-flex;gap:6px;align-items:center;min-height:38px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--soft);margin:8px 0 0;padding:0;list-style:none}
+.key li{display:flex;gap:6px;align-items:center}
+#card{position:absolute;z-index:5;width:360px;background:var(--card);border:1px solid var(--axis);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.42;box-shadow:0 8px 28px rgb(0 0 0/.18);pointer-events:none}
+#card[hidden]{display:none}#card.pin{pointer-events:auto;max-height:min(560px,80vh);overflow:auto;border-color:var(--ink)}
+#card .big{font-size:26px;font-weight:700;line-height:1.1}#card .ci{color:var(--soft);font-size:13px}
+#card .what{font-weight:600;margin:4px 0 6px;display:flex;gap:7px;align-items:baseline}
+#card .what svg{flex:none;align-self:center}
+#card blockquote{margin:0 0 8px;padding:0}
+#card dl{display:grid;grid-template-columns:92px 1fr;gap:3px 8px;margin:0;font-size:13px}
+#card dt{color:var(--soft)}#card dd{margin:0;overflow-wrap:anywhere}
+#card .warn{background:var(--wash);border-radius:6px;padding:5px 8px;font-size:13px;margin:0 0 8px}
+#card .bar{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:-2px 0 6px;font-size:13px;color:var(--soft)}
+#card .bar button{border:1px solid var(--axis);background:var(--bg);border-radius:8px;min-width:38px;min-height:34px;cursor:pointer}
+#card .tip{color:var(--soft);font-size:12px;margin:8px 0 0}
+.scroll{overflow-x:auto;border-top:1px solid var(--axis)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+th,td{text-align:start;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pager{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.pager button{border:1px solid var(--axis);background:none;border-radius:8px;min-height:38px;padding:4px 14px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.empty{padding:60px 0;color:var(--soft)}
+@media(max-width:700px){
+main{padding:18px 14px 48px}
+.row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px}.chip{min-height:40px;flex:none}.row>span{width:auto;margin-inline-end:4px}.more label{width:calc(50% - 8px)}.more select,.more input{width:100%;font-size:16px;min-height:44px}
+#card,#card.pin{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:max(8px,env(safe-area-inset-bottom,0px));width:auto;max-height:56vh;overflow:auto}
+#card .bar button{min-width:44px;min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<p id="draft"></p>
+<h1>AI use in US surveys</h1>
+<p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend line.</p>
+<div class="views">
+<div class="seg" role="group" aria-label="How much to show"><button id="v-main">Main figures</button><button id="v-all">Everything</button></div>
+<div class="seg" role="group" aria-label="Layout"><button id="l-one">One chart</button><button id="l-split">One chart per kind</button></div>
+<label><input type="checkbox" id="bars" checked> Error bars</label>
+</div>
+<div id="filters"></div>
+<details id="morebox"><summary>More filters</summary><div class="more" id="more"></div><div id="filters2"></div></details>
+<p id="count" aria-live="polite"></p>
+<div id="plot" tabindex="0" role="group" aria-label="Chart of survey figures by date. Use the left and right arrow keys to step through the marks, Enter to keep the details open and Escape to close them."></div>
+<ul class="key" id="key"></ul>
+<div id="card" role="dialog" aria-label="Survey figure" hidden></div>
+<h2>How to read the error bars</h2>
+<p id="barnote"></p>
+<h2 id="tablehead">The figures shown</h2>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Survey</th><th>Kind of use</th><th>How often</th><th>Share</th><th>Sample size</th><th>Sample</th><th>Question</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+{
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const T = DATA.texts, ROWS = DATA.rows, KINDS = DATA.kinds;
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+// ---------------------------------------------------------------- labels
+// Nine colors. The five least common kinds share one ("other uses") and
+// stay separate in the details, the table and the "Exact kind" filter.
+const GROUPS = ["General use", "Work", "Personal", "News", "Politics", "Election",
+  "Therapy or companionship", "Health", "Other uses"];
+const groupOf = k => Math.min(k, 8);
+const SAMPLE = {prob: "Probability", optin: "Opt-in", mixed: "Mixed", none: "Not stated"};
+const FREQ = {any: "Any use", monthly: "Past month", weekly: "Weekly", daily: "Daily", other: "Other or not stated"};
+const ASKED = {all: "Everyone", workers: "Workers", users: "AI users only", other: "Another subset"};
+const TYPE = {use: "Share who use", never: "Share who never use", single: "One answer option", contact: "Contact or comparison", plans: "Plans or likelihood"};
+const FACETS = {
+  g: {name: "Kind of use", get: r => r.c, opts: GROUPS.map((n, i) => [i, n])},
+  s: {name: "Sample", get: r => r.s, opts: Object.entries(SAMPLE)},
+  f: {name: "How often", get: r => r.f, opts: Object.entries(FREQ)},
+  a: {name: "Asked of", get: r => r.a, opts: Object.entries(ASKED), more: 1},
+  t: {name: "The number is", get: r => r.t, opts: Object.entries(TYPE), more: 1}};
+const day = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
+for (const r of ROWS) {
+  r.c = groupOf(r.k); r.x = r.d ? day(r.d) : null;
+  r.sub = r.g ? r.g : "";
+  r.find = [T[r.o], T[r.sv], T[r.q], T[r.pop], T[r.r], T[r.tl], KINDS[r.k], r.g ? T[r.gl] : "", r.id].join(" ").toLowerCase();
+}
+const DATED = ROWS.filter(r => r.x !== null);
+const YEARS = [...new Set(DATED.map(r => +r.d.slice(0, 4)))].sort();
+
+// ----------------------------------------------------------------- state
+const MAIN = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(["all", "workers"]), t: new Set(["use"]), sub: "overall", org: "", kind: "", year: "", q: ""});
+const ALL = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(), t: new Set(), sub: "", org: "", kind: "", year: "", q: ""});
+let st = MAIN(), split = false, bars = true, page = 0, shown = [], focusGroup = null;
+let cur = null, pinned = false, near = [];
+
+const passes = (r, skip) => {
+  for (const k in FACETS) if (k !== skip && st[k].size && !st[k].has(FACETS[k].get(r))) return false;
+  if (st.sub === "overall" ? r.sub : st.sub && st.sub !== r.sub) return false;
+  if (st.org && T[r.o] !== st.org) return false;
+  if (st.kind !== "" && r.k !== +st.kind) return false;
+  if (st.year && !(r.d && +r.d.slice(0, 4) >= +st.year)) return false;
+  return !st.q || st.q.split(/\s+/).every(w => r.find.includes(w));
+};
+
+// --------------------------------------------------------------- symbols
+const el = (tag, at = {}, ...kids) => { const e = document.createElement(tag);
+  for (const k in at) k === "text" ? e.textContent = at[k] : e.setAttribute(k, at[k]);
+  e.append(...kids.filter(Boolean)); return e; };
+const sv = (tag, at = {}) => { const e = document.createElementNS(NS, tag);
+  for (const k in at) e.setAttribute(k, at[k]); return e; };
+const SHAPE = {
+  prob: r => `M${-r} 0a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`,
+  optin: r => `M0 ${-1.25 * r}L${1.2 * r} ${.85 * r}H${-1.2 * r}Z`,
+  mixed: r => `M${-.9 * r} ${-.9 * r}h${1.8 * r}v${1.8 * r}h${-1.8 * r}Z`,
+  none: r => `M${-r} ${-r}L${r} ${r}M${r} ${-r}L${-r} ${r}`};
+// Filled = share of everyone surveyed; hollow = share of workers or another
+// subset; hollow with a dot = share of AI users. A slash marks the numbers
+// that are not a share who use AI.
+function mark(r, x, y, size) {
+  const g = sv("g", {transform: `translate(${x} ${y})`}), col = `var(--k${r.c})`;
+  const open = r.s === "none" || r.a !== "all";
+  g.append(sv("path", {d: SHAPE[r.s](size), fill: r.s === "none" ? "none" : open ? "var(--bg)" : col,
+    stroke: open ? col : "var(--bg)", "stroke-width": open ? 1.7 : .9, "stroke-linejoin": "round"}));
+  if (r.a === "users") g.append(sv("circle", {r: size * .36, fill: col}));
+  if (r.t !== "use") g.append(sv("path", {d: `M${-1.7 * size} ${1.7 * size}L${1.7 * size} ${-1.7 * size}`, stroke: "var(--ink)", "stroke-width": 1.2}));
+  return g;
+}
+const glyph = r => { const s = sv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16", "aria-hidden": "true"}); s.append(mark(r, 0, 0, 4.8)); return s; };
+const glyphOf = o => glyph({c: 0, s: "prob", t: "use", a: "all", ...o});
+
+// --------------------------------------------------------------- filters
+const chips = {};
+for (const k in FACETS) {
+  const F = FACETS[k], fs = el("div", {class: "row", role: "group", "aria-label": F.name}, el("span", {text: F.name}));
+  for (const [v, name] of F.opts) {
+    if (!ROWS.some(r => F.get(r) === v)) continue;
+    const b = el("button", {type: "button", class: "chip", id: `f-${k}-${v}`});
+    if (k === "g") b.append(glyphOf({c: v})); if (k === "s") b.append(glyphOf({s: v}));
+    b.append(name, el("i")); chips[`${k}|${v}`] = b;
+    b.onclick = () => { st[k].has(v) ? st[k].delete(v) : st[k].add(v); update(); };
+    if (k === "g") { b.onpointerenter = e => { if (e.pointerType === "mouse") { focusGroup = v; dim(); } }; b.onpointerleave = () => { focusGroup = null; dim(); }; }
+    fs.append(b);
+  }
+  (F.more ? $("filters2") : $("filters")).append(fs);
+}
+const select = (id, name, opts, set) => { const s = el("select", {id});
+  for (const [v, t] of opts) s.append(el("option", {value: v, text: t}));
+  s.onchange = () => { set(s.value); update(); }; $("more").append(el("label", {text: name}, s)); return s; };
+const orgs = [...new Set(ROWS.map(r => T[r.o]))].sort((a, b) => a.localeCompare(b));
+const subs = [...new Set(ROWS.map(r => r.sub).filter(Boolean))].sort();
+const box = el("input", {id: "q", type: "search", placeholder: "Words in the question or survey"});
+box.oninput = () => { st.q = box.value.trim().toLowerCase(); update(); };
+$("more").append(el("label", {text: "Search"}, box));
+const sYear = select("year", "Dates", [["", "All dates"], ...YEARS.slice(1).map(y => [y, `${y} on`])], v => st.year = v);
+const sSub = select("sub", "Groups", [["overall", "Overall results only"], ["", "Overall and all subgroups"], ...subs.map(s => [s, `By ${s === "other" ? "other traits" : s}`])], v => st.sub = v);
+const sOrg = select("org", "Organization", [["", "All organizations"], ...orgs.map(o => [o, o])], v => st.org = v);
+const sKind = select("kind", "Exact kind", [["", "All kinds"], ...KINDS.map((k, i) => [i, cap(k)])], v => st.kind = v);
+const reset = s => { st = s; box.value = ""; sYear.value = sOrg.value = sKind.value = ""; sSub.value = st.sub; update(); };
+$("v-main").onclick = () => reset(MAIN()); $("v-all").onclick = () => reset(ALL());
+$("l-one").onclick = () => { split = false; update(); }; $("l-split").onclick = () => { split = true; update(); };
+$("bars").onchange = e => { bars = e.target.checked; draw(); };
+
+// ----------------------------------------------------------------- chart
+let frames = [], hits = [], hot = null;
+const pct = p => { const v = 100 * p; return (Math.abs(v - Math.round(v)) < .05 ? Math.round(v) : v.toFixed(1)) + "%"; };
+const same = (a, b) => ["g", "s", "f", "a", "t"].every(k => a[k].size === b[k].size && [...a[k]].every(v => b[k].has(v))) && ["sub", "org", "kind", "year", "q"].every(k => a[k] === b[k]);
+function update() {
+  shown = ROWS.filter(r => passes(r)); page = 0; close();
+  for (const k in FACETS) { const tally = new Map();
+    for (const r of ROWS) if (passes(r, k)) { const v = FACETS[k].get(r); tally.set(v, (tally.get(v) || 0) + 1); }
+    for (const [v] of FACETS[k].opts) { const b = chips[`${k}|${v}`]; if (!b) continue;
+      const n = tally.get(v) || 0; b.lastChild.textContent = n.toLocaleString("en-US");
+      b.setAttribute("aria-pressed", st[k].has(v)); b.classList.toggle("off", !n || (st[k].size > 0 && !st[k].has(v))); } }
+  $("v-main").setAttribute("aria-pressed", same(st, MAIN())); $("v-all").setAttribute("aria-pressed", same(st, ALL()));
+  $("l-one").setAttribute("aria-pressed", !split); $("l-split").setAttribute("aria-pressed", split);
+  const undated = shown.filter(r => r.x === null).length, plotted = shown.length - undated;
+  const waves = new Set(shown.map(r => r.o + "|" + r.d)).size;
+  $("count").replaceChildren("Showing ", el("b", {text: plotted.toLocaleString("en-US")}), ` of ${ROWS.length.toLocaleString("en-US")} figures, from ${waves.toLocaleString("en-US")} survey waves.` +
+    (undated ? ` ${undated} more ${undated === 1 ? "has" : "have"} no date and ${undated === 1 ? "is" : "are"} only in the table.` : "") +
+    (same(st, MAIN()) ? " Main figures leave out subgroups, shares of AI users only and numbers that are not a share who use AI." : ""));
+  const noBar = shown.filter(r => r.lo === null).length;
+  $("barnote").textContent = `Bars are 95% intervals. ${noBar.toLocaleString("en-US")} of the ${shown.length.toLocaleString("en-US")} figures shown have no bar, because no sample size is recorded for them yet. ` +
+    "Most bars are worked out from the sample size as if the survey were a simple random sample; a figure's details say where its bar comes from. Survey weights make the real uncertainty larger, and an opt-in sample has no margin of error in the strict sense, so read each bar as the least uncertainty there is. No bar covers differences in wording.";
+  draw(); table();
+}
+function draw() {
+  const P = $("plot"), W = P.clientWidth; P.replaceChildren(); P.classList.toggle("split", split); frames = []; hits = [];
+  const pts = shown.filter(r => r.x !== null);
+  if (!pts.length) { P.append(el("p", {class: "empty", text: "No figure fits these filters. Remove one to see more."})); return; }
+  const from = Date.UTC(st.year ? +st.year : YEARS[0] < 2023 ? 2022 : YEARS[0], st.year || YEARS[0] >= 2023 ? 0 : 11, 1);
+  const last = Math.max(...DATED.map(r => r.x)), to = last + 25 * 864e5;
+  const groups = split ? GROUPS.map((n, i) => [n, i, pts.filter(r => r.c === i)]).filter(g => g[2].length) : [["", null, pts]];
+  for (const [name, gi, set] of groups) {
+    const fig = el("figure");
+    if (split) fig.append(el("figcaption", {}, glyphOf({c: gi}), name, el("span", {text: String(set.length)})));
+    P.append(fig);
+    const w = fig.clientWidth || W, h = split ? 230 : Math.round(Math.min(640, Math.max(430, w * .5)));
+    const m = {l: 44, r: 8, t: 10, b: 26}, small = w < 600, size = split ? 3.4 : small ? 3.5 : 4.3;
+    const X = t => m.l + (t - from) / (to - from) * (w - m.l - m.r), Y = p => h - m.b - p * (h - m.t - m.b);
+    const s = sv("svg", {class: "chart", viewBox: `0 0 ${w} ${h}`, height: h, "aria-hidden": "true"});
+    for (let p = 0; p <= 10; p += 2) { const y = Y(p / 10);
+      s.append(sv("line", {x1: m.l, x2: w - m.r, y1: y, y2: y, stroke: p ? "var(--line)" : "var(--axis)"}));
+      const t = sv("text", {x: m.l - 7, y: y + 4, "text-anchor": "end"}); t.textContent = p * 10 + "%"; s.append(t); }
+    const a = new Date(from), months = (to - from) / 2.63e9, step = months > 30 ? (w < 420 ? 12 : 6) : w < 420 ? 6 : 3;
+    for (let y = a.getUTCFullYear(); y <= new Date(to).getUTCFullYear(); y++) for (let q = 0; q < 12; q += step) {
+      const t0 = Date.UTC(y, q, 1); if (t0 < from || t0 > to) continue; const x = X(t0);
+      s.append(sv("line", {x1: x, x2: x, y1: q ? h - m.b : m.t, y2: h - m.b + 5, stroke: q ? "var(--axis)" : "var(--line)"}));
+      if (x > w - 26) continue;
+      const t = sv("text", {x, y: h - 7, "text-anchor": "middle"}); t.textContent = q ? ["Jan", "Apr", "Jul", "Oct"][q / 3] : String(y); s.append(t); }
+    const gb = sv("g"), gm = sv("g"), gh = sv("g"); s.append(gb, gm, gh); fig.append(s);
+    // Common kinds first, so that rare ones are drawn on top of them
+    const size_ = {}; for (const r of set) size_[r.c] = (size_[r.c] || 0) + 1;
+    const f = {svg: s, over: gh, w, h, size, items: []};
+    for (const r of [...set].sort((p, q) => size_[q.c] - size_[p.c])) {
+      const x = X(r.x), y = Y(r.p), it = {r, x, y, y1: r.lo === null ? y : Y(r.hi), y2: r.lo === null ? y : Y(r.lo), f};
+      if (bars && r.lo !== null) { it.b = sv("line", {x1: x, x2: x, y1: it.y1, y2: it.y2, stroke: `var(--k${r.c})`, "stroke-width": 1.3, "stroke-opacity": .45}); gb.append(it.b); }
+      it.m = mark(r, x, y, size); gm.append(it.m); f.items.push(it); hits.push(it);
+    }
+    frames.push(f);
+  }
+  dim();
+}
+function dim() { for (const it of hits) { const o = focusGroup === null || it.r.c === focusGroup ? 1 : .1;
+  it.m.setAttribute("opacity", o); if (it.b) it.b.setAttribute("opacity", o); } }
+
+// --------------------------------------------------------------- picking
+// The nearest mark or error bar within reach wins; marks lying on top of
+// it can be stepped through in the pinned card.
+function pick(f, e) {
+  const b = f.svg.getBoundingClientRect(), px = (e.clientX - b.left) * f.w / b.width, py = (e.clientY - b.top) * f.h / b.height;
+  let best = null, bd = e.pointerType === "mouse" ? 22 : 34;
+  for (const it of f.items) {
+    if (focusGroup !== null && it.r.c !== focusGroup) continue;
+    let d = Math.hypot(it.x - px, it.y - py);
+    if (bars && it.b) d = Math.min(d, Math.hypot(it.x - px, py < it.y1 ? it.y1 - py : py > it.y2 ? py - it.y2 : 0) + 5);
+    if (d < bd) { bd = d; best = it; }
+  }
+  return best;
+}
+const around = it => { const reach = matchMedia("(max-width:700px)").matches ? 13 : 7;
+  return it.f.items.map(o => [Math.hypot(o.x - it.x, o.y - it.y), o]).filter(o => o[0] <= reach).sort((a, b) => a[0] - b[0]).map(o => o[1]); };
+const frameAt = e => frames.find(f => f.svg.contains(e.target) || f.svg === e.target);
+$("plot").addEventListener("pointermove", e => { if (pinned || e.pointerType !== "mouse") return; const f = frameAt(e), it = f && pick(f, e);
+  if (it) { if (it !== cur) show(it, false); } else if (cur) close(); });
+$("plot").addEventListener("pointerleave", () => { if (!pinned) close(); });
+$("plot").addEventListener("click", e => { const f = frameAt(e); if (!f) return; const it = pick(f, e); it ? show(it, true) : close(); });
+$("plot").addEventListener("keydown", e => {
+  const order = [...hits].sort((a, b) => a.r.x - b.r.x || a.r.p - b.r.p); let i = order.indexOf(cur);
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); if (!order.length) return;
+    i = e.key === "ArrowRight" ? (i + 1) % order.length : (i <= 0 ? order.length : i) - 1; show(order[i], false); }
+  else if (e.key === "Enter" && cur && e.target === $("plot")) { show(cur, true); $("card").querySelector("button")?.focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { close(); $("plot").focus(); } });
+
+// --------------------------------------------------------------- details
+const PREF = "[paraphrase]";
+function question(r) { const q = T[r.q];
+  if (!q || q.toLowerCase() === "not printed") return "The exact question is not printed in the source.";
+  return q.toLowerCase().startsWith(PREF) ? `Paraphrased, exact wording not printed: ${q.slice(PREF.length).trim()}` : `\u201c${q}\u201d`; }
+const safe = u => { try { const x = new URL(u); return x.protocol === "https:" && !x.username ? x : null; } catch { return null; } };
+function link(r) { const u = safe(T[r.u]); if (!u) return document.createTextNode("No link recorded");
+  return el("a", {href: u.href, target: "_blank", rel: "noopener noreferrer", text: u.hostname.replace(/^www\./, "") }); }
+function sampleText(r) { return {prob: "Probability sample", optin: "Opt-in online sample", mixed: "Mixed: probability recruits plus opt-in", none: "Type not stated"}[r.s]; }
+const WARN = {never: "This is the share who do NOT use AI (or not for this).", single: "This is one answer option, not a running total.", contact: "This counts contact with AI or a comparison, not a plain share who use it.", plans: "This counts plans or likelihood, not only actual use."};
+const PLACE = {pub_date: "publication date, field dates not printed", "field_start+45d": "45 days after the start, end date not printed", "field_end (month only)": "end of the month, day not printed", "field_end (year only)": "end of the year, month not printed"};
+function details(r, full) {
+  const F = document.createDocumentFragment();
+  F.append(el("div", {}, el("span", {class: "big", text: pct(r.p)}), " ", el("span", {class: "ci", text: r.lo === null ? (r.n ? "no error bar recorded" : "no error bar: sample size not recorded") : `95% interval ${pct(r.lo)} to ${pct(r.hi)}`})));
+  F.append(el("div", {class: "what"}, glyph(r), `${cap(KINDS[r.k])}, ${FREQ[r.f].toLowerCase()}${r.g ? ` \u2013 ${T[r.gl]}` : ""}`));
+  if (WARN[r.t]) F.append(el("p", {class: "warn", text: WARN[r.t]}));
+  if (!r.v) F.append(el("p", {class: "warn", text: "Not yet checked against the original source."}));
+  F.append(el("blockquote", {text: question(r)}));
+  const dl = el("dl"), add = (k, v) => { if (v) dl.append(el("dt", {text: k}), el("dd", {}, v)); };
+  const base = T[r.b], pop = T[r.pop];
+  add("Survey", T[r.sv].toLowerCase().includes(T[r.o].toLowerCase()) ? T[r.sv] : `${T[r.o]}: ${T[r.sv]}`);
+  add("In the field", T[r.w]); add("Period asked", T[r.r]);
+  add("Asked about", T[r.tl].replace(/^other: /, ""));
+  add("Asked of", base === "all" ? pop : base === "workers" ? (/employ|worker/i.test(pop) ? pop : `${pop}, workers`) :
+    base.startsWith("users") ? `${pop}, ${base === "users_weekly" ? "weekly" : ""} AI users only`.replace("  ", " ") : base === "other" ? `${pop}, a subset (see the source)` : `${pop}: ${base.replace(/^other\((.*)\)$/, "$1")}`);
+  if (r.g) add("Group", `${cap(r.g)}: ${T[r.gl]}`);
+  add("Sample size", r.n ? r.n.toLocaleString("en-US") : "Not recorded yet"); if (full) add("No answer", T[r.na]); add("Sample", sampleText(r));
+  add("Calculated as", T[r.h]); if (full && r.lo !== null) add("Error bar", cap(T[r.cs] || "source not recorded"));
+  if (full && PLACE[r.ds]) add("Placed at", PLACE[r.ds]);
+  add("Source", link(r)); if (full) { add("Notes", T[r.nt]); add("Row", r.id); }
+  F.append(dl); return F;
+}
+function show(it, pin) {
+  cur = it; pinned = pin; const C = $("card"), r = it.r; C.hidden = false; C.classList.toggle("pin", pin);
+  if (!near.includes(it) || !pin) near = around(it);
+  C.replaceChildren();
+  if (pin) { const i = near.indexOf(it), go = d => { show(near[(i + d + near.length) % near.length], true); C.querySelector(d < 0 ? "[data-b]" : "[data-n]")?.focus(); };
+    const bar = el("div", {class: "bar"});
+    if (near.length > 1) { const p = el("button", {type: "button", "data-b": "", "aria-label": "Previous mark here", text: "\u2039"}), n = el("button", {type: "button", "data-n": "", "aria-label": "Next mark here", text: "\u203a"});
+      p.onclick = () => go(-1); n.onclick = () => go(1); bar.append(el("span", {}, p, ` ${i + 1} of ${near.length} here `, n)); } else bar.append(el("span"));
+    const x = el("button", {type: "button", "aria-label": "Close", text: "\u2715"}); x.onclick = () => close(); bar.append(x); C.append(bar); }
+  C.append(details(r, pin));
+  if (!pin) C.append(el("p", {class: "tip", text: near.length > 1 ? `Click to keep this open and use the link. ${near.length - 1} more ${near.length > 2 ? "marks" : "mark"} right here.` : "Click to keep this open and use the link."}));
+  C.scrollTop = 0; hot?.remove(); hot = sv("g");
+  if (r.lo !== null) hot.append(sv("line", {x1: it.x, x2: it.x, y1: it.y1, y2: it.y2, stroke: "var(--ink)", "stroke-width": 2}));
+  hot.append(sv("circle", {cx: it.x, cy: it.y, r: it.f.size + 5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6}), mark(r, it.x, it.y, it.f.size + 1)); it.f.over.append(hot);
+  // Beside the mark, inside the page; phones get a sheet at the bottom
+  const M = $("card").offsetParent.getBoundingClientRect(), b = it.f.svg.getBoundingClientRect();
+  const x = b.left - M.left + it.x * b.width / it.f.w, y = b.top + it.y * b.height / it.f.h, cw = C.offsetWidth, ch = C.offsetHeight;
+  let left = x + 18; if (left + cw > M.width - 8) left = x - cw - 18; left = Math.max(8, left);
+  const top = Math.max(8, Math.min(innerHeight - ch - 8, y - 60)) - M.top;
+  C.style.left = left + "px"; C.style.top = top + "px";
+}
+function close() { cur = null; pinned = false; near = []; $("card").hidden = true; hot?.remove(); hot = null; }
+
+// ----------------------------------------------------------------- table
+const PER = 50;
+function table() {
+  const list = [...shown].sort((a, b) => (b.x ?? -1e15) - (a.x ?? -1e15)), pages = Math.max(1, Math.ceil(list.length / PER));
+  $("rows").replaceChildren(...list.slice(page * PER, page * PER + PER).map(r => el("tr", {},
+    el("td", {class: "num", text: T[r.w]}), el("td", {}, `${T[r.sv].toLowerCase().includes(T[r.o].toLowerCase()) ? T[r.sv] : T[r.o] + ": " + T[r.sv]} `, link(r)),
+    el("td", {text: cap(KINDS[r.k]) + (r.g ? `, ${T[r.gl]}` : "")}), el("td", {text: FREQ[r.f] + (r.t === "use" ? "" : ` (${TYPE[r.t].toLowerCase()})`)}),
+    el("td", {class: "num", text: pct(r.p) + (r.lo === null ? "" : ` (${pct(r.lo)} to ${pct(r.hi)})`)}),
+    el("td", {class: "num", text: r.n ? r.n.toLocaleString("en-US") : "Not recorded"}), el("td", {text: SAMPLE[r.s]}), el("td", {text: question(r)}))));
+  $("page").textContent = `${page + 1} of ${pages}`; $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+}
+$("prev").onclick = () => { page--; table(); }; $("next").onclick = () => { page++; table(); $("tablehead").scrollIntoView(); };
+
+// ------------------------------------------------------------------ start
+$("draft").textContent = DATA.draft;
+for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"]])
+  $("key").append(el("li", {}, glyphOf(o), text));
+let width = 0; const watch = new ResizeObserver(() => { const w = $("plot").clientWidth; if (w && w !== width) { width = w; close(); draw(); } });
+update(); width = $("plot").clientWidth; watch.observe($("plot"));
+}
+</script>
+</body>
+</html>

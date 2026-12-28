@@ -18,6 +18,12 @@ the same survey; a **dashed line** joins different but comparable questions.
 Triangles are opt-in samples in figures (a) and (b). Hollow points are derived
 from published categories or not yet checked against the source.
 
+**Interactive chart.** `code/06_interactive_chart.py` puts every US figure in
+`data/estimates.csv` on one time axis, in a self-contained web page
+(`interactive/index.html`): color is the kind of use, shape is the sample type,
+and hovering over or tapping a mark shows the question, source, sample size and
+link.
+
 ## Data and comparability
 
 - `data/estimates.csv`: every number collected (about 1,370 rows), one row per
@@ -37,6 +43,7 @@ Rscript code/02_fig_a_trends.R
 Rscript code/03_fig_b_purposes.R
 Rscript code/04_fig_c_demographics.R
 Rscript code/05_fig_d_regions.R
+python code/06_interactive_chart.py
 ```
 
 Python 3.9+ with pandas. R 4.5.2+ with dplyr, ggplot2, ggrepel, patchwork,
