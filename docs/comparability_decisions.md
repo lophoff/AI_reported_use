@@ -325,7 +325,8 @@ share of everyone surveyed; hollow = share of workers or another subset; hollow
 with a dot = share of AI users only. A slash marks a number that is not a share
 who use AI (`value_type` other than `use`): never-use shares, single answer
 options, contact or comparison items, plans, use by anyone in the household
-(never shown as personal use), and figures the source later revised.
+(never shown as personal use), and figures the source later revised. A dashed
+ring marks figures with `status = to_verify`, not yet checked against the source.
 
 **D-e3. Starting view.** Overall results, asked of everyone or of workers,
 `value_type = use`. Everything else is one click away, and the page says how
