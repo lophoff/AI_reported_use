@@ -7,7 +7,7 @@
 # Usage   : Rscript code/05_fig_d_regions.R   # from repo root
 # Notes   : Input data/plot_d_regions.csv. Four cross-national sources,
 #           one panel each; they are never pooled with each other
-#           (docs/comparability_decisions.md, D-d1 to D-d5). Region value =
+#           (docs/comparability_decisions.md, D-d1 to D-d6). Region value =
 #           unweighted mean of the countries the source covers; the
 #           Google/Ipsos trend uses only countries in all three waves
 # -------------------------------------------------------------------------
@@ -50,6 +50,10 @@ PAL <- base::c(
 #--- Ipsos: in the 2023 wave these samples cover the online population only
 #    (report text); treated the same in later waves (D-d3)
 ONLINE_ONLY <- base::c("BRA", "IND", "MEX", "ZAF", "ARE")
+
+#--- Reuters: these samples stand for younger English speakers online, not the
+#    national population; shown as crosses, left out of region means (D-d6)
+ENGLISH_ONLY <- base::c("IND", "KEN", "NGA", "ZAF")
 
 df <- read_plot_data("plot_d_regions.csv") |>
   dplyr::mutate(
@@ -99,12 +103,15 @@ p1 <- ggplot2::ggplot(gim, ggplot2::aes(x = year, y = estimate, color = region))
 # Panels 2 and 3: single-year country strips
 # -------------------------------------------------------------------------
 
-strip_plot <- function(key, ttl, sub) {
-  d  <- df |> dplyr::filter(panel == key, year == base::max(year))
-  dm <- region_means(d)
+strip_plot <- function(key, ttl, sub, apart = base::character(0)) {
+  d     <- df |> dplyr::filter(panel == key) |> dplyr::filter(year == base::max(year))
+  other <- d |> dplyr::filter(country %in% apart)
+  d     <- d |> dplyr::filter(!country %in% apart)
+  dm    <- region_means(d)
   ggplot2::ggplot(d, ggplot2::aes(x = region, y = estimate, color = region)) +
     ggplot2::geom_point(ggplot2::aes(shape = point_key), size = 1.1, alpha = 0.6,
                         position = ggplot2::position_jitter(width = 0.15, height = 0, seed = 1)) +
+    ggplot2::geom_point(data = other, shape = 4, size = 1.1, alpha = 0.8) +
     ggplot2::geom_point(data = dm, shape = 95, size = 7) +
     ggplot2::geom_text(data = dm, ggplot2::aes(label = n, y = -0.02), size = 1.8,
                        color = "gray40") +
@@ -119,7 +126,8 @@ p2 <- strip_plot(
 )
 p3 <- strip_plot(
   3, "AI chatbots for news, last week, 2026",
-  "Reuters Institute Digital News Report (opt-in online)\nHollow = not yet checked against the report chart"
+  "Reuters Institute Digital News Report (opt-in online)\nCross = younger English speakers, not averaged\nHollow = rounded value, not yet checked",
+  apart = ENGLISH_ONLY
 )
 
 # -------------------------------------------------------------------------

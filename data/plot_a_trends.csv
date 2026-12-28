@@ -82,6 +82,7 @@ pew_144,Pew Research Center,pew_chatbot_purpose_news_2026,2026-02-23,0.13,prob,v
 risj_091,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_outputs_news_lastweek,2024-04-05,0.08,opt-in,to_verify,USA,overall,all,all,False,,News use,"News, past week (opt-in)",RISJ
 risj_092,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_outputs_news_lastweek,2025-06-19,0.09,opt-in,to_verify,USA,overall,all,all,False,,News use,"News, past week (opt-in)",RISJ
 risj_110,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_genai_outputs_news_lastweek,2026-09-28,0.12,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",RISJ
-risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.06,opt-in,to_verify,USA,overall,all,all,False,,News use,"News, past week (opt-in)",DNR
+risj_147,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2025-02-28,0.068,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",DNR
+risj_028,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.064,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",DNR
 sc_003,University of South Carolina AI Public Opinion Tracker,sc_news_pastweek,2026-11-17,0.14,opt-in,verified,USA,overall,all,all,False,,News use,"News, past week (opt-in)",S. Carolina
 sheet_003,Polarization Research Lab / YouGov,prl_ai_news_typicalweek,2026-03-01,0.46,opt-in,verified,USA,overall,all,all,False,,News use,"News, typical week, any frequency (opt-in)",PRL/YouGov

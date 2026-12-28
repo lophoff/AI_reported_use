@@ -187,8 +187,8 @@ should be fewer.
 15%). This matches the 25% used in `01_survey` fig_chatbot_use_trends. Pew 2026
 purpose list "ever used a chatbot to get news" (13%) is a different question
 and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; the
-2024-25 values re-stated in the 2025 report and not yet checked) and DNR 2026
-US (6%) form an opt-in past-week family, with the University of South Carolina
+2024-25 values re-stated in the 2025 report and not yet checked) and the DNR
+US (6.8% in 2025, 6.4% in 2026) form an opt-in past-week family, with the University of South Carolina
 item on chatbots for news in the past week (Nov 2026, 14%). PRL/YouGov "AI for
 news in a typical week" (46%, any frequency including less than once a week)
 stands alone. **[check]** The RISJ 2024 report printed 10% for the US under its
@@ -253,7 +253,7 @@ Only Ipsos/Epoch repeats a weekly item by group, five weeks apart.
 **D-d1. One source per panel; sources are never pooled.** Google/Ipsos
 (2023-2025 trend, past-12-month use), Gallup World Poll 2026 (weekly or more,
 derived as daily + weekly), Reuters Institute DNR 2026 (AI chatbots for news in
-the last week), Eurostat 2025 and 2026 (Europe only, D-d5).
+the last week, D-d6), Eurostat 2025 and 2026 (Europe only, D-d5).
 
 **D-d2. Regions.** United States; Canada & Oceania; Europe (incl. UK, Russia,
 Ukraine, the Balkans and Turkey); Asia (incl. Central Asia and Afghanistan);
@@ -287,3 +287,29 @@ The UK is not in the Eurostat survey. Its point (59%) is from the government's
 Public Engagement Survey, November 2025 to March 2026: also the past three
 months, but ages 16 and over and other wording. It has its own marker, stands
 apart from the ranking and is not joined to anything.
+
+**D-d6. Reuters country values.** The Digital News Report prints AI chatbot use
+for news for selected countries only, in whole percentages. Shen, Ko, Cho and
+Fletcher (2026, [arXiv 2612.00847](https://arxiv.org/abs/2612.00847)) use the
+same survey and print every country for 2025 and 2026 with one decimal. Their
+design-weighted shares before age standardization are used here, because they
+match what the report prints: all 24 values that were already in
+`data/estimates.csv` agree within rounding. They replace those values, so each
+survey and country has one row per year. The question is the same in the 2025
+and 2026 questionnaires: used in the last week as a source of news, "Generative
+AI chatbots to get news such as ChatGPT, Gemini, or Perplexity".
+
+- *English-speaking samples.* India, Kenya, Nigeria and South Africa stand for
+  younger English speakers online, not the national population, and Kenya and
+  Nigeria only cover ages 18 to 50. They are drawn as crosses and left out of
+  the region means, so Sub-Saharan Africa has no mean in this panel.
+- *Two languages.* Belgium, Canada, Malaysia, the Philippines and Switzerland
+  are printed by language, without sample sizes, so no country value is
+  computed. The language samples are in the data (`subgroup_var` "language") but
+  not in the figure. Belgium, Malaysia and Switzerland keep the rounded 2026
+  value from the report's chart (hollow, not yet checked); Canada and the
+  Philippines have none.
+- *Left out.* Kenya in Swahili (53 people) and India in Hindi (227 people).
+- *Sample sizes* come from the report's
+  [methodology page](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology).
+  India and Kenya have none, because the page counts both languages together.
