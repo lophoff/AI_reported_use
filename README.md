@@ -4,6 +4,10 @@ Four figures on how adults use AI chatbots and generative AI, built only from
 published survey data, with a link to each source, the code for each plot,
 and a written record of which questions are treated as comparable.
 
+**[Open the interactive chart](https://lophoff.github.io/AI_reported_use/)**:
+all US figures on one time axis, with the question, source, sample size and
+uncertainty behind each.
+
 ## Figures
 
 | Figure | What it shows | Code |
@@ -23,8 +27,11 @@ from published categories or not yet checked against the source.
 the kind of use, shape is the sample type and bars are 95% intervals. Hovering
 over or tapping a mark shows the question, source, sample size and link. The
 page opens on overall results; subgroups and other kinds of numbers are one
-click away. To build it, run the script and open `interactive/index.html` in a
-browser. The built page is not in the repository, because it repeats the data.
+click away, and a dashed ring marks figures not yet checked against their
+source. The [online version](https://lophoff.github.io/AI_reported_use/) is
+rebuilt by `.github/workflows/chart-page.yml` when the data or the chart's code
+changes on `main`. To build it locally, run the script and open
+`interactive/index.html` in a browser.
 
 ## Data and comparability
 

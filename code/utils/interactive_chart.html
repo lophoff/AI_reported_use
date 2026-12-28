@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AI use in US surveys</title>
+<title>AI use in US surveys: an interactive chart</title>
+<meta name="description" content="How many people in the United States say they use AI, and for what: published survey figures on one chart, with the question wording, source, sample size and uncertainty behind each.">
+<meta property="og:title" content="AI use in US surveys">
+<meta property="og:description" content="Published survey figures on how many people in the United States use AI, and for what, on one interactive chart.">
+<meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 /* Kind-of-use colors: every pair clears OKLab distance 15 in normal vision
@@ -79,7 +83,8 @@ main{padding:18px 14px 48px}
 <body>
 <main>
 <h1>AI use in US surveys</h1>
-<p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend line.</p>
+<p id="lead">How many people in the United States say they use AI, and for what, in published surveys. The data, the sources and the rules behind the chart are in the <a href="https://github.com/lophoff/AI_reported_use">AI_reported_use repository</a>.</p>
+<p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend line. <span id="unchecked"></span></p>
 <div class="views">
 <div class="seg" role="group" aria-label="How much to show"><button id="v-main">Main figures</button><button id="v-all">Everything</button></div>
 <div class="seg" role="group" aria-label="Layout"><button id="l-one">One chart</button><button id="l-split">One chart per kind</button></div>
@@ -122,7 +127,8 @@ const FACETS = {
   s: {name: "Sample", get: r => r.s, opts: Object.entries(SAMPLE)},
   f: {name: "How often", get: r => r.f, opts: Object.entries(FREQ)},
   a: {name: "Asked of", get: r => r.a, opts: Object.entries(ASKED), more: 1},
-  t: {name: "The number is", get: r => r.t, opts: Object.entries(TYPE), more: 1}};
+  t: {name: "The number is", get: r => r.t, opts: Object.entries(TYPE), more: 1},
+  v: {name: "Source", get: r => r.v, opts: [[1, "Checked"], [0, "Not yet checked"]], more: 1}};
 const day = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 for (const r of ROWS) {
   r.c = groupOf(r.k); r.x = r.d ? day(r.d) : null;
@@ -133,8 +139,8 @@ const DATED = ROWS.filter(r => r.x !== null);
 const YEARS = [...new Set(DATED.map(r => +r.d.slice(0, 4)))].sort();
 
 // ----------------------------------------------------------------- state
-const MAIN = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(["all", "workers"]), t: new Set(["use"]), sub: "overall", org: "", kind: "", year: "", q: ""});
-const ALL = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(), t: new Set(), sub: "", org: "", kind: "", year: "", q: ""});
+const MAIN = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(["all", "workers"]), t: new Set(["use"]), v: new Set(), sub: "overall", org: "", kind: "", year: "", q: ""});
+const ALL = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(), t: new Set(), v: new Set(), sub: "", org: "", kind: "", year: "", q: ""});
 let st = MAIN(), split = false, bars = true, page = 0, shown = [], focusGroup = null;
 let cur = null, pinned = false, near = [];
 
@@ -160,7 +166,8 @@ const SHAPE = {
   none: r => `M${-r} ${-r}L${r} ${r}M${r} ${-r}L${-r} ${r}`};
 // Filled = share of everyone surveyed; hollow = share of workers or another
 // subset; hollow with a dot = share of AI users. A slash marks the numbers
-// that are not a share who use AI.
+// that are not a share who use AI, and a dashed ring the figures that have not
+// yet been checked against their source.
 function mark(r, x, y, size) {
   const g = sv("g", {transform: `translate(${x} ${y})`}), col = `var(--k${r.c})`;
   const open = r.s === "none" || r.a !== "all";
@@ -168,10 +175,11 @@ function mark(r, x, y, size) {
     stroke: open ? col : "var(--bg)", "stroke-width": open ? 1.7 : .9, "stroke-linejoin": "round"}));
   if (r.a === "users") g.append(sv("circle", {r: size * .36, fill: col}));
   if (r.t !== "use") g.append(sv("path", {d: `M${-1.7 * size} ${1.7 * size}L${1.7 * size} ${-1.7 * size}`, stroke: "var(--ink)", "stroke-width": 1.2}));
+  if (!r.v) g.append(sv("circle", {r: size + 3, fill: "none", stroke: "var(--ink)", "stroke-width": 1.1, "stroke-dasharray": "2 2"}));
   return g;
 }
-const glyph = r => { const s = sv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16", "aria-hidden": "true"}); s.append(mark(r, 0, 0, 4.8)); return s; };
-const glyphOf = o => glyph({c: 0, s: "prob", t: "use", a: "all", ...o});
+const glyph = r => { const s = sv("svg", {width: 18, height: 18, viewBox: "-9 -9 18 18", "aria-hidden": "true"}); s.append(mark(r, 0, 0, 4.8)); return s; };
+const glyphOf = o => glyph({c: 0, s: "prob", t: "use", a: "all", v: 1, ...o});
 
 // --------------------------------------------------------------- filters
 const chips = {};
@@ -208,7 +216,7 @@ $("bars").onchange = e => { bars = e.target.checked; draw(); };
 // ----------------------------------------------------------------- chart
 let frames = [], hits = [], hot = null;
 const pct = p => { const v = 100 * p; return (Math.abs(v - Math.round(v)) < .05 ? Math.round(v) : v.toFixed(1)) + "%"; };
-const same = (a, b) => ["g", "s", "f", "a", "t"].every(k => a[k].size === b[k].size && [...a[k]].every(v => b[k].has(v))) && ["sub", "org", "kind", "year", "q"].every(k => a[k] === b[k]);
+const same = (a, b) => ["g", "s", "f", "a", "t", "v"].every(k => a[k].size === b[k].size && [...a[k]].every(v => b[k].has(v))) && ["sub", "org", "kind", "year", "q"].every(k => a[k] === b[k]);
 function update() {
   shown = ROWS.filter(r => passes(r)); page = 0; close();
   for (const k in FACETS) { const tally = new Map();
@@ -360,7 +368,7 @@ function table() {
   const list = [...shown].sort((a, b) => (b.x ?? -1e15) - (a.x ?? -1e15)), pages = Math.max(1, Math.ceil(list.length / PER));
   $("rows").replaceChildren(...list.slice(page * PER, page * PER + PER).map(r => el("tr", {},
     el("td", {class: "num", text: T[r.w]}), el("td", {}, `${T[r.sv].toLowerCase().includes(T[r.o].toLowerCase()) ? T[r.sv] : T[r.o] + ": " + T[r.sv]} `, link(r)),
-    el("td", {text: cap(KINDS[r.k]) + (r.g ? `, ${T[r.gl]}` : "")}), el("td", {text: FREQ[r.f] + (r.t === "use" ? "" : ` (${TYPE[r.t].toLowerCase()})`)}),
+    el("td", {text: cap(KINDS[r.k]) + (r.g ? `, ${T[r.gl]}` : "")}), el("td", {text: FREQ[r.f] + (r.t === "use" ? "" : ` (${TYPE[r.t].toLowerCase()})`) + (r.v ? "" : " (not yet checked)")}),
     el("td", {class: "num", text: pct(r.p) + (r.lo === null ? "" : ` (${pct(r.lo)} to ${pct(r.hi)})`)}),
     el("td", {class: "num", text: r.n ? r.n.toLocaleString("en-US") : "Not recorded"}), el("td", {text: SAMPLE[r.s]}), el("td", {text: question(r)}))));
   $("page").textContent = `${page + 1} of ${pages}`; $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
@@ -368,7 +376,9 @@ function table() {
 $("prev").onclick = () => { page--; table(); }; $("next").onclick = () => { page++; table(); $("tablehead").scrollIntoView(); };
 
 // ------------------------------------------------------------------ start
-for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"]])
+const pending = ROWS.filter(r => !r.v).length;
+if (pending) $("unchecked").textContent = `${pending} ${pending === 1 ? "figure has" : "figures have"} a dashed ring, because ${pending === 1 ? "it has" : "they have"} not yet been checked against the original source.`;
+for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"], [{v: 0}, "dashed ring: not yet checked against the source"]])
   $("key").append(el("li", {}, glyphOf(o), text));
 let width = 0; const watch = new ResizeObserver(() => { const w = $("plot").clientWidth; if (w && w !== width) { width = w; close(); draw(); } });
 update(); width = $("plot").clientWidth; watch.observe($("plot"));
