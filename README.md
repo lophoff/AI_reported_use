@@ -127,4 +127,5 @@ The full list of sources collected, including ones not plotted, is in the
   [June 2025](https://www.census.gov/data/tables/2025/demo/hhp/2506.html),
   [September 2026](https://www.census.gov/data/tables/2026/demo/hhp/2609.html) and
   [November 2026](https://www.census.gov/data/tables/2026/demo/hhp/2611.html).
-  The Census Bureau labels these data experimental.
+  The Census Bureau labels these data experimental. June 2025 table 3 (search
+  engine topics) is kept with the other two, but no figure uses it.
