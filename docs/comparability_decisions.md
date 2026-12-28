@@ -8,8 +8,13 @@ go another way.
 
 ## General rules
 
-**D-01. Only published numbers.** Every value is copied from a public report,
-topline, data file or press release. No microdata is used.
+**D-01. Published numbers, with two exceptions.** Values are copied from a
+public report, topline, data file or press release. Two sources publish data
+files instead of the percentages needed here, so
+`code/00_compute_from_raw.py` computes them: Epoch AI / Ipsos (respondent-level
+files for March, October and November 2026) and the Census Bureau's Household
+Trends and Outlook Pulse Survey (weighted counts and their standard errors for
+June 2025, September 2026 and November 2026).
 
 **D-02. Derived values are marked.** Where a source prints mutually exclusive
 response categories of one question but no net, the net is computed (for
@@ -43,6 +48,53 @@ never joined to the chatbot items (D-a2). Items that mix plans with use or
 measure a household, not a person, are left out (D-a3). Gallup World Poll also
 asks about AI in general; in figure (d) its panel says so.
 
+**D-07. People who leave the whole question blank count as non-users.** Any use
+is 1 minus "none" or "never" minus the no-answer share. It is applied wherever
+the source prints the no-answer share (`no_answer` column): Epoch AI / Ipsos
+(0.5% to 1.2%), Ipsos December 2026 (1%), Census (1.5% in June 2025, 6.1% in
+September 2026, 5.8% in November 2026). Census is the case where it matters:
+November 2026 is 60.5% this way and 64.3% among those who reported. Verasight
+has no blanks, and Pew's printed categories add up to 100. PRL/YouGov does not
+print its skipped share.
+
+**D-08. Intervals.** `ci_lo` and `ci_hi` hold a 95% interval, written by
+`code/06_add_intervals.py`; `ci_source` says where it comes from. In order of
+preference: an interval printed by the source; the standard error of the figure
+(share +/- 1.96 SE); the published margin of error, turned into an effective
+sample size and then a Wilson interval; the sample size alone, as if the sample
+were simple random. The last kind is too narrow for weighted and opt-in samples.
+Published margins are used as printed: some include the design effect and some
+do not (`moe_note`), so two surveys' intervals are not always comparable. A row
+with no n, margin or standard error has no interval, and no n is estimated.
+Subgroup rows use the subgroup's own n or margin. For Census sums of answers,
+the standard errors are combined as if independent, because no covariance is
+published. For opt-in samples an interval describes sampling noise only.
+
+**D-09. `category` and `value_type`.** `category` says what the use was for,
+judged from the question wording: general use, work, personal, news, politics,
+election, therapy or companionship, health, learning, entertainment, information
+search, shopping, other. Elon's joint item on news and political information is
+under news. NCHS's "AI chatbot or companion" item is under general use.
+`value_type` says what the number is: `use`; `non-use` (share who did not);
+`single category` (one answer option of a scale, not cumulative); `plans` (have
+used or plan to use); `household use` (anyone in the household); `contact or
+comparison` (noticing AI, or one tool against another); `superseded` (the source
+later revised the figure for the same wave). Only `use` rows compare with each
+other.
+
+**D-10. Census wording.** June 2025 asks whether anyone in the household used an
+AI tool, so it is not comparable with 2026. September and November 2026 ask about
+personal use, outside work, in the past two months. September's questionnaire
+says "AI"; the published tables relabel it "Super Intelligence". November's
+questionnaire introduces the tools as "Super Intelligence, formerly referred to
+as Artificial Intelligence or AI", with a new definition. The rise from 56.9% to
+60.5% may therefore partly reflect wording. **[check]**
+
+**D-11. Left out.** Two AP-NORC / USAFacts figures on "daily use of AI-powered
+search results" (15% and 7%) were removed: the 2026 topline has no such use
+question and prints 15% for trust in that source. Figures seen only in news
+write-ups of someone else's poll, or with an unclear base, are not in the file.
+
 ## Figure (a): US trends, all adults
 
 **D-a1. Lines.** Solid line = the same question, by the same organization, on
@@ -73,7 +125,9 @@ change over time.
   application" (54%), Menlo Ventures / Morning Consult "used AI in the past 6
   months" (2025 61%, 2026 64%, opt-in, solid; wording not printed), Gallup World
   Poll US 2026 ever used AI (68%, adults 15+, derived = daily + weekly +
-  monthly or less). **[check]**
+  monthly or less), Ipsos Dec 2026 "actively use AI in your own daily life, for
+  work or personal use" (68%, derived from the frequency categories).
+  **[check]**
 
 **D-a3. Left out of any-use.** SCSP/Gallup Jun 2026 (51%; a frequency
 threshold, "at least sometimes", not any use); Quinnipiac 2025-26 ("never" is
@@ -92,16 +146,18 @@ Loschiavo et al.; the same survey as the 31% any-use point, which uses the NY
 Fed's own weights), Elon Jan 2025 weekly-or-more (derived from the frequency
 categories printed in its release), Poynter/Minnesota Mar 2025 daily or weekly
 (19%, derived), Pew Feb 2026 weekly-or-more (derived), Ipsos/Epoch Mar 2026
-past week (50%), Elon May 2026 past week (65%), Ipsos/Epoch Oct 2026 personal
-use in the past 7 days (derived as 1 minus "no personal use"; work-only use
-counts as no use here). RISJ weekly genAI use (US, opt-in; 31%, 36%, 49%) and
+past week (50%), Elon May 2026 past week (65%), Ipsos/Epoch Oct and Nov 2026
+personal use in the past 7 days (59.1% and 61.2%, computed from the
+respondent-level files; work-only use counts as no use here). Personal or work
+use is 61.9% and 64.6%; it is in `data/estimates.csv` but not plotted, because it
+combines two questions where March asked one. RISJ weekly genAI use (US, opt-in; 31%, 36%, 49%) and
 RPS non-work use last week (opt-in, 18-64) are separate families. Gallup World
 Poll US weekly-or-more (44.8%) is left out of the weekly panel: it asks about
 AI in general, and the weekly panel has no broad-wording family yet (the
 any-use panel does, D-a2); it appears in figure (d). **[check]** "Weekly or
 more" and "in the past week" are treated as the same family.
 
-**D-a6. Politics.** Four families and one single point. (1) "Use AI to learn
+**D-a6. Politics.** Four families and three single points. (1) "Use AI to learn
 about politics, any frequency": Verasight Sep 2025 (47%, derived as 1 minus
 "never"), Verasight Mar 2026 (44%, derived as 1 minus "never use chatbots for
 this" in a reasons item; different wording), PRL/YouGov Mar 2026 (39%, opt-in,
@@ -110,7 +166,8 @@ alone. (2) "Election, candidate or ballot information": Pew Feb 2024 (2%,
 ChatGPT for 2024 election information), Mernyk et al. (13.9%, ever used a
 chatbot to learn about the ballot, opt-in), NCoC Oct 2026 (14% then 25%,
 learning about candidates, two waves, solid), Pew Oct 2026 (8%, chatbots for
-2026 election information). (3) "Politics, weekly or more (opt-in)": University
+2026 election information), Epoch AI Nov 2026 (11%, AI chatbot as a source of
+information about the midterms, opt-in, asked after the election). (3) "Politics, weekly or more (opt-in)": University
 of South Carolina, Nov 2024 (35%) and Nov 2026 (36%). The question is the same,
 but the panel provider changed from Qualtrics to Dynata and the report asks for
 caution across that change, so the two waves are joined by a dashed line, not a
@@ -118,7 +175,12 @@ solid one. The item also covers "matters of public interest", which is broader
 than Verasight's. (4) "Politics, picked from a topic list (opt-in)": Rutgers
 NAIOM, any time (19% in 2025 and 2026, solid). Ticking politics in a list of
 topics is a different format from a question about how often, so it is not
-joined to family (1). **[check]** Whether these families should be fewer.
+joined to family (1). Two prompted lists are broader than one election question
+and stand alone: Epoch AI Nov 2026, used any AI to research at least one of eight
+election topics (27%, opt-in; 16 points above the source item in the same
+survey), and Verasight Sep 2026, used any of a list of named AI tools "to learn
+about politics for the election" (37.9%). **[check]** Whether these families
+should be fewer.
 
 **D-a7. News.** Pew news-platform item, any frequency (25% Aug 2025, 35% Aug
 2026, derived as 1 minus "never"; the stricter often/sometimes net is 9% and
@@ -182,9 +244,9 @@ dropped). USC's age groups are not plotted, because it prints 30-39 and 40-49
 apart; they are in `data/estimates.csv`. **[check]** Party: Pew and USC count
 leaners, Elon does not, Rutgers does not say; independents dropped.
 
-**D-c3. Weekly row.** Three cross-sections exist (Poynter/Minnesota Mar 2025;
-Elon May 2026, its breakdowns not yet checked; Ipsos/Epoch Oct 2026, derived).
-No survey repeats a weekly item by group, so no weekly trend is drawn.
+**D-c3. Weekly row.** Three surveys exist (Poynter/Minnesota Mar 2025;
+Elon May 2026, its breakdowns not yet checked; Ipsos/Epoch Oct and Nov 2026).
+Only Ipsos/Epoch repeats a weekly item by group, five weeks apart.
 
 ## Figure (d): US vs regions
 
