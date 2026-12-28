@@ -122,3 +122,67 @@ risj_033,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_d
 risj_034,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,HRV,overall,all,all,False,,3,Europe,2026,False,3,HRV
 risj_035,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FIN,overall,all,all,False,,3,Europe,2026,False,3,FIN
 risj_036,Reuters Institute for the Study of Journalism (YouGov fieldwork),risj_dnr_chatbot_news_lastweek,2026-02-28,0.05,opt-in,to_verify,FRA,overall,all,all,False,,3,Europe,2026,True,3,FRA
+xn_361,Eurostat,eurostat_genai_3m,2025-06-30,0.3942,prob,verified,AUT,overall,all,all,False,,4,Europe,2025,False,4,Austria
+xn_362,Eurostat,eurostat_genai_3m,2025-06-30,0.4201,prob,verified,BEL,overall,all,all,False,,4,Europe,2025,True,4,Belgium
+xn_364,Eurostat,eurostat_genai_3m,2025-06-30,0.225,prob,verified,BGR,overall,all,all,False,,4,Europe,2025,False,4,Bulgaria
+xn_365,Eurostat,eurostat_genai_3m,2025-06-30,0.2752,prob,verified,HRV,overall,all,all,False,,4,Europe,2025,False,4,Croatia
+xn_366,Eurostat,eurostat_genai_3m,2025-06-30,0.442,prob,verified,CYP,overall,all,all,False,,4,Europe,2025,False,4,Cyprus
+xn_367,Eurostat,eurostat_genai_3m,2025-06-30,0.3535,prob,verified,CZE,overall,all,all,False,,4,Europe,2025,False,4,Czechia
+xn_368,Eurostat,eurostat_genai_3m,2025-06-30,0.4844,prob,verified,DNK,overall,all,all,False,,4,Europe,2025,False,4,Denmark
+xn_369,Eurostat,eurostat_genai_3m,2025-06-30,0.4664,prob,verified,EST,overall,all,all,False,,4,Europe,2025,False,4,Estonia
+xn_370,Eurostat,eurostat_genai_3m,2025-06-30,0.4627,prob,verified,FIN,overall,all,all,False,,4,Europe,2025,False,4,Finland
+xn_371,Eurostat,eurostat_genai_3m,2025-06-30,0.3746,prob,verified,FRA,overall,all,all,False,,4,Europe,2025,True,4,France
+xn_372,Eurostat,eurostat_genai_3m,2025-06-30,0.3225,prob,verified,DEU,overall,all,all,False,,4,Europe,2025,True,4,Germany
+xn_373,Eurostat,eurostat_genai_3m,2025-06-30,0.4409,prob,verified,GRC,overall,all,all,False,,4,Europe,2025,False,4,Greece
+xn_374,Eurostat,eurostat_genai_3m,2025-06-30,0.2956,prob,verified,HUN,overall,all,all,False,,4,Europe,2025,False,4,Hungary
+xn_375,Eurostat,eurostat_genai_3m,2025-06-30,0.4493,prob,verified,IRL,overall,all,all,False,,4,Europe,2025,False,4,Ireland
+xn_376,Eurostat,eurostat_genai_3m,2025-06-30,0.1986,prob,verified,ITA,overall,all,all,False,,4,Europe,2025,False,4,Italy
+xn_377,Eurostat,eurostat_genai_3m,2025-06-30,0.334,prob,verified,LVA,overall,all,all,False,,4,Europe,2025,False,4,Latvia
+xn_378,Eurostat,eurostat_genai_3m,2025-06-30,0.3689,prob,verified,LTU,overall,all,all,False,,4,Europe,2025,False,4,Lithuania
+xn_379,Eurostat,eurostat_genai_3m,2025-06-30,0.4254,prob,verified,LUX,overall,all,all,False,,4,Europe,2025,False,4,Luxembourg
+xn_380,Eurostat,eurostat_genai_3m,2025-06-30,0.4646,prob,verified,MLT,overall,all,all,False,,4,Europe,2025,False,4,Malta
+xn_381,Eurostat,eurostat_genai_3m,2025-06-30,0.447,prob,verified,NLD,overall,all,all,False,,4,Europe,2025,False,4,Netherlands
+xn_383,Eurostat,eurostat_genai_3m,2025-06-30,0.5632,prob,verified,NOR,overall,all,all,False,,4,Europe,2025,False,4,Norway
+xn_384,Eurostat,eurostat_genai_3m,2025-06-30,0.2268,prob,verified,POL,overall,all,all,False,,4,Europe,2025,True,4,Poland
+xn_385,Eurostat,eurostat_genai_3m,2025-06-30,0.387,prob,verified,PRT,overall,all,all,False,,4,Europe,2025,False,4,Portugal
+xn_386,Eurostat,eurostat_genai_3m,2025-06-30,0.1776,prob,verified,ROU,overall,all,all,False,,4,Europe,2025,False,4,Romania
+xn_387,Eurostat,eurostat_genai_3m,2025-06-30,0.1864,prob,verified,SRB,overall,all,all,False,,4,Europe,2025,False,4,Serbia
+xn_388,Eurostat,eurostat_genai_3m,2025-06-30,0.3079,prob,verified,SVK,overall,all,all,False,,4,Europe,2025,False,4,Slovakia
+xn_389,Eurostat,eurostat_genai_3m,2025-06-30,0.3756,prob,verified,SVN,overall,all,all,False,,4,Europe,2025,False,4,Slovenia
+xn_390,Eurostat,eurostat_genai_3m,2025-06-30,0.3788,prob,verified,ESP,overall,all,all,False,,4,Europe,2025,True,4,Spain
+xn_391,Eurostat,eurostat_genai_3m,2025-06-30,0.4201,prob,verified,SWE,overall,all,all,False,,4,Europe,2025,False,4,Sweden
+xn_393,Eurostat,eurostat_genai_3m,2025-06-30,0.1719,prob,verified,TUR,overall,all,all,False,,4,Europe,2025,False,4,Turkey
+xn_394,Eurostat,eurostat_genai_3m,2025-06-30,0.3266,prob,verified,MULTI,overall,all,all,False,,4,Europe,2025,False,4,EU average
+xn_472,Eurostat,eurostat_genai_3m,2026-06-30,0.4785,prob,verified,MULTI,overall,all,all,False,,4,Europe,2026,False,4,EU average
+xn_473,Eurostat,eurostat_genai_3m,2026-06-30,0.5082,prob,verified,AUT,overall,all,all,False,,4,Europe,2026,False,4,Austria
+xn_474,Eurostat,eurostat_genai_3m,2026-06-30,0.5627,prob,verified,BEL,overall,all,all,False,,4,Europe,2026,True,4,Belgium
+xn_475,Eurostat,eurostat_genai_3m,2026-06-30,0.4534,prob,verified,BGR,overall,all,all,False,,4,Europe,2026,False,4,Bulgaria
+xn_476,Eurostat,eurostat_genai_3m,2026-06-30,0.5354,prob,verified,HRV,overall,all,all,False,,4,Europe,2026,False,4,Croatia
+xn_477,Eurostat,eurostat_genai_3m,2026-06-30,0.6499,prob,verified,CYP,overall,all,all,False,,4,Europe,2026,False,4,Cyprus
+xn_478,Eurostat,eurostat_genai_3m,2026-06-30,0.6272,prob,verified,CZE,overall,all,all,False,,4,Europe,2026,False,4,Czechia
+xn_479,Eurostat,eurostat_genai_3m,2026-06-30,0.6767,prob,verified,DNK,overall,all,all,False,,4,Europe,2026,False,4,Denmark
+xn_480,Eurostat,eurostat_genai_3m,2026-06-30,0.6497,prob,verified,EST,overall,all,all,False,,4,Europe,2026,False,4,Estonia
+xn_481,Eurostat,eurostat_genai_3m,2026-06-30,0.6511,prob,verified,FIN,overall,all,all,False,,4,Europe,2026,False,4,Finland
+xn_482,Eurostat,eurostat_genai_3m,2026-06-30,0.5458,prob,verified,FRA,overall,all,all,False,,4,Europe,2026,True,4,France
+xn_483,Eurostat,eurostat_genai_3m,2026-06-30,0.4187,prob,verified,DEU,overall,all,all,False,,4,Europe,2026,True,4,Germany
+xn_484,Eurostat,eurostat_genai_3m,2026-06-30,0.5403,prob,verified,GRC,overall,all,all,False,,4,Europe,2026,False,4,Greece
+xn_485,Eurostat,eurostat_genai_3m,2026-06-30,0.5101,prob,verified,HUN,overall,all,all,False,,4,Europe,2026,False,4,Hungary
+xn_486,Eurostat,eurostat_genai_3m,2026-06-30,0.579,prob,verified,IRL,overall,all,all,False,,4,Europe,2026,False,4,Ireland
+xn_487,Eurostat,eurostat_genai_3m,2026-06-30,0.3119,prob,verified,ITA,overall,all,all,False,,4,Europe,2026,False,4,Italy
+xn_488,Eurostat,eurostat_genai_3m,2026-06-30,0.5533,prob,verified,LVA,overall,all,all,False,,4,Europe,2026,False,4,Latvia
+xn_489,Eurostat,eurostat_genai_3m,2026-06-30,0.5664,prob,verified,LTU,overall,all,all,False,,4,Europe,2026,False,4,Lithuania
+xn_490,Eurostat,eurostat_genai_3m,2026-06-30,0.5762,prob,verified,LUX,overall,all,all,False,,4,Europe,2026,False,4,Luxembourg
+xn_491,Eurostat,eurostat_genai_3m,2026-06-30,0.6211,prob,verified,MLT,overall,all,all,False,,4,Europe,2026,False,4,Malta
+xn_492,Eurostat,eurostat_genai_3m,2026-06-30,0.5791,prob,verified,NLD,overall,all,all,False,,4,Europe,2026,False,4,Netherlands
+xn_493,Eurostat,eurostat_genai_3m,2026-06-30,0.3983,prob,verified,POL,overall,all,all,False,,4,Europe,2026,True,4,Poland
+xn_494,Eurostat,eurostat_genai_3m,2026-06-30,0.5437,prob,verified,PRT,overall,all,all,False,,4,Europe,2026,False,4,Portugal
+xn_495,Eurostat,eurostat_genai_3m,2026-06-30,0.4008,prob,verified,ROU,overall,all,all,False,,4,Europe,2026,False,4,Romania
+xn_496,Eurostat,eurostat_genai_3m,2026-06-30,0.5553,prob,verified,SVK,overall,all,all,False,,4,Europe,2026,False,4,Slovakia
+xn_497,Eurostat,eurostat_genai_3m,2026-06-30,0.6182,prob,verified,SVN,overall,all,all,False,,4,Europe,2026,False,4,Slovenia
+xn_498,Eurostat,eurostat_genai_3m,2026-06-30,0.5476,prob,verified,ESP,overall,all,all,False,,4,Europe,2026,True,4,Spain
+xn_499,Eurostat,eurostat_genai_3m,2026-06-30,0.5318,prob,verified,SWE,overall,all,all,False,,4,Europe,2026,False,4,Sweden
+xn_500,Eurostat,eurostat_genai_3m,2026-06-30,0.4174,prob,verified,MNE,overall,all,all,False,,4,Europe,2026,False,4,Montenegro
+xn_501,Eurostat,eurostat_genai_3m,2026-06-30,0.7103,prob,verified,NOR,overall,all,all,False,,4,Europe,2026,False,4,Norway
+xn_502,Eurostat,eurostat_genai_3m,2026-06-30,0.2916,prob,verified,SRB,overall,all,all,False,,4,Europe,2026,False,4,Serbia
+xn_503,Eurostat,eurostat_genai_3m,2026-06-30,0.3428,prob,verified,TUR,overall,all,all,False,,4,Europe,2026,False,4,Turkey
+xn_504,"UK Department for Science, Innovation and Technology",dsit_genai_3m,2026-03-31,0.59,prob,verified,GBR,overall,all,all,False,,4,Europe,2026,True,4,UK (DSIT)

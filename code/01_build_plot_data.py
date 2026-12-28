@@ -362,7 +362,7 @@ fig_c["label"] = fig_c["org"].str.split().str[0]
 fig_c["family"] = fig_c["use"]
 
 # -------------------------------------------------------------------------
-# Figure (d): US vs regions (D-d1 to D-d4)
+# Figure (d): US vs regions, and Europe by country (D-d1 to D-d5)
 # -------------------------------------------------------------------------
 
 #--- Region coding (D-d2)
@@ -385,9 +385,23 @@ REGION = {
 EUROPE = {"AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA",
           "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD",
           "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "GBR", "NOR", "CHE",
-          "RUS", "UKR", "BIH", "SRB", "MKD", "TUR"}
+          "RUS", "UKR", "BIH", "SRB", "MKD", "TUR", "MNE"}
 for iso in EUROPE:
     REGION[iso] = "Europe"
+REGION["MULTI"] = "Europe"  # EU average, panel 4 only
+
+#--- Country names shown in the Europe panel
+EURO_NAME = {
+    "AUT": "Austria", "BEL": "Belgium", "BGR": "Bulgaria", "CYP": "Cyprus",
+    "CZE": "Czechia", "DEU": "Germany", "DNK": "Denmark", "ESP": "Spain",
+    "EST": "Estonia", "FIN": "Finland", "FRA": "France", "GRC": "Greece",
+    "HRV": "Croatia", "HUN": "Hungary", "IRL": "Ireland", "ITA": "Italy",
+    "LTU": "Lithuania", "LUX": "Luxembourg", "LVA": "Latvia", "MLT": "Malta",
+    "MNE": "Montenegro", "NLD": "Netherlands", "NOR": "Norway",
+    "POL": "Poland", "PRT": "Portugal", "ROU": "Romania", "SRB": "Serbia",
+    "SVK": "Slovakia", "SVN": "Slovenia", "SWE": "Sweden", "TUR": "Turkey",
+    "MULTI": "EU average", "GBR": "UK (DSIT)",
+}
 
 GI = ["googleipsos_ai_app_chatgpt_bard", "googleipsos_ai_app_chatgpt_gemini_claude",
       "googleipsos_genai_tools_or_media"]
@@ -406,6 +420,12 @@ for iso in sorted(set(gd["country"]) & set(gw["country"])):
 dn = EST[(EST["series_id"] == "risj_dnr_chatbot_news_lastweek") & (EST["country"] != "MULTI")
          & (EST["subgroup_var"] == "overall")]
 d.append(pick(dn.index, panel="3"))
+#--- Panel 4: Eurostat past-3-month use, 2025 and 2026, countries with a 2026
+#    value; the UK comes from another survey and is marked apart (D-d5)
+eu = EST[(EST["series_id"] == "eurostat_genai_3m") & (EST["subgroup_var"] == "overall")]
+in_2026 = set(eu.loc[eu["plot_date"].str[:4] == "2026", "country"])
+d.append(pick(eu.index[eu["country"].isin(in_2026)], panel="4"))
+d.append(pick(EST.index[EST["series_id"] == "dsit_genai_3m"], panel="4"))
 fig_d = pd.concat(d, ignore_index=True)
 fig_d["region"] = fig_d["country"].map(REGION)
 missing = sorted(set(fig_d.loc[fig_d["region"].isna(), "country"]))
@@ -415,7 +435,9 @@ fig_d["wave_year"] = fig_d["plot_date"].str[:4]
 n_waves = fig_d[fig_d["panel"] == "1"].groupby("country")["wave_year"].nunique()
 fig_d["balanced"] = fig_d["country"].map(lambda x: n_waves.get(x, 0) == 3)
 fig_d["family"] = fig_d["panel"]
-fig_d["label"] = fig_d["country"]
+fig_d["label"] = fig_d["country"].where(fig_d["panel"] != "4",
+                                          fig_d["country"].map(EURO_NAME))
+assert fig_d["label"].notna().all()
 
 # -------------------------------------------------------------------------
 # Save

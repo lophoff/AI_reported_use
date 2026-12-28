@@ -253,7 +253,7 @@ Only Ipsos/Epoch repeats a weekly item by group, five weeks apart.
 **D-d1. One source per panel; sources are never pooled.** Google/Ipsos
 (2023-2025 trend, past-12-month use), Gallup World Poll 2026 (weekly or more,
 derived as daily + weekly), Reuters Institute DNR 2026 (AI chatbots for news in
-the last week).
+the last week), Eurostat 2025 and 2026 (Europe only, D-d5).
 
 **D-d2. Regions.** United States; Canada & Oceania; Europe (incl. UK, Russia,
 Ukraine, the Balkans and Turkey); Asia (incl. Central Asia and Afghanistan);
@@ -270,3 +270,20 @@ probability-based everywhere, puts the US (45%) near the top. **[check]**
 **D-d4. Region value.** Unweighted mean of the countries each source covers;
 the Google/Ipsos trend uses only the 15 countries in all three waves. Regions
 with one or two countries are labeled with the count.
+
+**D-d5. Europe by country.** Eurostat's yearly survey on ICT use asks people
+aged 16-74 whether they used a generative AI tool in the past three months:
+32.7% in the EU in 2025 and 47.9% in 2026. The two years share a panel because
+the published definition, reference period and age range are the same, and
+because Eurostat flags a break in 2026 for the reasons for not using AI but not
+for use. The 2025 model questionnaire is public; the 2026 one was not found, so
+identical wording is not confirmed. **[check]** Shown are the countries with a
+2026 value (Montenegro has no 2025 value). The values are in the middle of their
+reference year in `data/estimates.csv`, because field dates differ by country.
+Country values come from the open copy of table isoc_ai_iaiu at
+[datasets/generative-ai-use-europe](https://github.com/datasets/generative-ai-use-europe).
+
+The UK is not in the Eurostat survey. Its point (59%) is from the government's
+Public Engagement Survey, November 2025 to March 2026: also the past three
+months, but ages 16 and over and other wording. It has its own marker, stands
+apart from the ranking and is not joined to anything.
