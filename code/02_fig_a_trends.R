@@ -43,7 +43,8 @@ PANELS <- base::c(
 )
 
 #--- Colors per family (Dark2, as in the 01_survey figures)
-PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#a6761d")
+PAL <- base::c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#a6761d",
+               "#666666", "#1f78b4")
 
 #--- Starting offsets (days, share) for names that sit in a crowded spot;
 #    ggrepel moves every other name on its own
@@ -53,10 +54,11 @@ LABEL_NUDGE <- dplyr::tribble(
   "us_001",                            35,   -0.035,
   "drv_prl_anytool_2026",             -40,    0.045,
   "naiom_003",                         15,    0.020,
-  "drv_epoch_pastweek_oct2026",        20,   -0.040,
+  "us_871",                            20,   -0.040,
   "risj_100",                          60,   -0.030,
-  "us_153",                            60,    0.035,
-  "drv_verasight_pol_any_2026",        40,    0.025,
+  "us_846",                          -520,    0.010,
+  "drv_verasight_pol_any_2026",        40,    0.040,
+  "us_1063",                           20,    0.032,
   "sheet_002",                       -260,    0.012,
   "sc_002",                           -60,   -0.025,
   "drv_verasight_pol_weekly_2025",    -20,    0.028,
@@ -90,7 +92,7 @@ panel_plot <- function(key, label_all = FALSE, wrap = 60) {
       nudge_x = dplyr::coalesce(nudge_x, 0),
       nudge_y = dplyr::coalesce(nudge_y, 0),
       #--- Two lines keep this name inside the narrow weekly panel
-      label   = base::ifelse(row_id == "drv_epoch_pastweek_oct2026", "Ipsos/\nEpoch", label)
+      label   = base::ifelse(row_id == "us_871", "Ipsos/\nEpoch", label)
     )
   brk <- if (label_all) "6 months" else "1 year"
   fam <- base::unique(d$family[base::order(d$plot_date)])

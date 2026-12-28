@@ -21,8 +21,6 @@ main{position:relative;max-width:1320px;margin:0 auto;padding:24px 20px 56px}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
 h2{font-size:20px;margin:40px 0 8px}
 p{margin:0 0 10px;max-width:74ch}.soft{color:var(--soft)}
-#draft{background:var(--wash);border-radius:8px;padding:8px 12px;font-size:14px;margin:0 0 16px;max-width:none}
-#draft:empty{display:none}
 a{color:var(--link);overflow-wrap:anywhere}
 button,select,input{font:inherit;font-size:14px;color:inherit}
 .row{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -80,7 +78,6 @@ main{padding:18px 14px 48px}
 </head>
 <body>
 <main>
-<p id="draft"></p>
 <h1>AI use in US surveys</h1>
 <p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend line.</p>
 <div class="views">
@@ -371,7 +368,6 @@ function table() {
 $("prev").onclick = () => { page--; table(); }; $("next").onclick = () => { page++; table(); $("tablehead").scrollIntoView(); };
 
 // ------------------------------------------------------------------ start
-$("draft").textContent = DATA.draft;
 for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"]])
   $("key").append(el("li", {}, glyphOf(o), text));
 let width = 0; const watch = new ResizeObserver(() => { const w = $("plot").clientWidth; if (w && w !== width) { width = w; close(); draw(); } });

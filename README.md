@@ -1,7 +1,7 @@
 # AI use trends: what published surveys say
 
 Four figures on how adults use AI chatbots and generative AI, built only from
-published survey numbers, with a link to each source, the code for each plot,
+published survey data, with a link to each source, the code for each plot,
 and a written record of which questions are treated as comparable.
 
 ## Figures
@@ -11,24 +11,32 @@ and a written record of which questions are treated as comparable.
 | ![a](out/figures/fig_a_trends.png) (a) | US adults: any use, weekly use, use for politics, use for news, 2023-2026 | `code/02_fig_a_trends.R` |
 | ![b](out/figures/fig_b_purposes.png) (b) | Among US AI users: use for politics, news, work, entertainment | `code/03_fig_b_purposes.R` |
 | ![c](out/figures/fig_c_demographics.png) (c) | US use by age, education, gender and party, any and weekly use | `code/04_fig_c_demographics.R` |
-| ![d](out/figures/fig_d_regions.png) (d) | The US compared with other world regions | `code/05_fig_d_regions.R` |
+| ![d](out/figures/fig_d_regions.png) (d) | The US compared with other world regions, and Europe by country | `code/05_fig_d_regions.R` |
 
 How to read the lines: a **solid line** joins the same question asked again by
 the same survey; a **dashed line** joins different but comparable questions.
 Triangles are opt-in samples in figures (a) and (b). Hollow points are derived
 from published categories or not yet checked against the source.
 
-**Interactive chart.** `code/06_interactive_chart.py` puts every US figure in
-`data/estimates.csv` on one time axis, in a self-contained web page
-(`interactive/index.html`): color is the kind of use, shape is the sample type,
-and hovering over or tapping a mark shows the question, source, sample size and
-link.
+**Interactive chart.** `code/07_interactive_chart.py` puts all US figures in
+`data/estimates.csv` on one time axis, in a self-contained web page. Color is
+the kind of use, shape is the sample type and bars are 95% intervals. Hovering
+over or tapping a mark shows the question, source, sample size and link. The
+page opens on overall results; subgroups and other kinds of numbers are one
+click away. To build it, run the script and open `interactive/index.html` in a
+browser. The built page is not in the repository, because it repeats the data.
 
 ## Data and comparability
 
-- `data/estimates.csv`: every number collected (about 1,370 rows), one row per
-  published figure, with organization, field dates, population, base, exact
-  question wording, sample type, source link and check status.
+- `data/estimates.csv`: every number collected (2,161 rows, 1,487 of them for the
+  US), one row per figure, with organization, field dates, population, base,
+  question wording, sample type, sample size, 95% interval, source link and check
+  status. `category` says what the use was for (work, personal, news, politics,
+  election and so on). `value_type` says what the number is; only rows with
+  `value_type` = `use` are shares of people who used AI themselves. `ci_source`
+  says how each interval was made (D-08).
+- `data/raw/`: the data files behind the figures that had to be computed, and
+  `data/from_raw.csv`: the shares and standard errors computed from them.
 - `data/plot_*.csv`: the rows each figure uses, written by
   `code/01_build_plot_data.py`. Derived values (sums of published categories,
   or 1 minus a published "never") are flagged with their formula.
@@ -38,20 +46,22 @@ link.
 ## Run
 
 ```
+python code/00_compute_from_raw.py
+python code/06_add_intervals.py
 python code/01_build_plot_data.py
 Rscript code/02_fig_a_trends.R
 Rscript code/03_fig_b_purposes.R
 Rscript code/04_fig_c_demographics.R
 Rscript code/05_fig_d_regions.R
-python code/06_interactive_chart.py
+python code/07_interactive_chart.py
 ```
 
-Python 3.9+ with pandas. R 4.5.2+ with dplyr, ggplot2, ggrepel, patchwork,
+Python 3.9+ with numpy, openpyxl and pandas. R 4.5.2+ with dplyr, ggplot2, ggrepel, patchwork,
 readr and scales. Run from the repository root.
 
 ## Sources used in the figures
 
-All sources are public. No microdata are used. "Checked" says whether every
+All sources are public. "Checked" says whether every
 number taken from that source was matched against the source itself.
 
 | Source | Field year | Sample | Figure | Checked | Link |
@@ -64,11 +74,14 @@ number taken from that source was matched against the source itself.
 | Elon University, Imagining the Digital Future | 2026 | prob | a, b | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-Resilience-topline-methodology.pdf) |
 | Elon University, Imagining the Digital Future | 2026 | prob | c | no | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-resilience-report-9-15-26.pdf) |
 | Epoch AI / Ipsos | 2026 | prob | a | yes | [link](https://www.ipsos.com/en-us/half-americans-report-using-ai-services-information-and-productivity-leading-use-cases) |
-| Epoch AI / Ipsos | 2026 | prob | a, c | yes | [link](https://epoch.ai/data/polling/polling_on_ai_usage_oct_2026.csv) |
+| Epoch AI / Ipsos | 2026 | prob | a, c | yes | [October](https://epoch.ai/data/polling/polling_on_ai_usage_oct_2026_microdata.csv), [November](https://epoch.ai/data/polling/polling_on_ai_usage_nov_2026_microdata.csv) |
+| Epoch AI / PF Global | 2026 | opt-in | a | yes | [link](https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms) |
+| Eurostat, ICT use in households and by individuals | 2025, 2026 | prob | d | yes | [link](https://ec.europa.eu/eurostat/databrowser/view/isoc_ai_iaiu/default/table?lang=en) |
 | Gallup World Poll (with Microsoft) | 2026 | prob | a, d | yes | [link](https://news.gallup.com/poll/714593/ai-optimism-globally-widespread-despite-uneven-use.aspx) |
 | Google / Ipsos | 2023 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2024-01/Google%20Ipsos%20Multi%20Country%20AI%20Survey%20Topline%2001%2011%202024.pdf) |
 | Google / Ipsos | 2024 | opt-in, prob | a, b, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2025-01/Google%20Ipsos%20Multi%20Country%20AI%20Study%20Topline%20for%202025%20.pdf) |
 | Google / Ipsos | 2025 | opt-in, prob | a, d | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2026-01/Google%20Ipsos%20Our%20Life%20With%20AI%202025%20Topline.pdf) |
+| Ipsos (KnowledgePanel) | 2026 | prob | a | yes | [link](https://www.ipsos.com/sites/default/files/ct/news/documents/2026-12/Ipsos%20Holiday%20Poll%20Topline%2012.11.2026.pdf) |
 | Menlo Ventures / Morning Consult | 2025 | opt-in | a | yes | [link](https://menlovc.com/perspective/2025-the-state-of-consumer-ai/) |
 | Menlo Ventures / Morning Consult | 2026 | opt-in | a | yes | [link](https://www.menlovc.com/perspective/2026-the-state-of-consumer-ai/) |
 | Mernyk et al. (preprint) | 2025 | opt-in | a | yes | [link](https://osf.io/preprints/psyarxiv/whsm8_v3) |
@@ -93,19 +106,33 @@ number taken from that source was matched against the source itself.
 | Real-Time Population Survey (Bick, Blandin & Deming), via FRED | 2024, 2025, 2026 | opt-in | a | yes | [link](https://fred.stlouisfed.org/data/RPSGENAIUSAGESHARELWNONWO) |
 | Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | no | [link](https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2025-10/Gen_AI_and_News_Report_2025.pdf) |
 | Reuters Institute (YouGov fieldwork) | 2024, 2025 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2025-how-people-think-about-ais-role-journalism-and-society) |
-| Reuters Institute (YouGov fieldwork) | 2025 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2025/dnr-executive-summary) |
+| Reuters Institute (YouGov fieldwork), Digital News Report, country table in Shen et al. | 2025, 2026 | opt-in | a, d | yes | [link](https://arxiv.org/pdf/2612.00847) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | no | [link](https://www.niemanlab.org/2026/11/ai-is-becoming-an-information-gateway-audiences-still-dont-want-it-making-their-news/) |
 | Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a | yes | [link](https://reutersinstitute.politics.ox.ac.uk/generative-ai-and-news-report-2026-standalone-tools-information-infrastructure) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | a, d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://statista.com/chart/36329/share-of-respondents-who-consume-news-via-ai-chatbots/) |
-| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | yes | [link](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary) |
+| Reuters Institute (YouGov fieldwork) | 2026 | opt-in | d | no | [link](https://frittord.no/attachments/12d8a0bd999be94177f92b959c091a9f75435e06/551-20260616020953475697.pdf) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024 | opt-in | b | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2001%20AI%20Use%202024.pdf) |
 | Rutgers National AI Opinion Monitor (NAIOM) | 2024, 2025, 2026 | opt-in | a, c | yes | [link](https://naiom.net/public-reports/NAIOM%20Report%2004%20AI%20Attitudes%20Work%20and%20Regulation.pdf) |
+| UK Department for Science, Innovation and Technology, Public Engagement Survey | 2025-26 | prob | d | yes | [link](https://www.gov.uk/government/statistics/dsit-public-engagement-survey-20252026/dsit-public-engagement-survey-20252026) |
 | University of South Carolina AI Public Opinion Tracker | 2024 | opt-in | a | yes | [link](https://apple.sc.edu/study/colleges_schools/cic/docs/pdfs/ai_index_vol2.pdf) |
 | University of South Carolina AI Public Opinion Tracker | 2026 | opt-in | a | yes | [link](https://sc.edu/study/colleges_schools/cic/docs/pdfs/globalpublicopiniontracker.pdf) |
 | USC Understanding America Study (Angrisani et al.) | 2023, 2024 | prob | a, c | yes | [link](https://dornsife.usc.edu/cesr/wp-content/uploads/sites/54/2025/09/WP_2025_006_.pdf) |
 | Verasight | 2025 | mixed | a | yes | [link](https://data.verasight.io/ai/few-americans-use-large-language-models-to-get-political-information) |
 | Verasight | 2026 | mixed | a | yes | [link](https://data.verasight.io/ai/adults-views-on-ai-in-elections) |
+| Verasight | 2026 | mixed | a | yes | [link](https://github.com/Verasight/verasight-report-2026-153) |
 
 The full list of sources collected, including ones not plotted, is in the
 `source_url` column of `data/estimates.csv`.
+
+## Data files in `data/raw/`
+
+- `epoch_ipsos/`: polling on AI usage by Epoch AI and Ipsos, March, October and
+  November 2026. Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  by [Epoch AI](https://epoch.ai/data/polling). Change made here: the free-text
+  answer columns (names ending in `_TEXT`) are left out of the March file.
+- `census_htops/`: AI tables and their standard errors from the U.S. Census
+  Bureau, Household Trends and Outlook Pulse Survey,
+  [June 2025](https://www.census.gov/data/tables/2025/demo/hhp/2506.html),
+  [September 2026](https://www.census.gov/data/tables/2026/demo/hhp/2609.html) and
+  [November 2026](https://www.census.gov/data/tables/2026/demo/hhp/2611.html).
+  The Census Bureau labels these data experimental. June 2025 table 3 (search
+  engine topics) is kept with the other two, but no figure uses it.

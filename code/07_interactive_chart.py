@@ -1,13 +1,13 @@
 # Python >= 3.9
 # Hardware: MacBook Pro M1 Max (64GB RAM, 10 cores)
 # -------------------------------------------------------------------------
-# File    : 06_interactive_chart.py
+# File    : 07_interactive_chart.py
 # Purpose : Put every US survey figure on AI use on one time axis, in a
 #           self-contained web page (color = kind of use, shape = sample
 #           type, details on hover or tap)
 # Author  : lophoff
-# Usage   : python code/06_interactive_chart.py   (from the repo root)
-#           python code/06_interactive_chart.py --estimates other.csv
+# Usage   : python code/07_interactive_chart.py   (from the repo root)
+#           python code/07_interactive_chart.py --estimates other.csv
 # Notes   : Input  data/estimates.csv    published figures, one per row
 #                  code/utils/interactive_chart.html   page template
 #           Output interactive/index.html
@@ -220,17 +220,15 @@ def build(rows):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__)
+    ap = argparse.ArgumentParser(
+        description="Build the interactive chart of all US survey figures.")
     ap.add_argument("--estimates", type=Path,
                     default=ROOT / "data" / "estimates.csv")
     ap.add_argument("--out", type=Path,
                     default=ROOT / "interactive" / "index.html")
-    ap.add_argument("--draft-note", default="",
-                    help="one line shown at the top of a draft page")
     args = ap.parse_args()
 
     data = build(load(args.estimates))
-    data["draft"] = args.draft_note
 
     #--- "<" is escaped so that no text can close the script element
     blob = json.dumps(data, ensure_ascii=True, separators=(",", ":"))

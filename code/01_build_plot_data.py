@@ -9,6 +9,9 @@
 # Notes   : Input  data/estimates.csv  (one row per published figure)
 #           Output data/plot_a_trends.csv, data/plot_b_purposes.csv,
 #                  data/plot_c_demographics.csv, data/plot_d_regions.csv
+#           Row values that need computing from published data files come
+#           from code/00_compute_from_raw.py and are already in
+#           estimates.csv.
 #           Every choice below (which rows, which family, solid vs dashed)
 #           is explained in docs/comparability_decisions.md. Row ids
 #           (e.g. pew_003) point back to estimates.csv, which holds the
@@ -36,13 +39,17 @@ EST = EST.set_index("row_id", drop=False)
 
 
 def pick(row_ids, **labels):
-    """Copy published rows (no arithmetic) and attach plot labels."""
+    """Copy rows of estimates.csv (no arithmetic) and attach plot labels.
+
+    Rows that were computed when they were entered (estimates.csv has a
+    formula in `derivation`) are flagged derived=True.
+    """
     out = EST.loc[list(row_ids), ["row_id", "org", "series_id", "plot_date",
                                   "estimate", "sample_type", "status",
                                   "country", "subgroup_var",
                                   "subgroup_level", "base"]].copy()
-    out["derived"] = False
-    out["derivation"] = ""
+    out["derived"] = EST.loc[out.index, "derivation"].notna()
+    out["derivation"] = EST.loc[out.index, "derivation"].fillna("")
     for k, v in labels.items():
         out[k] = v
     return out
@@ -156,13 +163,15 @@ a.append(derive(["umn_001", "umn_002", "umn_003", "umn_004"], 1, "drv_umn_any_20
 a.append(pick(["xn_135"], panel="Any use", family=FAM_BROAD, label="Google/Ipsos"))
 a.append(pick(["us_375", "us_383"], panel="Any use", family=FAM_BROAD,
               label="Menlo"))
+# Ipsos Dec 2026: how often do you actively use AI, any frequency (derived)
+a.append(pick(["us_1058"], panel="Any use", family=FAM_BROAD, label="Ipsos"))
 # Gallup World Poll US 2026 prints exclusive frequency categories but no
 # ever-used net: daily + weekly + monthly-or-less (derived). Adults 15+.
 a.append(derive(["xn_282", "xn_283", "xn_284"], 1, "drv_gallup_us_any_2026",
                 series_id="gallup_ai_freq_any",
                 panel="Any use", family=FAM_BROAD, label="Gallup"))
 #--- RPS: opt-in, ages 18-64, its own family (D-a4)
-a.append(pick([f"us_{i}" for i in range(118, 127)], panel="Any use",
+a.append(pick([f"us_{i}" for i in range(118, 127)] + ["us_845"], panel="Any use",
               family="RPS: uses genAI, ages 18-64 (opt-in)", label="RPS"))
 
 #--- Weekly use (D-a5)
@@ -178,10 +187,9 @@ a.append(manual("drv_elon_weekly_2025", "us_003", 0.27,
                 panel="Weekly use", family=FAM_WK, label="Elon"))
 a.append(pick(["us_165"], panel="Weekly use", family=FAM_WK, label="Ipsos/Epoch"))
 a.append(pick(["us_033"], panel="Weekly use", family=FAM_WK, label="Elon"))
-# Epoch/Ipsos Oct 2026 prints only the share with NO personal use in the
-# past 7 days: take the complement (derived). Personal use only.
-a.append(derive(["us_170"], -1, "drv_epoch_pastweek_oct2026",
-                panel="Weekly use", family=FAM_WK, label="Ipsos/Epoch"))
+# Epoch/Ipsos Oct and Nov 2026: at least one service used for personal use in
+# the past 7 days, from the respondent-level files (00_compute_from_raw.py)
+a.append(pick(["us_848", "us_871"], panel="Weekly use", family=FAM_WK, label="Ipsos/Epoch"))
 # NY Fed SCE Feb 2024, at least once a week (same survey as us_247)
 a.append(pick(["losch_001"], panel="Weekly use", family=FAM_WK, label="NY Fed"))
 # Poynter/Minnesota Mar 2025: daily + weekly (derived)
@@ -191,7 +199,7 @@ a.append(derive(["umn_001", "umn_002"], 1, "drv_umn_weekly_2025",
 a.append(pick(["risj_061", "risj_062", "risj_100"], panel="Weekly use",
               family="RISJ: weekly genAI use (opt-in)", label="RISJ"))
 # RPS: used genAI outside the job last week (opt-in, 18-64)
-a.append(pick([f"us_{i}" for i in range(145, 154)], panel="Weekly use",
+a.append(pick([f"us_{i}" for i in range(145, 154)] + ["us_846"], panel="Weekly use",
               family="RPS: outside work, last week, 18-64 (opt-in)", label="RPS"))
 
 #--- Politics use (D-a6)
@@ -217,6 +225,14 @@ a.append(pick(["pew_068"], panel="Politics use", family=FAM_ELEC, label="Pew"))
 a.append(pick(["sheet_001"], panel="Politics use", family=FAM_ELEC, label="Mernyk et al."))
 a.append(pick(["us_075", "us_076"], panel="Politics use", family=FAM_ELEC, label="NCoC"))
 a.append(pick(["pew_253"], panel="Politics use", family=FAM_ELEC, label="Pew"))
+a.append(pick(["us_1061"], panel="Politics use", family=FAM_ELEC, label="Epoch"))
+# Two prompted lists that are broader than one election question: each stands
+# alone (D-a6)
+a.append(pick(["us_1062"], panel="Politics use",
+              family="Election topics, any AI (prompted list, opt-in)", label="Epoch"))
+a.append(pick(["us_1063"], panel="Politics use",
+              family="Politics for the election, named AI tools (prompted list)",
+              label="Verasight"))
 
 #--- News use (D-a7)
 # Pew prints "never" for its news-platform item; any frequency = 1 - never
@@ -235,7 +251,7 @@ a.append(pick(["pew_144"], panel="News use",
               family="Ever used chatbot for news, purpose list (Pew)", label="Pew"))
 a.append(pick(["risj_091", "risj_092", "risj_110"], panel="News use",
               family="News, past week (opt-in)", label="RISJ"))
-a.append(pick(["risj_028"], panel="News use",
+a.append(pick(["risj_147", "risj_028"], panel="News use",
               family="News, past week (opt-in)", label="DNR"))
 a.append(pick(["sc_003"], panel="News use",
               family="News, past week (opt-in)", label="S. Carolina"))
@@ -295,10 +311,10 @@ LEVEL = {
     "party": {"Republican": "Rep", "Rep/Lean Rep": "Rep", "Democrat": "Dem",
               "Dem/Lean Dem": "Dem"},
 }
-NOTE = {("epoch_ipsos_oct2026_no_personal_use_7d", "30-44"): "age band 30-44",
-        ("epoch_ipsos_oct2026_no_personal_use_7d", "45-59"): "age band 45-59",
-        ("epoch_ipsos_oct2026_no_personal_use_7d", "60+"): "age band 60+",
-        ("epoch_ipsos_oct2026_no_personal_use_7d", "High school"):
+NOTE = {("epoch_ipsos_personal_7d", "30-44"): "age band 30-44",
+        ("epoch_ipsos_personal_7d", "45-59"): "age band 45-59",
+        ("epoch_ipsos_personal_7d", "60+"): "age band 60+",
+        ("epoch_ipsos_personal_7d", "High school"):
             "high school only (less than HS shown apart by source, dropped)",
         ("pew_chatgpt_ever", "Bachelor's degree only"):
             "bachelor's only (postgraduate 52% shown apart by source, dropped)"}
@@ -318,7 +334,7 @@ for ser in ("umn_any_use", "umn_ai_weekly"):
 
 ANY_SERIES = ["pew_chatgpt_ever", "pew_chatbot_ever_2024", "elon_llm_use_2025",
               "pew_chatbot_use_2026", "naiom_any5_ever", "uas_llm_ever"]
-WK_SERIES = ["elon_llm_pastweek_2026", "umn_ai_weekly"]
+WK_SERIES = ["elon_llm_pastweek_2026", "umn_ai_weekly", "epoch_ipsos_personal_7d"]
 c_rows = EST[(EST["country"] == "USA") & (EST["base"] == "all")
              & (EST["series_id"].isin(ANY_SERIES + WK_SERIES))
              & (EST["subgroup_var"].isin(LEVEL.keys()))]
@@ -327,10 +343,6 @@ c_rows = EST[(EST["country"] == "USA") & (EST["base"] == "all")
 c_rows = c_rows[~((c_rows["series_id"] == "uas_llm_ever") & (c_rows["subgroup_var"] == "age"))]
 c = pick(c_rows.index)
 c["use"] = c["series_id"].map(lambda x: "Weekly use" if x in WK_SERIES else "Any use")
-ep = EST[(EST["series_id"] == "epoch_ipsos_oct2026_no_personal_use_7d")
-         & (EST["subgroup_var"].isin(LEVEL.keys()))]
-c_ep = pd.concat([derive([rid], -1, "drv_" + rid, use="Weekly use") for rid in ep.index],
-                 ignore_index=True)
 #--- Poynter/Minnesota prints a weekly net and an occasional-use share per
 #    group; any use is their sum (derived)
 um_wk = EST[EST["series_id"] == "umn_ai_weekly"]
@@ -339,7 +351,7 @@ c_um = pd.concat([
     derive([x["row_id"], um_oc.loc[(x["subgroup_var"], x["subgroup_level"]), "row_id"]], 1,
            "drv_any_" + x["row_id"], series_id="umn_any_use", use="Any use")
     for _, x in um_wk.iterrows()], ignore_index=True)
-fig_c = pd.concat([c, c_ep, c_um], ignore_index=True)
+fig_c = pd.concat([c, c_um], ignore_index=True)
 fig_c["level"] = [LEVEL[v].get(l) for v, l in zip(fig_c["subgroup_var"], fig_c["subgroup_level"])]
 fig_c["level_note"] = [NOTE.get((s, l), "") for s, l in
                        zip(fig_c["series_id"], fig_c["subgroup_level"])]
@@ -350,7 +362,7 @@ fig_c["label"] = fig_c["org"].str.split().str[0]
 fig_c["family"] = fig_c["use"]
 
 # -------------------------------------------------------------------------
-# Figure (d): US vs regions (D-d1 to D-d4)
+# Figure (d): US vs regions, and Europe by country (D-d1 to D-d5)
 # -------------------------------------------------------------------------
 
 #--- Region coding (D-d2)
@@ -361,6 +373,7 @@ REGION = {
     "ARG": "Latin America", "COL": "Latin America", "ECU": "Latin America",
     "PER": "Latin America",
     "IND": "Asia", "JPN": "Asia", "KOR": "Asia", "SGP": "Asia", "CHN": "Asia",
+    "HKG": "Asia", "PHL": "Asia", "THA": "Asia",
     "IDN": "Asia", "VNM": "Asia", "BGD": "Asia", "KAZ": "Asia", "KGZ": "Asia",
     "AFG": "Asia", "MYS": "Asia", "TWN": "Asia",
     "ARE": "Middle East & N. Africa", "ISR": "Middle East & N. Africa",
@@ -373,9 +386,23 @@ REGION = {
 EUROPE = {"AUT", "BEL", "BGR", "HRV", "CYP", "CZE", "DNK", "EST", "FIN", "FRA",
           "DEU", "GRC", "HUN", "IRL", "ITA", "LVA", "LTU", "LUX", "MLT", "NLD",
           "POL", "PRT", "ROU", "SVK", "SVN", "ESP", "SWE", "GBR", "NOR", "CHE",
-          "RUS", "UKR", "BIH", "SRB", "MKD", "TUR"}
+          "RUS", "UKR", "BIH", "SRB", "MKD", "TUR", "MNE"}
 for iso in EUROPE:
     REGION[iso] = "Europe"
+REGION["MULTI"] = "Europe"  # EU average, panel 4 only
+
+#--- Country names shown in the Europe panel
+EURO_NAME = {
+    "AUT": "Austria", "BEL": "Belgium", "BGR": "Bulgaria", "CYP": "Cyprus",
+    "CZE": "Czechia", "DEU": "Germany", "DNK": "Denmark", "ESP": "Spain",
+    "EST": "Estonia", "FIN": "Finland", "FRA": "France", "GRC": "Greece",
+    "HRV": "Croatia", "HUN": "Hungary", "IRL": "Ireland", "ITA": "Italy",
+    "LTU": "Lithuania", "LUX": "Luxembourg", "LVA": "Latvia", "MLT": "Malta",
+    "MNE": "Montenegro", "NLD": "Netherlands", "NOR": "Norway",
+    "POL": "Poland", "PRT": "Portugal", "ROU": "Romania", "SRB": "Serbia",
+    "SVK": "Slovakia", "SVN": "Slovenia", "SWE": "Sweden", "TUR": "Turkey",
+    "MULTI": "EU average", "GBR": "UK (DSIT)",
+}
 
 GI = ["googleipsos_ai_app_chatgpt_bard", "googleipsos_ai_app_chatgpt_gemini_claude",
       "googleipsos_genai_tools_or_media"]
@@ -390,10 +417,17 @@ gw = EST[(EST["series_id"] == "gallup_ai_freq_weekly_excl_daily") & (EST["countr
 for iso in sorted(set(gd["country"]) & set(gw["country"])):
     d.append(derive([gd.index[gd["country"] == iso][0], gw.index[gw["country"] == iso][0]],
                     1, "drv_gallup_weekly_" + iso, panel="2"))
-#--- Panel 3: Reuters Digital News Report, chatbot for news last week
+#--- Panel 3: Reuters Digital News Report, chatbot for news last week; samples
+#    by language (subgroup_var "language") are not country values (D-d6)
 dn = EST[(EST["series_id"] == "risj_dnr_chatbot_news_lastweek") & (EST["country"] != "MULTI")
          & (EST["subgroup_var"] == "overall")]
 d.append(pick(dn.index, panel="3"))
+#--- Panel 4: Eurostat past-3-month use, 2025 and 2026, countries with a 2026
+#    value; the UK comes from another survey and is marked apart (D-d5)
+eu = EST[(EST["series_id"] == "eurostat_genai_3m") & (EST["subgroup_var"] == "overall")]
+in_2026 = set(eu.loc[eu["plot_date"].str[:4] == "2026", "country"])
+d.append(pick(eu.index[eu["country"].isin(in_2026)], panel="4"))
+d.append(pick(EST.index[EST["series_id"] == "dsit_genai_3m"], panel="4"))
 fig_d = pd.concat(d, ignore_index=True)
 fig_d["region"] = fig_d["country"].map(REGION)
 missing = sorted(set(fig_d.loc[fig_d["region"].isna(), "country"]))
@@ -403,7 +437,9 @@ fig_d["wave_year"] = fig_d["plot_date"].str[:4]
 n_waves = fig_d[fig_d["panel"] == "1"].groupby("country")["wave_year"].nunique()
 fig_d["balanced"] = fig_d["country"].map(lambda x: n_waves.get(x, 0) == 3)
 fig_d["family"] = fig_d["panel"]
-fig_d["label"] = fig_d["country"]
+fig_d["label"] = fig_d["country"].where(fig_d["panel"] != "4",
+                                          fig_d["country"].map(EURO_NAME))
+assert fig_d["label"].notna().all()
 
 # -------------------------------------------------------------------------
 # Save
