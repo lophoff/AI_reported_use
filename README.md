@@ -18,6 +18,14 @@ the same survey; a **dashed line** joins different but comparable questions.
 Triangles are opt-in samples in figures (a) and (b). Hollow points are derived
 from published categories or not yet checked against the source.
 
+**Interactive chart.** `code/07_interactive_chart.py` puts all US figures in
+`data/estimates.csv` on one time axis, in a self-contained web page. Color is
+the kind of use, shape is the sample type and bars are 95% intervals. Hovering
+over or tapping a mark shows the question, source, sample size and link. The
+page opens on overall results; subgroups and other kinds of numbers are one
+click away. To build it, run the script and open `interactive/index.html` in a
+browser. The built page is not in the repository, because it repeats the data.
+
 ## Data and comparability
 
 - `data/estimates.csv`: every number collected (2,161 rows, 1,487 of them for the
@@ -45,6 +53,7 @@ Rscript code/02_fig_a_trends.R
 Rscript code/03_fig_b_purposes.R
 Rscript code/04_fig_c_demographics.R
 Rscript code/05_fig_d_regions.R
+python code/07_interactive_chart.py
 ```
 
 Python 3.9+ with numpy, openpyxl and pandas. R 4.5.2+ with dplyr, ggplot2, ggrepel, patchwork,

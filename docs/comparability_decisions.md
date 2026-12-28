@@ -313,3 +313,38 @@ AI chatbots to get news such as ChatGPT, Gemini, or Perplexity".
 - *Sample sizes* come from the report's
   [methodology page](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology).
   India and Kenya have none, because the page counts both languages together.
+
+## Interactive chart: every US figure
+
+**D-e1. No lines.** The chart shows every US row, so neighboring marks usually
+come from different questions. No marks are joined, not even repeats of one
+question; figure (a) is the place for trends.
+
+**D-e2. Three things must not be confused, so each has its own mark.** Filled =
+share of everyone surveyed; hollow = share of workers or another subset; hollow
+with a dot = share of AI users only. A slash marks a number that is not a share
+who use AI (`value_type` other than `use`): never-use shares, single answer
+options, contact or comparison items, plans, use by anyone in the household
+(never shown as personal use), and figures the source later revised.
+
+**D-e3. Starting view.** Overall results, asked of everyone or of workers,
+`value_type = use`. Everything else is one click away, and the page says how
+many figures are showing. **[check]**
+
+**D-e4. Colors.** Thirteen categories are more than a reader can tell apart, so
+learning, entertainment, information search, shopping and other share one color
+and keep their own names in the details and a filter. The nine colors were
+chosen so that every pair stays apart (OKLab distance x 100 of at least 15 in
+normal vision and at least 8 under simulated protanopia and deuteranopia), on
+the light and the dark page.
+
+**D-e5. How often.** "Any use" pools ever, past-year, past-3-month and
+any-frequency items; the details show each item's own period. Thresholds such as
+"often or sometimes", and items with no printed period, are "Other or not
+stated". **[check]**
+
+**D-e6. Error bars.** Read from `ci_lo` and `ci_hi`; a row without them is
+drawn without a bar and says so. The details show `ci_source` and the
+pollster's note on its margin. Some bars assume simple random sampling, which
+is too narrow for a weighted sample, and no margin of error has a strict
+meaning for an opt-in sample; the page says both.
