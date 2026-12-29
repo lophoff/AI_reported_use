@@ -1,0 +1,65 @@
+% Written by code/09_tables.py; do not edit by hand.
+% Needs array, booktabs, graphicx, hyperref, longtable, makecell, pdflscape.
+\begin{landscape}
+\begin{table}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\caption{Who uses AI, and for what: share of US adults in each group, in percent.}
+\label{tab:use_by_group}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllllllllll@{}}
+\toprule
+ & \multicolumn{2}{c}{Any use} & \multicolumn{3}{c}{Information} & \multicolumn{2}{c}{News} & \multicolumn{3}{c}{Politics and elections} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6} \cmidrule(lr){7-8} \cmidrule(lr){9-11}
+ & \makecell[bl]{Pew \\ Feb 2026 \\ {\tiny ever use a} \\ {\tiny chatbot}} & \makecell[bl]{Census \\ Nov 2026 \\ {\tiny personal use,} \\ {\tiny past 2 months}} & \makecell[bl]{Pew \\ Feb 2026 \\ {\tiny ever, to search} \\ {\tiny for information}} & \makecell[bl]{Census \\ Nov 2026 \\ {\tiny to find facts,} \\ {\tiny past 2 months}} & \makecell[bl]{Quinnipiac \\ Mar 2026 \\ {\tiny ever, to} \\ {\tiny research topics}} & \makecell[bl]{Pew \\ Feb 2026 \\ {\tiny ever, to get} \\ {\tiny news}} & \makecell[bl]{Pew \\ Aug 2026 \\ {\tiny news often or} \\ {\tiny sometimes}} & \makecell[bl]{NCoC \\ Oct 2026 \\ {\tiny any of 4} \\ {\tiny election tasks}} & \makecell[bl]{Epoch \\ Nov 2026 \\ {\tiny midterm} \\ {\tiny information}} & \makecell[bl]{Weidenbaum \\ Oct 2025 \\ {\tiny political info,} \\ {\tiny past week}} \\
+Sample & Prob. & Prob. & Prob. & Prob. & Prob. & Prob. & Prob. & Prob. & Opt-in & Opt-in \\
+\midrule
+All adults & 49 (47--51) & 61 (58--63) & 42 (40--44) & 38 (36--39) & 51 (48--54) & 13 (12--14) & 15 (14--16) & 40 (37--43) & 11 (10--12) & 20 (19--21) \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Age}} \\
+\quad 18-29 & 66 (62--70) & {\tiny 18-34:} 65 (59--72) & 54 (50--58) & {\tiny 18-34:} 36 (30--41) & {\tiny 18-29:} 63 & 15 (12--18) & 17 & 49 & {\tiny 18-24:} 13 (8--17) & 27 \\
+\quad 30-49 & 61 (58--64) & {\tiny 35-49:} 70 (65--74) & 53 (50--56) & {\tiny 35-49:} 42 (38--45) & {\tiny 30-45:} 52 & 17 (15--19) & 20 & 47 & \makecell[tl]{{\tiny 25-34:} 26 (20--31) \\ {\tiny 35-44:} 16 (12--19)} &  \\
+\quad 50-64 & 42 (39--45) & 61 (56--65) & 37 (34--40) & 39 (36--41) & {\tiny 46-61:} 57 & 13 (11--15) & 14 & 38 & \makecell[tl]{{\tiny 45-54:} 10 (6--14) \\ {\tiny 55-64:} 3 (1--6)} &  \\
+\quad 65+ & 23 (21--26) & 45 (41--49) & 20 (18--23) & 34 (31--37) & \makecell[tl]{{\tiny 62-80:} 41 \\ {\tiny 81+:} 18} & 8 (7--10) & 8 & 24 & 3 (1--4) & 11 \\
+\quad \textit{Youngest minus 65+} & +43 (+38, +48) & +20 (+13, +28) & +34 (+29, +39) & +1 ($-$5, +8) & +22 & +7 (+4, +10) & +9 & +25 & +10 (+5, +14) & +16 \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Household income}} \\
+\quad Under \$50K & {\tiny lower:} 41 & {\tiny $<$35:} 47 (42--53) &  & {\tiny $<$35:} 19 (15--24) & 42 &  &  &  & \makecell[tl]{{\tiny $<$25:} 5 (4--7) \\ {\tiny 25-50:} 8 (6--11)} &  \\
+\quad \$50K-\$100K & {\tiny middle:} 49 & \makecell[tl]{{\tiny 35-75:} 51 (45--56) \\ {\tiny 75-100:} 62 (56--68)} &  & \makecell[tl]{{\tiny 35-75:} 32 (26--38) \\ {\tiny 75-100:} 38 (34--41)} & 54 &  &  &  & \makecell[tl]{{\tiny 50-75:} 12 (8--16) \\ {\tiny 75-100:} 17 (11--23)} &  \\
+\quad \$100K or more & {\tiny upper:} 66 & \makecell[tl]{{\tiny 100-150:} 78 (74--82) \\ {\tiny 150+:} 83 (79--87)} &  & \makecell[tl]{{\tiny 100-150:} 53 (48--57) \\ {\tiny 150+:} 63 (59--66)} & \makecell[tl]{{\tiny 100-200:} 53 \\ {\tiny 200+:} 72} &  &  &  & 24 (18--29) &  \\
+\quad \textit{Highest minus lowest} & +25 & +36 (+29, +42) &  & +43 (+38, +49) & +30 &  &  &  & +18 (+13, +24) &  \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Education}} \\
+\quad High school or less &  & 43 (38--49) &  & 21 (17--25) &  &  & 13 & 38 & 8 (6--10) &  \\
+\quad No 4-year degree &  &  &  &  & 46 &  &  &  &  &  \\
+\quad Some college &  & 64 (59--68) &  & 37 (33--40) &  &  & 16 & 40 & 10 (8--13) &  \\
+\quad College degree &  & 77 (75--79) &  & 56 (54--59) & 60 &  & 17 & 42 & 17 (13--20) &  \\
+\quad \textit{College minus lowest} &  & +34 (+28, +40) &  & +35 (+31, +40) & +14 &  & +4 & +4 & +8 (+5, +12) &  \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Gender}} \\
+\quad Men & 50 (48--52) & 64 (61--68) & 45 (43--47) & 44 (41--46) & 53 & 15 (13--17) & 14 & 46 & 14 (12--17) &  \\
+\quad Women & 47 (45--49) & 57 (54--60) & 39 (37--41) & 32 (29--35) & 49 & 12 (11--13) & 16 & 33 & 9 (7--10) &  \\
+\quad \textit{Men minus women} & +3 (0, +6) & +7 (+2, +12) & +6 (+3, +9) & +12 (+8, +16) & +4 & +3 (+1, +5) & $-$2 & +13 & +6 (+3, +9) &  \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Race and ethnicity}} \\
+\quad White & 46 (44--48) & 63 (59--66) & 39 (37--41) & 42 (40--45) &  & 10 (9--11) & 11 & 32 & 8 (7--10) &  \\
+\quad Black & 49 (44--54) & 50 (43--58) & 42 (37--47) & 28 (21--34) &  & 18 (15--22) & 22 & 51 & 14 (10--17) &  \\
+\quad Hispanic & 49 (45--53) & 57 (52--63) & 41 (37--45) & 27 (22--31) &  & 17 (14--21) & 17 & 51 & 18 (13--23) &  \\
+\quad Asian & 70 (65--75) & 67 (58--76) & 66 (61--71) & 40 (35--45) &  & 29 (24--34) & 34 &  &  &  \\
+\quad \textit{Black minus White} & +3 ($-$2, +8) & $-$13 ($-$21, $-$4) & +3 ($-$2, +8) & $-$15 ($-$22, $-$7) &  & +8 (+4, +12) & +11 & +19 & +5 (+1, +9) &  \\
+\addlinespace
+\multicolumn{11}{@{}l}{\textbf{Party}} \\
+\quad Republican & 49 (47--51) &  &  &  & 47 &  & 16 & 39 & 16 (13--19) & 22 (19--25) \\
+\quad Democrat & 50 (48--52) &  &  &  & 50 &  & 14 & 41 & 10 (8--13) & 19 (17--21) \\
+\quad \textit{Rep. minus Dem.} & $-$1 ($-$4, +2) &  &  &  & $-$3 &  & +2 & $-$2 & +5 (+2, +9) & +3 ($-$1, +7) \\
+\bottomrule
+\end{tabular}}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Notes.} 95\% intervals in parentheses; none where the source prints no sample size or error for groups. Small labels give the survey's own band where it differs from the row (income in thousand dollars; Pew prints income tiers). Differences are in percentage points and treat groups as independent samples. Compare groups within a column, not levels between columns. These are published shares for one characteristic at a time, so a gap by education, say, also reflects age and income. Party: Pew and NCoC count leaners; Epoch is the 2024 presidential vote (Trump, Harris). Pew's Asian adults are English speakers only; groups under 100 people are left out. Epoch's lowest education group is high school graduates.
+\end{minipage}
+\end{table}
+\end{landscape}
