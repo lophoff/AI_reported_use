@@ -8,7 +8,8 @@
 # Usage   : python code/01_build_plot_data.py   (from the repo root)
 # Notes   : Input  data/estimates.csv  (one row per published figure)
 #           Output data/plot_a_trends.csv, data/plot_b_purposes.csv,
-#                  data/plot_c_demographics.csv, data/plot_d_regions.csv
+#                  data/plot_c_demographics.csv, data/plot_d_regions.csv,
+#                  data/plot_e_use_by_group.csv
 #           Row values that need computing from published data files come
 #           from code/00_compute_from_raw.py and are already in
 #           estimates.csv.
@@ -442,11 +443,134 @@ fig_d["label"] = fig_d["country"].where(fig_d["panel"] != "4",
 assert fig_d["label"].notna().all()
 
 # -------------------------------------------------------------------------
+# Figure (e): use for information, news and politics by group (D-f1 to D-f6)
+# -------------------------------------------------------------------------
+
+#--- One wave of one question per entry: the latest that prints groups
+# use, key (short name), series_id, field_end, what it asks
+BY_GROUP = [
+    ("Any use", "Pew, Feb 2026", "pew_chatbot_use_2026", "2026-02-23",
+     "ever use a chatbot"),
+    ("Any use", "Census, Nov 2026", "htops_personal_ai_2mo_any", "2026-11-23",
+     "personal use, past 2 months"),
+    ("Information", "Pew, Feb 2026", "pew_chatbot_purpose_search_2026",
+     "2026-02-23", "ever, to search for information"),
+    ("Information", "Census, Nov 2026", "htops_personal_ai_2mo_facts",
+     "2026-11-23", "to find facts, past 2 months"),
+    ("Information", "Quinnipiac, Mar 2026", "quinnipiac_ai_research_topics",
+     "2026-03-23", "ever, to research topics"),
+    ("News", "Pew, Feb 2026", "pew_chatbot_purpose_news_2026", "2026-02-23",
+     "ever, to get news"),
+    ("News", "Pew, Aug 2026", "pew_news_aichatbot", "2026-08-30",
+     "news often or sometimes"),
+    ("Politics and elections", "NCoC, Oct 2026", "ncoc_ai_any_election_task",
+     "2026-10-18", "any of 4 election tasks"),
+    ("Politics and elections", "Epoch, Nov 2026",
+     "epoch_midterm_source_chatbot", "2026-11-27", "midterm information"),
+    ("Politics and elections", "Weidenbaum, Oct 2025",
+     "wcs_polinfo_pastweek_chatbot", "2025-10-27",
+     "political information, past week"),
+    #--- Same item; the overall share is stored under its own series
+    ("Politics and elections", "Weidenbaum, Oct 2025",
+     "weidenbaum_chatbots_political_info", "2025-10-27",
+     "political information, past week"),
+]
+
+#--- Position of every printed group (D-f2). Age and income sit at the middle
+# of their band (years; thousand dollars), so surveys with different bands
+# share one axis without being forced into common groups. Open-ended bands are
+# closed at age 80 and at 50 thousand dollars above their lower bound.
+AGE_MID = {
+    "18-24": 21, "18-29": 23.5, "18 - 34": 26, "25-34": 29.5, "30-49": 39.5,
+    "35-44": 39.5, "35 - 49": 42, "45-54": 49.5, "50-64": 57, "50 - 64": 57,
+    "55-64": 59.5, "65+": 72.5, "65 and above": 72.5,
+    "Gen Z": 23.5, "Millennials": 37.5, "Gen X": 53.5, "Baby Boomers": 71,
+    "Silent Generation": 84,
+}
+INCOME_MID = {
+    "Under $25K": 12.5, "$25K-$50K": 37.5, "$50K-$75K": 62.5,
+    "$75K-$100K": 87.5, "$100K+": 125,
+    "Less than $35,000": 17.5, "$35,000 to $74,999": 55,
+    "$75,000 to $99,999": 87.5, "$100,000 to $149,999": 125,
+    "$150,000 and over": 175,
+    "under $50K": 25, "$50K-$100K": 75, "$100K-$200K": 150, "over $200K": 225,
+}
+#--- Other groups: harmonized label, or None where a group is left out
+GROUP = {
+    "education": {
+        "High school graduate or less": "HS or less",
+        "High school or less": "HS or less", "High school": "HS or less",
+        "Some college/associate's degree": "Some college",
+        "Some college": "Some college", "Less than HS": None,
+        "No 4-year college degree": "No 4-year degree",
+        "Bachelor's degree or higher": "College degree",
+        "4-year college degree": "College degree",
+        "College graduate": "College degree", "College+": "College degree",
+        "Bachelor+": "College degree"},
+    "gender": {"Men": "Men", "Male": "Men", "Women": "Women",
+               "Female": "Women"},
+    "race": {
+        "White": "White", "White alone, not Hispanic": "White",
+        "Black": "Black", "Black alone, not Hispanic": "Black",
+        "Hispanic": "Hispanic",
+        "Hispanic or Latino (may be of any race)": "Hispanic",
+        "Asian": "Asian", "Asian alone, not Hispanic": "Asian",
+        "Asian (English speakers)": "Asian", "Other": None,
+        "Two or more races + Other races, not Hispanic": None},
+    "party": {
+        "Republican": "Republican", "Rep/Lean Rep": "Republican",
+        "Republican/lean Rep.": "Republican", "Democrat": "Democrat",
+        "Dem/Lean Dem": "Democrat", "Democrat/lean Dem.": "Democrat",
+        "Independent": None},
+    #--- Epoch prints the 2024 vote, not party identification (D-f3)
+    "other": {"2024 vote: Trump": "Republican",
+              "2024 vote: Harris": "Democrat"},
+}
+MIN_GROUP_N = 100
+
+e = []
+for use, survey, series, wave, asks in BY_GROUP:
+    rows = EST[(EST["series_id"] == series) & (EST["field_end"] == wave)
+               & (EST["base"] == "all") & (EST["value_type"] == "use")
+               & (EST["country"] == "USA")]
+    part = pick(rows.index, use=use, survey=survey, asks=asks)
+    part[["n", "ci_lo", "ci_hi", "ci_source", "question_wording"]] = rows[
+        ["n", "ci_lo", "ci_hi", "ci_source", "question_wording"]]
+    e.append(part)
+fig_e = pd.concat(e, ignore_index=True)
+
+
+def place(row):
+    """Return (block, level, position) of one group; level None = left out."""
+    var, printed = row["subgroup_var"], row["subgroup_level"]
+    if var == "overall":
+        return "all", "All adults", None
+    if var == "age":
+        #--- "Under 50" repeats two of the four bands
+        return "age", printed if printed in AGE_MID else None, AGE_MID.get(printed)
+    if var == "income":
+        #--- Pew's income tiers have no dollar bounds; they are in the table
+        return "income", printed, INCOME_MID.get(printed)
+    block = "party" if var == "other" else var
+    return block, GROUP[var].get(printed), None
+
+
+fig_e[["block", "level", "position"]] = [place(r) for r in fig_e.to_dict("records")]
+fig_e["party_is_vote"] = fig_e["subgroup_level"].str.startswith("2024 vote")
+small = fig_e["n"].astype(float) < MIN_GROUP_N
+left_out = fig_e[fig_e["level"].isna() | small]
+print("fig e groups left out:\n",
+      left_out[["row_id", "survey", "subgroup_level", "n"]].to_string(index=False))
+fig_e = fig_e[fig_e["level"].notna() & ~small]
+fig_e = fig_e.drop(columns=["country", "base"])
+
+# -------------------------------------------------------------------------
 # Save
 # -------------------------------------------------------------------------
 
 for name, df in [("plot_a_trends", fig_a), ("plot_b_purposes", fig_b),
-                 ("plot_c_demographics", fig_c), ("plot_d_regions", fig_d)]:
+                 ("plot_c_demographics", fig_c), ("plot_d_regions", fig_d),
+                 ("plot_e_use_by_group", fig_e)]:
     assert df["plot_date"].notna().all(), name
     assert not df.duplicated(["row_id", "panel"] if "panel" in df else ["row_id"]).any(), name
     df.to_csv(DATA / f"{name}.csv", index=False)
