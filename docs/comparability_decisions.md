@@ -186,13 +186,15 @@ should be fewer.
 2026, derived as 1 minus "never"; the stricter often/sometimes net is 9% and
 15%). This matches the 25% used in `01_survey` fig_chatbot_use_trends. Pew 2026
 purpose list "ever used a chatbot to get news" (13%) is a different question
-and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; the
-2024-25 values re-stated in the 2025 report and not yet checked) and the DNR
-US (6.8% in 2025, 6.4% in 2026) form an opt-in past-week family, with the University of South Carolina
+and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; checked
+against the interactive charts and sample tables in the 2025 and 2026 reports; no
+public respondent-level data were found) and the DNR US (6.8% in 2025, 6.4% in 2026)
+form an opt-in past-week family, with the University of South Carolina
 item on chatbots for news in the past week (Nov 2026, 14%). PRL/YouGov "AI for
 news in a typical week" (46%, any frequency including less than once a week)
-stands alone. **[check]** The RISJ 2024 report printed 10% for the US under its
-own coding; the 2025 report re-states 2024 as 8%. The re-stated value is used.
+stands alone. **[check]** The RISJ 2024 report prints 10% for the US for a
+different item, getting the latest news with no time frame; the 2025 report
+gives 8% for 2024 on the past-week item. The past-week value is used.
 
 **D-a8. Sample type and the chatbot family.** The chatbot family is split into
 probability or mixed samples and opt-in samples, as the weekly panel already
@@ -349,7 +351,7 @@ nearest band (D-c2).
 or less, as in D-c2; Quinnipiac prints only with and without a four-year degree.
 Party: Pew and NCoC count leaners, Quinnipiac and Weidenbaum do not say so.
 Epoch prints no party identification, so its 2024 vote (Trump, Harris) is shown
-in its place. That compares voters, not adults. **[check]** Independents, other
+in its place. That compares voters, not adults. Independents, other
 races and people with less than high school are not drawn.
 
 **D-f4. Small groups and intervals.** Groups of fewer than 100 people are left out

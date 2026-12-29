@@ -148,7 +148,7 @@ TRENDS = [
     ("Weekly use", "CCIA", "use AI services", ["ccia_mc_ai_services_weekly"],
      ""),
     ("Weekly use", "Reuters", "use generative AI", ["risj_genai_any_weekly"],
-     "b"),
+     ""),
     ("Weekly use", "RPS", "used generative AI last week, ages 18-64",
      ["rps_genai_last_week_overall"], ""),
     ("Information", "Quinnipiac", "ever used AI to research topics",
@@ -163,7 +163,7 @@ TRENDS = [
     ("News", "Pew", "news from chatbots, often or sometimes",
      ["pew_news_aichatbot"], ""),
     ("News", "Reuters", "tried generative AI for news, last week",
-     ["risj_genai_outputs_news_lastweek"], "b"),
+     ["risj_genai_outputs_news_lastweek"], ""),
     ("News", "Reuters DNR", "chatbots as a source of news, last week",
      ["risj_dnr_chatbot_news_lastweek"], ""),
     ("News", "YouGov", "news from AI chatbots, past month",
@@ -257,9 +257,7 @@ write("tab_use_trends", HEADER + [
     r" \textsuperscript{a}Something besides the date also changed: the"
     r" examples or list shown (Ipsos, Echelon, YouGov) or the panel provider"
     r" (South Carolina); the 2024 wording of the AP-NORC item was not"
-    r" checked."
-    r" \textsuperscript{b}One or more waves not yet checked against the"
-    r" source.",
+    r" checked.",
     r"\end{minipage}",
     r"\end{table}",
     r"\end{landscape}",
