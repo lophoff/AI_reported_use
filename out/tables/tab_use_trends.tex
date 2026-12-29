@@ -1,0 +1,62 @@
+% Written by code/09_tables.py; do not edit by hand.
+% Needs array, booktabs, graphicx, hyperref, longtable, makecell, pdflscape.
+\begin{landscape}
+\begin{table}[p]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{AI use over time: the same question, first and latest wave.}
+\label{tab:use_trends}
+\begin{tabular}{@{}l l r l r l l r l l@{}}
+\toprule
+& & & \multicolumn{3}{c}{First wave} & \multicolumn{3}{c}{Latest wave} & \\
+\cmidrule(lr){4-6} \cmidrule(lr){7-9}
+Survey and question & Sample & Waves & Date & $n$ & \% (95\% CI) & Date & $n$ & \% (95\% CI) & Change, points \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Any use}} \\
+Pew: ever used ChatGPT & Prob. & 3 & Jul 2023 & -- & 18 & Mar 2025 & 2,542 & 34 (32--36) & +16 \\
+USC: ever used generative AI & Prob. & 2 & Oct 2023 & 8,754 & 18 (17--19) & Jul 2024 & 8,964 & 24 (23--24) & +6 (+5, +7) \\
+Consumer Reports: used a chatbot, past 3 months & Prob. & 2 & Aug 2023 & 2,062 & 31 (29--33) & Mar 2025 & 2,291 & 47 (45--49) & +16 (+13, +19) \\
+NORC: use AI for personal activities & Prob. & 3 & Apr 2025 & 1,245 & 49 (46--52) & Nov 2025 & 1,090 & 62 (59--65) & +13 (+9, +17) \\
+Verasight: used AI tools, past month & Mixed & 4 & Jun 2025 & 1,500 & 61 (58--64) & Jan 2026 & 1,000 & 64 (61--67) & +3 ($-$2, +7) \\
+YouGov: use AI tools & Opt-in & 20 & Jun 2023 & 1,997 & 41 (38--44) & Dec 2026 & 1,574 & 73 (70--76) & +32 (+28, +36) \\
+Rutgers: ever used any of five chatbots & Opt-in & 3 & Nov 2024 & 4,767 & 50 (49--51) & Aug 2026 & 5,154 & 72 (71--73) & +22 (+20, +24) \\
+Ipsos: use generative AI\textsuperscript{a} & Opt-in & 4 & Mar 2024 & 1,120 & 61 (58--65) & Apr 2026 & 1,082 & 77 (74--80) & +16 (+11, +21) \\
+Echelon: used an AI tool, past 12 months\textsuperscript{a} & Opt-in & 5 & Jul 2025 & 2,101 & 66 (64--68) & Nov 2026 & 2,009 & 79 (77--81) & +13 (+10, +16) \\
+CCIA: used AI services, past 12 months & Opt-in & 2 & Oct 2024 & -- & 44 & Jun 2025 & -- & 62 & +18 \\
+RPS: use generative AI, ages 18-64 & Opt-in & 10 & Aug 2024 & 4,704 & 45 (43--46) & Nov 2026 & -- & 61 & +16 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\textit{Weekly use}} \\
+NORC: use AI for personal activities & Prob. & 3 & Apr 2025 & 1,245 & 26 (24--29) & Nov 2025 & 1,090 & 37 (34--40) & +11 (+7, +15) \\
+YouGov: use AI tools & Opt-in & 20 & Jun 2023 & 1,997 & 20 (18--22) & Dec 2026 & 1,574 & 46 (43--49) & +26 (+22, +30) \\
+CCIA: use AI services & Opt-in & 2 & Oct 2024 & -- & 21 & Jun 2025 & -- & 31 & +10 \\
+Reuters: use generative AI & Opt-in & 3 & Apr 2024 & 2,012 & 31 (29--33) & Aug 2026 & 2,041 & 49 (47--51) & +18 (+15, +21) \\
+RPS: used generative AI last week, ages 18-64 & Opt-in & 10 & Aug 2024 & -- & 36 & Nov 2026 & -- & 54 & +18 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\textit{Information}} \\
+Quinnipiac: ever used AI to research topics & Prob. & 2 & Apr 2025 & 1,562 & 37 (35--39) & Mar 2026 & 1,397 & 51 (48--54) & +14 (+10, +18) \\
+YouGov: ever used AI to look up an answer\textsuperscript{a} & Opt-in & 4 & Mar 2024 & 1,061 & 39 (35--43) & Apr 2026 & 725 & 60 (56--64) & +21 (+16, +26) \\
+AP-NORC: information about the government from a chatbot, daily\textsuperscript{a} & Prob. & 2 & Aug 2024 & 1,019 & 6 (4--8) & Aug 2026 & 1,036 & 11 (9--14) & +5 (+2, +8) \\
+\addlinespace
+\multicolumn{10}{@{}l}{\textit{News}} \\
+Pew: news from chatbots, at least rarely & Prob. & 2 & Aug 2025 & 5,153 & 25 (24--26) & Aug 2026 & 5,166 & 35 (33--37) & +10 (+8, +12) \\
+Pew: news from chatbots, often or sometimes & Prob. & 2 & Aug 2025 & 5,153 & 9 (8--10) & Aug 2026 & 5,166 & 15 (14--16) & +6 (+5, +7) \\
+Reuters: tried generative AI for news, last week & Opt-in & 3 & Apr 2024 & 2,012 & 8 (7--9) & Aug 2026 & 2,041 & 12 (11--13) & +4 (+2, +6) \\
+Reuters DNR: chatbots as a source of news, last week & Opt-in & 2 & Feb 2025 & 2,053 & 7 (6--8) & Feb 2026 & 2,058 & 6 (5--8) & 0 ($-$2, +1) \\
+YouGov: news from AI chatbots, past month & Opt-in & 2 & May 2025 & 2,211 & 4 (3--5) & May 2026 & 2,102 & 6 (5--8) & +2 (0, +4) \\
+YouGov: news from ChatGPT, last month & Opt-in & 2 & May 2025 & 2,211 & 8 (7--10) & May 2026 & 2,102 & 10 (8--12) & +2 (0, +4) \\
+\addlinespace
+\multicolumn{10}{@{}l}{\textit{Politics and elections}} \\
+Rutgers: ever asked chatbots about politics & Opt-in & 2 & Aug 2025 & 5,139 & 19 (18--20) & Aug 2026 & 5,154 & 19 (18--20) & 0 ($-$2, +2) \\
+S. Carolina: AI to understand politics, weekly or more\textsuperscript{a} & Opt-in & 2 & Dec 2024 & 1,002 & 35 (32--38) & Nov 2026 & 1,003 & 36 (33--39) & +1 ($-$3, +5) \\
+NCoC: AI chat for any of four election tasks & Prob. & 2 & Oct 2026 & 1,033 & 28 (25--31) & Oct 2026 & 1,030 & 40 (37--43) & +12 (+7, +17) \\
+NCoC: AI chat to learn about candidates & Prob. & 2 & Oct 2026 & 1,033 & 14 (12--17) & Oct 2026 & 1,030 & 25 (22--28) & +11 (+7, +15) \\
+\bottomrule
+\end{tabular}
+
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+\textit{Notes.} Share of US adults (RPS: ages 18--64; Reuters: online adults; YouGov: adult citizens). Rows are questions with printed wording that one organization asked at least twice, six months or more apart; the two NCoC waves are two weeks apart, just before the 2026 election. Levels are not comparable between rows. Dates are the end of fieldwork or the closest date the source prints. Intervals use the published standard error or margin of error where there is one and the sample size otherwise, which is too narrow for weighted samples; for opt-in samples they describe sampling noise only. Changes treat waves as independent samples. ``--'': not printed. \textsuperscript{a}Something besides the date also changed: the examples or list shown (Ipsos, Echelon, YouGov) or the panel provider (South Carolina); the 2024 wording of the AP-NORC item was not checked.
+\end{minipage}
+\end{table}
+\end{landscape}

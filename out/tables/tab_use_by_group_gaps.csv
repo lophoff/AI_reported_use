@@ -1,0 +1,45 @@
+use,survey,block,comparison,first,second,difference,ci_lo,ci_hi
+Any use,"Pew, Feb 2026",age,Youngest minus 65+,18-29,65+,43.0,38.2,47.8
+Any use,"Census, Nov 2026",age,Youngest minus 65+,18 - 34,65 and above,20.3,12.9,27.7
+Information,"Pew, Feb 2026",age,Youngest minus 65+,18-29,65+,34.0,29.1,38.9
+Information,"Census, Nov 2026",age,Youngest minus 65+,18 - 34,65 and above,1.5,-4.9,7.9
+Information,"Quinnipiac, Mar 2026",age,Youngest minus 65+,Gen Z,Baby Boomers,22.0,,
+News,"Pew, Feb 2026",age,Youngest minus 65+,18-29,65+,7.0,3.5,10.5
+News,"Pew, Aug 2026",age,Youngest minus 65+,18-29,65+,9.0,,
+Politics and elections,"NCoC, Oct 2026",age,Youngest minus 65+,18-29,65+,25.0,,
+Politics and elections,"Epoch, Nov 2026",age,Youngest minus 65+,18-24,65+,9.8,5.2,14.5
+Politics and elections,"Weidenbaum, Oct 2025",age,Youngest minus 65+,18-29,65+,16.0,,
+Any use,"Pew, Feb 2026",income,Highest minus lowest,Upper income,Lower income,25.0,,
+Any use,"Census, Nov 2026",income,Highest minus lowest,"$150,000 and over","Less than $35,000",35.5,28.9,42.2
+Information,"Census, Nov 2026",income,Highest minus lowest,"$150,000 and over","Less than $35,000",43.2,37.8,48.7
+Information,"Quinnipiac, Mar 2026",income,Highest minus lowest,over $200K,under $50K,30.0,,
+Politics and elections,"Epoch, Nov 2026",income,Highest minus lowest,$100K+,Under $25K,18.3,12.8,23.8
+Any use,"Census, Nov 2026",education,College minus lowest,Bachelor's degree or higher,High school graduate or less,33.9,27.8,39.9
+Information,"Census, Nov 2026",education,College minus lowest,Bachelor's degree or higher,High school graduate or less,35.3,30.6,40.0
+Information,"Quinnipiac, Mar 2026",education,College minus lowest,4-year college degree,No 4-year college degree,14.0,,
+News,"Pew, Aug 2026",education,College minus lowest,College+,High school or less,4.0,,
+Politics and elections,"NCoC, Oct 2026",education,College minus lowest,College graduate,High school or less,4.0,,
+Politics and elections,"Epoch, Nov 2026",education,College minus lowest,Bachelor+,High school,8.5,4.5,12.4
+Any use,"Pew, Feb 2026",gender,Men minus women,Men,Women,3.0,-0.1,6.1
+Any use,"Census, Nov 2026",gender,Men minus women,Male,Female,7.0,2.3,11.7
+Information,"Pew, Feb 2026",gender,Men minus women,Men,Women,6.0,2.9,9.1
+Information,"Census, Nov 2026",gender,Men minus women,Male,Female,12.0,8.0,16.1
+Information,"Quinnipiac, Mar 2026",gender,Men minus women,Men,Women,4.0,,
+News,"Pew, Feb 2026",gender,Men minus women,Men,Women,3.0,0.9,5.1
+News,"Pew, Aug 2026",gender,Men minus women,Men,Women,-2.0,,
+Politics and elections,"NCoC, Oct 2026",gender,Men minus women,Men,Women,13.0,,
+Politics and elections,"Epoch, Nov 2026",gender,Men minus women,Male,Female,5.7,2.6,8.8
+Any use,"Pew, Feb 2026",race,Black minus White,Black,White,3.0,-2.2,8.2
+Any use,"Census, Nov 2026",race,Black minus White,"Black alone, not Hispanic","White alone, not Hispanic",-12.5,-20.6,-4.4
+Information,"Pew, Feb 2026",race,Black minus White,Black,White,3.0,-2.2,8.2
+Information,"Census, Nov 2026",race,Black minus White,"Black alone, not Hispanic","White alone, not Hispanic",-14.5,-21.6,-7.5
+News,"Pew, Feb 2026",race,Black minus White,Black,White,8.0,4.1,11.9
+News,"Pew, Aug 2026",race,Black minus White,Black,White,11.0,,
+Politics and elections,"NCoC, Oct 2026",race,Black minus White,Black,White,19.0,,
+Politics and elections,"Epoch, Nov 2026",race,Black minus White,Black,White,5.2,1.0,9.3
+Any use,"Pew, Feb 2026",party,Rep. minus Dem.,Rep/Lean Rep,Dem/Lean Dem,-1.0,-4.2,2.2
+Information,"Quinnipiac, Mar 2026",party,Rep. minus Dem.,Republican,Democrat,-3.0,,
+News,"Pew, Aug 2026",party,Rep. minus Dem.,Rep/Lean Rep,Dem/Lean Dem,2.0,,
+Politics and elections,"NCoC, Oct 2026",party,Rep. minus Dem.,Republican/lean Rep.,Democrat/lean Dem.,-2.0,,
+Politics and elections,"Epoch, Nov 2026",party,Rep. minus Dem.,2024 vote: Trump,2024 vote: Harris,5.3,1.5,9.0
+Politics and elections,"Weidenbaum, Oct 2025",party,Rep. minus Dem.,Republican,Democrat,3.0,-0.5,6.5

@@ -186,13 +186,15 @@ should be fewer.
 2026, derived as 1 minus "never"; the stricter often/sometimes net is 9% and
 15%). This matches the 25% used in `01_survey` fig_chatbot_use_trends. Pew 2026
 purpose list "ever used a chatbot to get news" (13%) is a different question
-and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; the
-2024-25 values re-stated in the 2025 report and not yet checked) and the DNR
-US (6.8% in 2025, 6.4% in 2026) form an opt-in past-week family, with the University of South Carolina
+and stands alone. RISJ genAI for news in the past week (US, 8%, 9%, 12%; checked
+against the interactive charts and sample tables in the 2025 and 2026 reports; no
+public respondent-level data were found) and the DNR US (6.8% in 2025, 6.4% in 2026)
+form an opt-in past-week family, with the University of South Carolina
 item on chatbots for news in the past week (Nov 2026, 14%). PRL/YouGov "AI for
 news in a typical week" (46%, any frequency including less than once a week)
-stands alone. **[check]** The RISJ 2024 report printed 10% for the US under its
-own coding; the 2025 report re-states 2024 as 8%. The re-stated value is used.
+stands alone. **[check]** The RISJ 2024 report prints 10% for the US for a
+different item, getting the latest news with no time frame; the 2025 report
+gives 8% for 2024 on the past-week item. The past-week value is used.
 
 **D-a8. Sample type and the chatbot family.** The chatbot family is split into
 probability or mixed samples and opt-in samples, as the weekly panel already
@@ -313,6 +315,91 @@ AI chatbots to get news such as ChatGPT, Gemini, or Perplexity".
 - *Sample sizes* come from the report's
   [methodology page](https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/methodology).
   India and Kenya have none, because the page counts both languages together.
+
+## Figure (e): use by kind of use and group
+
+**D-f1. Surveys.** Four kinds of use: any use, information, news, politics and
+elections. For the last three, the latest wave of every question asked of all US
+adults that prints at least two kinds of group; for any use, Pew and Census. Ten
+questions from seven surveys:
+- *Any use:* Pew Feb 2026 (ever use a chatbot), Census Nov 2026 (personal use,
+  past two months).
+- *Information:* Pew Feb 2026 (ever, to search for information), Census Nov 2026
+  (finding factual information, past two months), Quinnipiac Mar 2026 (ever,
+  researching topics).
+- *News:* Pew Feb 2026 (ever, to get news), Pew Aug 2026 (often or sometimes;
+  Pew prints groups for this net, not for "at least rarely").
+- *Politics and elections:* NCoC Oct 15-18, 2026 (any of four election tasks),
+  Epoch Nov 2026 (source of information about the midterms), Weidenbaum Center
+  Oct 2025 (political information in the past week; only two age groups and
+  party printed).
+
+More surveys print any use by group (Elon, Epoch/Ipsos, Rutgers and others);
+figure (c) has them. Pew and Census are used here because both also ask about
+information in the same wave. **[check]** Pew's October 2026 election item (11%
+under 50, 4% at 50 or older) prints age only and is left out.
+
+**D-f2. Age and income are placed, not regrouped.** Every survey prints other
+bands. Each mark sits at the middle of its own band (years, thousand dollars), so
+no band is forced into another survey's. Open-ended bands are drawn as if they
+ended at age 80, or 50 thousand dollars above their lower bound. Quinnipiac's
+generations are placed by birth year. Pew's income tiers have no dollar bounds
+and appear in the table only. This differs from figure (c), which assigns the
+nearest band (D-c2).
+
+**D-f3. Other groups.** Education: Epoch's "high school" stands for high school
+or less, as in D-c2; Quinnipiac prints only with and without a four-year degree.
+Party: Pew and NCoC count leaners, Quinnipiac and Weidenbaum do not say so.
+Epoch prints no party identification, so its 2024 vote (Trump, Harris) is shown
+in its place. That compares voters, not adults. Independents, other
+races and people with less than high school are not drawn.
+
+**D-f4. Small groups and intervals.** Groups of fewer than 100 people are left out
+(Epoch's Asian adults, n = 67). A group has an interval only if the source prints
+its sample size, margin or standard error (D-08). NCoC, Quinnipiac and Pew's
+August fact sheet do not. NCoC states that its margin is about 5 points for a
+group of 500 and 10 for one of 120, so its smaller gaps should not be read as
+differences.
+
+**D-f5. Two sources computed or read from data files.** Census prints weighted
+counts by group; `code/00_compute_from_raw.py` turns "finding factual
+information" into shares, as it already did for any use. Epoch's results by
+group come from the results file on its polling page, with the published
+standard errors; its own intervals are 90%. The overall value stays the rounded
+11% printed in the report (11.35% in the file).
+
+**D-f6. Where surveys disagree.** For information, Pew falls from 54% at ages
+18-29 to 20% at 65 and over, while Census is almost flat (36% to 34%). Census also
+has Black and Hispanic adults below White adults, and Pew does not. The questions
+differ ("search for information" against "finding factual information", ever
+against the past two months, chatbots against AI tools), and the data here cannot
+say which difference matters.
+
+## Tables
+
+**D-t1. Trends (`tab_use_trends`).** One row per question that one organization
+asked at least twice, six months or more apart, of US adults, with the wording
+printed. All such questions in `data/estimates.csv` on any use, weekly use,
+information, news, politics and elections are in, apart from these: a second
+version of the same question (for example ChatGPT alone, or daily use, beside any
+use), samples of voters or of one generation, thresholds other than any, weekly or
+the only one printed, and wording that is not printed or known only as a paraphrase
+(Deloitte, SurveyMonkey, Menlo, Center for Campaign Innovation). RPS (ages 18-64)
+and Reuters (online adults) are kept and labeled. The
+two NCoC waves are two weeks apart and are kept as the only repeated election
+item from a probability sample. Census and Epoch/Ipsos personal use, repeated
+within six weeks in fall 2026, are out. The change is the latest wave minus the
+first; waves are treated as independent samples. A mark shows where something
+other than the date changed. **[check]**
+
+**D-t2. Use by group (`tab_use_by_group`).** The rows of figure (e). A survey's own
+band is printed in the cell where it differs from the row. Gaps between two groups
+treat them as independent samples. The age gap uses the youngest band and 65 and
+over (Quinnipiac: Gen Z and Baby Boomers); the income gap the highest and lowest
+band.
+
+**D-t3. Sources (`tab_survey_sources`).** One entry per organization, kind of use and
+wording, for every survey in the other two tables.
 
 ## Interactive chart: every US figure
 
