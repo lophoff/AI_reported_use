@@ -174,9 +174,11 @@ for wave in ("2609", "2611"):
               sign=-1, no_answer_col=14)
     add_htops(name, "htops_personal_ai_2mo_weekly", freq, freq_se, [1, 2])
     add_htops(name, "htops_personal_ai_2mo_daily", freq, freq_se, [1])
+    #--- Finding factual information is the one purpose needed by group
+    #    (figure e); the others are kept as overall shares
     for col, purpose in PURPOSES.items():
         add_htops(name, f"htops_personal_ai_2mo_{purpose}", use, use_se,
-                  [col], overall_only=True)
+                  [col], overall_only=purpose != "facts")
 
 #--- June 2025: use by anyone in the household in the past two months
 use, use_se = read_htops("2506", "ai1"), read_htops("2506", "ai1_se")
