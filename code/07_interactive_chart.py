@@ -14,8 +14,9 @@
 #           Kind of use, type of number and intervals are read from the
 #           columns category, value_type, ci_lo, ci_hi and ci_source. A row
 #           without an interval is drawn without an error bar.
-#           No points are joined by lines: neighbors are usually different
-#           questions (docs/comparability_decisions.md, D-a1).
+#           Lines join only waves of one question asked again of the same
+#           people (docs/comparability_decisions.md, D-e1), and the page
+#           draws one only when a reader picks that question.
 # -------------------------------------------------------------------------
 
 import argparse
@@ -78,7 +79,7 @@ def frequency(row):
     return "any"
 
 
-def asked_of(row):
+def share_of(row):
     base = row["base"].lower()
     who = f"{base} {row['population'].lower()}"
     if "users" in base or "who use generative ai" in who:
@@ -90,6 +91,212 @@ def asked_of(row):
     if base == "all":
         return "all"
     return "other"
+
+
+#--- Who was asked
+# Every population text in the estimates file, by group (D-e7). The page
+# prints the full text next to the group. A text that is not listed here goes
+# under "other" and is named in the coverage report, so that no group is
+# guessed. Results for an age group within a survey of adults are subgroups
+# (subgroup_var), not surveys of that group.
+WHO = {
+    "adults": [
+        "US adults", "US adults 18+", "US adult residents",
+        "US adult citizens 18+", "US adult citizens, YouGov opt-in panel",
+        "US adult citizens, YouGov opt-in panel (random part of the sample)",
+        "US adults (YouGov)",
+        "US adults (YouGov, African American oversample)",
+        "US adults 18+ (English-speaking)", "US adults 18+ (English-only)",
+        "US adults 18+ (KnowledgePanel)", "US adults 18+ (online)",
+        "US adults 18+ (online sample, MRP estimates)",
+        "US adults 18+ (SCE respondents, reweighted to individuals)",
+        "US adults 18+, asked about anyone in the household",
+        "US adults 18-64", "US adults 18-49",
+        "US adults online (YouGov quotas)",
+        "US adults who use generative AI", "US internet adults",
+        "US internet-using adults 18+", "online population 18+",
+        "adults 15+", "SCE respondents (US household heads)",
+        "adults (online research panels, quota-representative on gender, "
+        "age, region)",
+        "adults 18+ (US: probability KnowledgePanel; elsewhere Ipsos opt-in "
+        "online panels/river sample, weighted; in lower-internet-penetration "
+        "countries these reflect a more urban/online population)",
+    ],
+    "voters": [
+        "US registered voters", "US registered voters, 2024 electorate",
+        "US registered voters, likely electorate", "US likely voters",
+        "likely voters 2026", "US voters (voted or planned to vote in 2026)",
+        "US adults, weighted to registered voters",
+    ],
+    "workers": [
+        "US workers", "US workers 18+", "Employed US adults",
+        "employed US adults", "Employed US adults 18+",
+        "US employed adults 18+", "Employed US adults 18-64",
+        "employed US adults 18-64", "employed US adults 18-75",
+        "Employed US adults (one job or a primary job)",
+        "US adult citizens 18+, employed full or part time",
+        "employed US adult citizens (full-time or part-time), YouGov opt-in "
+        "panel",
+        "US employees 18+ (full- or part-time)",
+        "US employees, predominantly office workers",
+        "US likely voters who are employed", "US consumers, employed",
+    ],
+    "teens": [
+        "US teens 13-17", "US children 9-17",
+        "US middle and high school students",
+    ],
+    "youth": [
+        "US youths 12-21", "US youths 13-24", "US ages 14-22",
+        "US youths 12-21 (English-speaking, with internet access)",
+        "US Gen Z ages 13-28", "US Gen Z ages 14-29",
+    ],
+    "young": ["US young adults 18-24", "US adults 18-30"],
+    "older": ["US adults 50+", "US adults 50+ (50-97)"],
+    "other": [
+        #--- Children or teens and adults in one figure
+        "US ages 13+", "US population 12+",
+        #--- Limited by something other than age, work or voting
+        "US Black adults", "US LGBTQ+ young people 13-24",
+        "US college students 18+ at 107 participating colleges and "
+        "universities",
+        "US chatbot users on Prolific (not nationally representative)",
+        #--- Not clear who the text covers
+        "US consumers", "US consumers (panel)", "Americans (YouGov online)",
+        "Americans, national online survey",
+        "US adults (note in the topline says weights are for registered "
+        "voters)",
+    ],
+}
+WHO_OF = {text: group for group, texts in WHO.items() for text in texts}
+
+
+def who_was_asked(row):
+    """Group a survey's population; questions put to workers are workers."""
+    if row["base"] == "workers":
+        return "workers"
+    return WHO_OF.get(row["population"], "other")
+
+
+# -------------------------------------------------------------------------
+# The same question asked again
+# -------------------------------------------------------------------------
+
+#--- Edits that leave a question the same: lead-ins, word order, "AI"
+# Applied to the lower-case wording before two waves are compared.
+MINOR_EDITS = [
+    (r"artificial intelligence \(ai\)", "ai"),
+    (r"at all the past month", "at all in the past month"),
+    (r"(have you used) for personal use (in the past 7 days)",
+     r"\1 \2 for personal use"),
+    (r"you said you have used a generative ai chatbot \(e\.g\. chatgpt\) or "
+     r"tool for getting information or social interaction in the last "
+     r"week\.\.\. ", ""),
+    (r"^\[please indicate whether that applies or does not apply to you "
+     r"personally:\] ", ""),
+    (r"^now, for each of the following, please \(tell me/indicate\) whether "
+     r"that applies or does not apply to you personally\. ", ""),
+]
+
+#--- Texts that name the same people
+SAME_PEOPLE = {
+    "US adults 18+": "US adults",
+    "US adult citizens, YouGov opt-in panel": "US adult citizens 18+",
+    "US adult citizens, YouGov opt-in panel (random part of the sample)":
+        "US adult citizens 18+",
+    "employed US adult citizens (full-time or part-time), YouGov opt-in "
+    "panel": "US adult citizens 18+, employed full or part time",
+    #--- The same birth years, one year later
+    "US Gen Z ages 14-29": "US Gen Z ages 13-28",
+}
+
+#--- Changes that the wording column does not show, from the notes column
+CHANGED = {
+    "us_169": "use counted per service instead of overall",
+    "us_758": "each person saw 15 of 23 items",
+    "us_839": "each person saw 15 of 23 items",
+}
+
+#--- Printed wording that is assumed, not confirmed, for this wave
+ASSUMED = {"us_068"}
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def question_key(row):
+    """Name of one repeated figure, stable enough to use in a link.
+
+    One series, base, frequency, period, type of number and subgroup.
+    """
+    parts = [row["series_id"], frequency(row)]
+    if row["base"] != "all":
+        parts.append(slug(row["base"]))
+    parts.append(slug(re.sub(r"\(.*?\)", "", row["recall"])))
+    if row["value_type"] != "use":
+        parts.append(slug(row["value_type"]))
+    if row["subgroup_var"] != "overall":
+        parts.append(f"{row['subgroup_var']}-{slug(row['subgroup_level'])}")
+    return ".".join(part for part in parts if part)
+
+
+def wording(row):
+    """Comparable wording, and whether the source prints it for this wave.
+
+    A wave whose wording is not printed returns "".
+    """
+    text = " ".join(row["question_wording"].lower().split())
+    printed = not (text.startswith("[paraphrase]") or "not checked]" in text
+                   or row["row_id"] in ASSUMED)
+    text = re.sub(r" ?\[[^\]]*not checked\]", "", text)
+    if text in ("", "not printed"):
+        return "", False
+    for pattern, replacement in MINOR_EDITS:
+        text = re.sub(pattern, replacement, text)
+    return text, printed
+
+
+def repeated_questions(rows):
+    """Find the figures that were asked again, and which waves may be joined.
+
+    Returns a list of questions. "lines" holds one list of row ids per
+    version of the question, in date order; waves in different versions are
+    never joined. "changed" says what differs between versions.
+    """
+    waves = {}
+    for r in rows:
+        if r["plot_date"] and r["series_id"]:
+            waves.setdefault(question_key(r), []).append(r)
+
+    out = []
+    for key, asked in sorted(waves.items()):
+        if len({r["plot_date"] for r in asked}) < 2:
+            continue
+        asked.sort(key=lambda r: (r["plot_date"], r["field_start"],
+                                  r["row_id"]))
+        texts = {wording(r)[0] for r in asked} - {""}
+        aspects = {
+            #--- An unprinted wording is matched only to a single known one
+            "wording": lambda r: wording(r)[0] or (
+                min(texts) if len(texts) == 1 else ""),
+            "people asked": lambda r: SAME_PEOPLE.get(r["population"],
+                                                      r["population"]),
+            "type of sample": lambda r: r["sample_type"],
+            "way of asking": lambda r: CHANGED.get(r["row_id"], ""),
+        }
+        versions = {}
+        for r in asked:
+            version = tuple(value(r) for value in aspects.values())
+            versions.setdefault(version, []).append(r)
+        out.append({
+            "key": key,
+            "waves": asked,
+            "lines": [group for group in versions.values()
+                      if len({r["plot_date"] for r in group}) > 1],
+            "changed": [name for i, name in enumerate(aspects)
+                        if len({version[i] for version in versions}) > 1],
+        })
+    return out
 
 
 # -------------------------------------------------------------------------
@@ -190,6 +397,10 @@ def build(rows):
             texts.append(text)
         return index[text]
 
+    questions = repeated_questions(rows)
+    question_of = {r["row_id"]: i for i, question in enumerate(questions)
+                   for r in question["waves"]}
+
     out = []
     for r in sorted(rows, key=lambda r: (r["plot_date"], r["row_id"])):
         ci = interval(r)
@@ -202,7 +413,9 @@ def build(rows):
             "cs": intern(interval_source(r)),
             "n": int(r["n"]) if r["n"] else None,
             "k": KINDS.index(r["category"]), "f": frequency(r), "t": TYPES[r["value_type"]],
-            "a": asked_of(r),
+            "a": share_of(r), "m": who_was_asked(r),
+            "rq": question_of.get(r["row_id"]),
+            "wp": int(wording(r)[1]),
             "s": {"prob": "prob", "opt-in": "optin",
                   "mixed": "mixed"}.get(r["sample_type"], "none"),
             "g": "" if overall else r["subgroup_var"],
@@ -216,7 +429,11 @@ def build(rows):
             "na": intern(as_share(r["no_answer"])),
             "v": int("to_verify" not in r["status"]),
         })
-    return {"kinds": KINDS, "texts": texts, "rows": out}
+    repeated = [{"key": q["key"], "changed": q["changed"],
+                 "waves": [r["row_id"] for r in q["waves"]],
+                 "lines": [[r["row_id"] for r in line] for line in q["lines"]]}
+                for q in questions]
+    return {"kinds": KINDS, "texts": texts, "rows": out, "repeated": repeated}
 
 
 def main():
@@ -246,9 +463,26 @@ def main():
     print(f"  with an interval: {sum(r['lo'] is not None for r in rows)}")
     print(f"  without a date (table only): {sum(not r['d'] for r in rows)}")
     for name, key in [("kind", "k"), ("frequency", "f"), ("type", "t"),
-                      ("asked of", "a"), ("sample", "s")]:
+                      ("share of", "a"), ("who was asked", "m"),
+                      ("sample", "s")]:
         tally = Counter(KINDS[r[key]] if key == "k" else r[key] for r in rows)
         print(f"  {name}: {dict(tally.most_common())}")
+
+    #--- Lines
+    overall = {r["id"] for r in rows if not r["g"]}
+    for name, some in [("overall", True), ("subgroup", False)]:
+        asked = [q for q in data["repeated"]
+                 if (q["waves"][0] in overall) == some]
+        lines = [q for q in asked if q["lines"]]
+        print(f"  {name} figures asked again: {len(asked)}, with a line: "
+              f"{len(lines)}, with three or more dates on it: "
+              f"{sum(any(len(x) > 2 for x in q['lines']) for q in lines)}")
+
+    #--- Populations to add to WHO
+    unknown = sorted({data["texts"][r["pop"]] for r in rows}
+                     - {" ".join(text.split()) for text in WHO_OF})
+    for text in unknown:
+        print(f"  no group for population, shown under other: {text}")
 
 
 if __name__ == "__main__":
