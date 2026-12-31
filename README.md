@@ -33,7 +33,11 @@ the kind of use, shape is the sample type and bars are 95% intervals. Hovering
 over or tapping a mark shows the question, source, sample size and link. The
 page opens on overall results; subgroups and other kinds of numbers are one
 click away, and a dashed ring marks figures not yet checked against their
-source. The [online version](https://lophoff.github.io/AI_reported_use/) is
+source. Pick a question that was asked more than once to draw its line: it joins
+only waves with the same wording, people and type of sample (D-e1). A filter shows
+who was asked, such as voters, workers or teens. The link button copies the current
+view, and the download button saves the figures shown with their sources.
+The [online version](https://lophoff.github.io/AI_reported_use/) is
 rebuilt by `.github/workflows/chart-page.yml` when the data or the chart's code
 changes on `main`. To build it locally, run the script and open
 `interactive/index.html` in a browser.

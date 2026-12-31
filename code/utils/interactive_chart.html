@@ -66,16 +66,26 @@ svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
 #card .bar button{border:1px solid var(--axis);background:var(--bg);border-radius:8px;min-width:38px;min-height:34px;cursor:pointer}
 #card .tip{color:var(--soft);font-size:12px;margin:8px 0 0}
 .scroll{overflow-x:auto;border-top:1px solid var(--axis)}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:1040px;font-size:13px}
 th,td{text-align:start;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid var(--line)}
 th{color:var(--soft);font-weight:500}td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pager{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:14px}
 .pager button{border:1px solid var(--axis);background:none;border-radius:8px;min-height:38px;padding:4px 14px;cursor:pointer}
 .pager button:disabled{opacity:.4;cursor:default}
 .empty{padding:60px 0;color:var(--soft)}
+.act{border:1px solid var(--axis);background:none;border-radius:8px;min-height:38px;padding:4px 14px;cursor:pointer}
+.act:hover{background:var(--wash)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+#told{font-size:14px;margin:0 0 8px}#told:empty{display:none}
+#told input{display:block;width:100%;max-width:760px;margin-top:4px;min-height:38px;padding:4px 8px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink)}
+.follow{display:grid;gap:3px;font-size:13px;color:var(--soft);margin:10px 0 0;max-width:760px}
+.follow select{min-height:38px;padding:4px 8px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#trend{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid var(--axis);border-radius:10px;padding:10px 14px;margin:8px 0 10px;font-size:14px}
+#trend[hidden]{display:none}#trend p{margin:0 0 4px}#trend .act{flex:none}
+#card .line{margin:0 0 8px}
 @media(max-width:700px){
 main{padding:18px 14px 48px}
-.row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px}.chip{min-height:40px;flex:none}.row>span{width:auto;margin-inline-end:4px}.more label{width:calc(50% - 8px)}.more select,.more input{width:100%;font-size:16px;min-height:44px}
+.row{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px}.chip{min-height:40px;flex:none}.row>span{width:auto;margin-inline-end:4px}.more label{width:calc(50% - 8px)}.more select,.more input,.follow select,#told input{width:100%;font-size:16px;min-height:44px}.act{min-height:44px}
 #card,#card.pin{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:max(8px,env(safe-area-inset-bottom,0px));width:auto;max-height:56vh;overflow:auto}
 #card .bar button{min-width:44px;min-height:44px}}
 </style>
@@ -84,22 +94,27 @@ main{padding:18px 14px 48px}
 <main>
 <h1>AI use in US surveys</h1>
 <p id="lead">How many people in the United States say they use AI, and for what, in published surveys. The data, the sources and the rules behind the chart are in the <a href="https://github.com/lophoff/AI_reported_use">AI_reported_use repository</a>.</p>
-<p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend line. <span id="unchecked"></span></p>
+<p>Every mark is one survey figure. Color is the kind of use and shape is the kind of sample. Hover over a mark, or tap it, for the question, source and sample size. Neighboring marks usually asked different questions, so the cloud is not a trend. To see change over time, follow one question: its line joins only the times it was asked in the same words, of the same people. <span id="unchecked"></span></p>
 <div class="views">
 <div class="seg" role="group" aria-label="How much to show"><button id="v-main">Main figures</button><button id="v-all">Everything</button></div>
 <div class="seg" role="group" aria-label="Layout"><button id="l-one">One chart</button><button id="l-split">One chart per kind</button></div>
 <label><input type="checkbox" id="bars" checked> Error bars</label>
+<span class="tools"><button type="button" class="act" id="copy">Copy link to this view</button><button type="button" class="act" id="save"></button></span>
 </div>
 <div id="filters"></div>
 <details id="morebox"><summary>More filters</summary><div class="more" id="more"></div><div id="filters2"></div></details>
+<label class="follow">Follow one question asked more than once<select id="follow"></select></label>
 <p id="count" aria-live="polite"></p>
+<p id="hint" class="soft" aria-live="polite" hidden></p>
+<div id="told" class="soft" role="status"></div>
+<div id="trend" role="status" hidden></div>
 <div id="plot" tabindex="0" role="group" aria-label="Chart of survey figures by date. Use the left and right arrow keys to step through the marks, Enter to keep the details open and Escape to close them."></div>
 <ul class="key" id="key"></ul>
 <div id="card" role="dialog" aria-label="Survey figure" hidden></div>
 <h2>How to read the error bars</h2>
 <p id="barnote"></p>
 <h2 id="tablehead">The figures shown</h2>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Survey</th><th>Kind of use</th><th>How often</th><th>Share</th><th>Sample size</th><th>Sample</th><th>Question</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Survey</th><th>Who was asked</th><th>Kind of use</th><th>How often</th><th>Share</th><th>Sample size</th><th>Sample</th><th>Question</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
 </main>
 <script type="application/json" id="data">__DATA__</script>
@@ -120,29 +135,36 @@ const GROUPS = ["General use", "Work", "Personal", "News", "Politics", "Election
 const groupOf = k => Math.min(k, 8);
 const SAMPLE = {prob: "Probability", optin: "Opt-in", mixed: "Mixed", none: "Not stated"};
 const FREQ = {any: "Any use", monthly: "Past month", weekly: "Weekly", daily: "Daily", other: "Other or not stated"};
-const ASKED = {all: "Everyone", workers: "Workers", users: "AI users only", other: "Another subset"};
+const SHARE = {all: "Everyone surveyed", workers: "Workers", users: "AI users only", other: "Another subset"};
+const WHO = {adults: "Adults", voters: "Voters", workers: "Workers", teens: "Teens and children", youth: "Teens and young adults", young: "Young adults", older: "Adults 50 and over", other: "Other"};
 const TYPE = {use: "Share who use", never: "Share who never use", single: "One answer option", contact: "Contact or comparison", plans: "Plans or likelihood", household: "Anyone in the household", old: "Later revised"};
 const FACETS = {
   g: {name: "Kind of use", get: r => r.c, opts: GROUPS.map((n, i) => [i, n])},
   s: {name: "Sample", get: r => r.s, opts: Object.entries(SAMPLE)},
+  m: {name: "Who was asked", get: r => r.m, opts: Object.entries(WHO)},
   f: {name: "How often", get: r => r.f, opts: Object.entries(FREQ)},
-  a: {name: "Asked of", get: r => r.a, opts: Object.entries(ASKED), more: 1},
+  a: {name: "Share of", get: r => r.a, opts: Object.entries(SHARE), more: 1},
   t: {name: "The number is", get: r => r.t, opts: Object.entries(TYPE), more: 1},
   v: {name: "Source", get: r => r.v, opts: [[1, "Checked"], [0, "Not yet checked"]], more: 1}};
 const day = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); };
 for (const r of ROWS) {
   r.c = groupOf(r.k); r.x = r.d ? day(r.d) : null;
   r.sub = r.g ? r.g : "";
-  r.find = [T[r.o], T[r.sv], T[r.q], T[r.pop], T[r.r], T[r.tl], KINDS[r.k], r.g ? T[r.gl] : "", r.id].join(" ").toLowerCase();
+  r.find = [T[r.o], T[r.sv], T[r.q], T[r.pop], WHO[r.m], T[r.r], T[r.tl], KINDS[r.k], r.g ? T[r.gl] : "", r.id].join(" ").toLowerCase();
 }
 const DATED = ROWS.filter(r => r.x !== null);
 const YEARS = [...new Set(DATED.map(r => +r.d.slice(0, 4)))].sort();
+// Questions asked again. A line joins neighboring waves of one version of a
+// question, so a change of wording, people or sample leaves a gap.
+const BY_ID = new Map(ROWS.map(r => [r.id, r]));
+const REPEATED = DATA.repeated.map(q => { const lines = q.lines.map(l => l.map(id => BY_ID.get(id)));
+  return {key: q.key, changed: q.changed, waves: q.waves.map(id => BY_ID.get(id)), lines, steps: lines.flatMap(l => l.slice(1).map((r, i) => [l[i], r]))}; });
 
 // ----------------------------------------------------------------- state
-const MAIN = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(["all", "workers"]), t: new Set(["use"]), v: new Set(), sub: "overall", org: "", kind: "", year: "", q: ""});
-const ALL = () => ({g: new Set(), s: new Set(), f: new Set(), a: new Set(), t: new Set(), v: new Set(), sub: "", org: "", kind: "", year: "", q: ""});
+const MAIN = () => ({g: new Set(), s: new Set(), m: new Set(), f: new Set(), a: new Set(["all", "workers"]), t: new Set(["use"]), v: new Set(), sub: "overall", org: "", kind: "", year: "", q: ""});
+const ALL = () => ({g: new Set(), s: new Set(), m: new Set(), f: new Set(), a: new Set(), t: new Set(), v: new Set(), sub: "", org: "", kind: "", year: "", q: ""});
 let st = MAIN(), split = false, bars = true, page = 0, shown = [], focusGroup = null;
-let cur = null, pinned = false, near = [];
+let cur = null, pinned = false, near = [], trend = null;
 
 const passes = (r, skip) => {
   for (const k in FACETS) if (k !== skip && st[k].size && !st[k].has(FACETS[k].get(r))) return false;
@@ -184,9 +206,10 @@ const glyphOf = o => glyph({c: 0, s: "prob", t: "use", a: "all", v: 1, ...o});
 // --------------------------------------------------------------- filters
 const chips = {};
 for (const k in FACETS) {
-  const F = FACETS[k], fs = el("div", {class: "row", role: "group", "aria-label": F.name}, el("span", {text: F.name}));
+  const F = FACETS[k]; F.opts = F.opts.filter(([v]) => ROWS.some(r => F.get(r) === v));
+  if (F.opts.length < 2) continue;
+  const fs = el("div", {class: "row", role: "group", "aria-label": F.name}, el("span", {text: F.name}));
   for (const [v, name] of F.opts) {
-    if (!ROWS.some(r => F.get(r) === v)) continue;
     const b = el("button", {type: "button", class: "chip", id: `f-${k}-${v}`});
     if (k === "g") b.append(glyphOf({c: v})); if (k === "s") b.append(glyphOf({s: v}));
     b.append(name, el("i")); chips[`${k}|${v}`] = b;
@@ -205,20 +228,21 @@ const box = el("input", {id: "q", type: "search", placeholder: "Words in the que
 box.oninput = () => { st.q = box.value.trim().toLowerCase(); update(); };
 $("more").append(el("label", {text: "Search"}, box));
 const sYear = select("year", "Dates", [["", "All dates"], ...YEARS.slice(1).map(y => [y, `${y} on`])], v => st.year = v);
-const sSub = select("sub", "Groups", [["overall", "Overall results only"], ["", "Overall and all subgroups"], ...subs.map(s => [s, `By ${s === "other" ? "other traits" : s}`])], v => st.sub = v);
+const sSub = select("sub", "Results for", [["overall", "Overall results only"], ["", "Overall and all subgroups"], ...subs.map(s => [s, `By ${s === "other" ? "other traits" : s}`])], v => st.sub = v);
 const sOrg = select("org", "Organization", [["", "All organizations"], ...orgs.map(o => [o, o])], v => st.org = v);
 const sKind = select("kind", "Exact kind", [["", "All kinds"], ...KINDS.map((k, i) => [i, cap(k)])], v => st.kind = v);
-const reset = s => { st = s; box.value = ""; sYear.value = sOrg.value = sKind.value = ""; sSub.value = st.sub; update(); };
+const reset = s => { st = s; box.value = st.q; sYear.value = st.year; sOrg.value = st.org; sKind.value = st.kind; sSub.value = st.sub; update(); };
 $("v-main").onclick = () => reset(MAIN()); $("v-all").onclick = () => reset(ALL());
 $("l-one").onclick = () => { split = false; update(); }; $("l-split").onclick = () => { split = true; update(); };
-$("bars").onchange = e => { bars = e.target.checked; draw(); };
+$("bars").onchange = e => { bars = e.target.checked; draw(); remember(); };
+$("follow").onchange = e => follow(e.target.value);
 
 // ----------------------------------------------------------------- chart
 let frames = [], hits = [], hot = null;
 const pct = p => { const v = 100 * p; return (Math.abs(v - Math.round(v)) < .05 ? Math.round(v) : v.toFixed(1)) + "%"; };
-const same = (a, b) => ["g", "s", "f", "a", "t", "v"].every(k => a[k].size === b[k].size && [...a[k]].every(v => b[k].has(v))) && ["sub", "org", "kind", "year", "q"].every(k => a[k] === b[k]);
+const same = (a, b) => Object.keys(FACETS).every(k => a[k].size === b[k].size && [...a[k]].every(v => b[k].has(v))) && ["sub", "org", "kind", "year", "q"].every(k => a[k] === b[k]);
 function update() {
-  shown = ROWS.filter(r => passes(r)); page = 0; close();
+  shown = ROWS.filter(r => passes(r)); page = 0; close(); tell(""); trends();
   for (const k in FACETS) { const tally = new Map();
     for (const r of ROWS) if (passes(r, k)) { const v = FACETS[k].get(r); tally.set(v, (tally.get(v) || 0) + 1); }
     for (const [v] of FACETS[k].opts) { const b = chips[`${k}|${v}`]; if (!b) continue;
@@ -238,8 +262,53 @@ function update() {
     `The other ${num(shown.length - barred.length)} have no bar, because no margin or sample size is recorded for them. ` +
     "Opt-in samples are not random draws, so their bars show only the variation expected from sample size. They do not cover error from who chooses to join the panel, so the true uncertainty is probably larger. " +
     "No bar covers differences in wording. Each figure's details say where its bar comes from.";
-  draw(); table();
+  $("hint").hidden = !["teens", "youth", "young", "older"].some(k => st.m.has(k));
+  $("hint").textContent = "These are surveys of that age group. For age groups within a survey of adults, set Results for to By age under More filters.";
+  $("save").textContent = `Download ${plural(num(shown.length), "figure", "figures")} (CSV)`; $("save").disabled = !shown.length;
+  draw(); table(); remember();
 }
+
+// ---------------------------------------------------- one question over time
+const visible = q => { const on = new Set(shown); return q.steps.filter(([a, b]) => on.has(a) && on.has(b)); };
+const list = a => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
+const monthOf = r => new Date(r.x).toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
+const plural = (n, one, many) => `${n} ${String(n) === "1" ? one : many}`;
+const oftenText = r => r.f !== "other" ? FREQ[r.f].toLowerCase() : T[r.r] === "not printed" ? "" : T[r.r];
+// The wording without its lead-in and list of answers, cut in the middle when
+// it is long, because items of one battery differ only at the end
+function short(r) { let q = T[r.q].replace(/^\[[^\]]*\]\s*/, "").replace(/\s*[[(][^\])]*\/[^\])]*\b(never|none|day|week|no)\b[^\])]*[\])]/gi, "").trim();
+  if (!q || q.toLowerCase() === "not printed") q = "wording not printed";
+  return q.length > 104 ? `${q.slice(0, 64).replace(/\s+\S*$/, "")} \u2026 ${q.slice(-38).replace(/^\S*\s+/, "")}` : q; }
+const worded = waves => waves.find(o => o.wp) || waves.find(o => T[o.q]) || waves[0];
+const titleOf = q => { const r = worded(q.lines[0] || q.waves), n = q.waves.length;
+  const what = [oftenText(r), r.t === "use" ? "" : TYPE[r.t].toLowerCase(), r.g ? T[r.gl] : "", /only$/.test(T[r.tl]) ? T[r.tl] : ""].filter(Boolean).join(", ");
+  return `${T[r.o].replace(/ \(.*\)$/, "")}${what ? `, ${what}` : ""}: ${short(r)} (${n} waves, ${monthOf(q.waves[0])} to ${monthOf(q.waves[n - 1])})`; };
+function trends() {
+  const open = REPEATED.map((q, i) => [q, i]).filter(([q]) => visible(q).length), S = $("follow");
+  if (trend !== null && !open.some(([, i]) => i === trend)) { trend = null; tell("The question you followed has no line among the figures shown, so it is no longer highlighted."); }
+  const kinds = new Map(); for (const o of open) { const k = `${cap(KINDS[o[0].waves[0].k])}`; kinds.set(k, [...(kinds.get(k) || []), o]); }
+  S.replaceChildren(el("option", {value: "", text: open.length ? `None picked (${open.length} to choose from in the figures shown)` : "None in the figures shown"}),
+    ...KINDS.map(cap).filter(k => kinds.has(k)).map(k => { const G = el("optgroup", {label: k});
+      G.append(...kinds.get(k).map(([q, i]) => [titleOf(q), i]).sort((a, b) => a[0].localeCompare(b[0])).map(([text, i]) => el("option", {value: REPEATED[i].key, text}))); return G; }));
+  S.disabled = !open.length; S.value = trend === null ? "" : REPEATED[trend].key;
+  const P = $("trend"); P.replaceChildren(); P.hidden = trend === null; if (trend === null) return;
+  const q = REPEATED[trend], on = new Set(shown), steps = visible(q), ends = new Set(steps.flat()), waves = q.waves.filter(r => ends.has(r)), apart = q.lines.filter(l => l.some(o => ends.has(o))).length, r = worded(waves);
+  const say = o => `${pct(o.p)} in ${monthOf(o)}`, notes = [];
+  const dashed = steps.filter(s => s.some(o => !o.wp)).length;
+  if (dashed) notes.push(`${dashed === steps.length ? "The line is dashed" : "Part of the line is dashed"}, because the exact wording is not confirmed for every wave.`);
+  if (q.changed.length) notes.push(`Waves are not joined where the ${list(q.changed)} changed.`);
+  const hidden = q.waves.filter(o => !on.has(o)).length; if (hidden) notes.push(`${plural(hidden, "wave is", "waves are")} left out by the filters.`);
+  const off = el("button", {type: "button", class: "act", text: "Clear"}); off.onclick = () => { follow(""); $("follow").focus(); };
+  P.append(el("div", {}, el("p", {}, el("b", {text: T[r.o]}), `${[", " + KINDS[r.k], oftenText(r), r.g ? T[r.gl] : ""].filter(Boolean).join(", ")}. ${question(r)}`),
+    el("p", {text: waves.length > 6 ? `${say(waves[0])}, ${say(waves[waves.length - 1])}; ${waves.length} waves on ${apart > 1 ? `${apart} separate lines` : "the line"}.` : `${waves.map(say).join(", ")}${apart > 1 ? `, on ${apart} separate lines` : ""}.`}),
+    notes.length ? el("p", {class: "soft", text: notes.join(" ")}) : null), off);
+}
+function follow(key) { const i = REPEATED.findIndex(q => q.key === key); trend = i < 0 ? null : i; close(); tell(""); trends(); draw(); remember(); }
+const lit = r => focusGroup !== null ? r.c === focusGroup : trend === null || r.rq === trend;
+function joined(f, q, at) { const G = sv("g"), on = new Map(f.items.map(it => [it.r, it]));
+  for (const [a, b] of visible(q)) { const p = on.get(a), n = on.get(b); if (p && n) G.append(sv("line", {x1: p.x, y1: p.y, x2: n.x, y2: n.y, stroke: "var(--ink)", "stroke-linecap": "round", ...at, ...(a.wp && b.wp ? {} : {"stroke-dasharray": "2 5"})})); }
+  return G; }
+
 function draw() {
   const P = $("plot"), W = P.clientWidth; P.replaceChildren(); P.classList.toggle("split", split); frames = []; hits = [];
   const pts = shown.filter(r => r.x !== null);
@@ -264,21 +333,24 @@ function draw() {
       s.append(sv("line", {x1: x, x2: x, y1: q ? h - m.b : m.t, y2: h - m.b + 5, stroke: q ? "var(--axis)" : "var(--line)"}));
       if (x > w - 26) continue;
       const t = sv("text", {x, y: h - 7, "text-anchor": "middle"}); t.textContent = q ? ["Jan", "Apr", "Jul", "Oct"][q / 3] : String(y); s.append(t); }
-    const gb = sv("g"), gm = sv("g"), gh = sv("g"); s.append(gb, gm, gh); fig.append(s);
+    const gb = sv("g"), gl = sv("g"), gm = sv("g"), gh = sv("g"); s.append(gb, gl, gm, gh); fig.append(s);
     // Common kinds first, so that rare ones are drawn on top of them
     const size_ = {}; for (const r of set) size_[r.c] = (size_[r.c] || 0) + 1;
     const f = {svg: s, over: gh, w, h, size, items: []};
-    for (const r of [...set].sort((p, q) => size_[q.c] - size_[p.c])) {
+    const top = r => trend !== null && r.rq === trend;
+    for (const r of [...set].sort((p, q) => top(p) - top(q) || size_[q.c] - size_[p.c])) {
       const x = X(r.x), y = Y(r.p), it = {r, x, y, y1: r.lo === null ? y : Y(r.hi), y2: r.lo === null ? y : Y(r.lo), f};
       if (bars && r.lo !== null) { it.b = sv("line", {x1: x, x2: x, y1: it.y1, y2: it.y2, stroke: `var(--k${r.c})`, "stroke-width": 1.3, "stroke-opacity": .45}); gb.append(it.b); }
       it.m = mark(r, x, y, size); gm.append(it.m); f.items.push(it); hits.push(it);
     }
+    if (trend !== null) { f.line = joined(f, REPEATED[trend], {"stroke-width": 2}); gl.append(f.line); }
     frames.push(f);
   }
   dim();
 }
-function dim() { for (const it of hits) { const o = focusGroup === null || it.r.c === focusGroup ? 1 : .1;
-  it.m.setAttribute("opacity", o); if (it.b) it.b.setAttribute("opacity", o); } }
+function dim() { for (const it of hits) { const o = lit(it.r) ? 1 : .1;
+  it.m.setAttribute("opacity", o); if (it.b) it.b.setAttribute("opacity", o); }
+  for (const f of frames) f.line?.setAttribute("opacity", focusGroup === null || REPEATED[trend].waves[0].c === focusGroup ? 1 : .1); }
 
 // --------------------------------------------------------------- picking
 // The nearest mark or error bar within reach wins; marks lying on top of
@@ -287,7 +359,7 @@ function pick(f, e) {
   const b = f.svg.getBoundingClientRect(), px = (e.clientX - b.left) * f.w / b.width, py = (e.clientY - b.top) * f.h / b.height;
   let best = null, bd = e.pointerType === "mouse" ? 22 : 34;
   for (const it of f.items) {
-    if (focusGroup !== null && it.r.c !== focusGroup) continue;
+    if (!lit(it.r)) continue;
     let d = Math.hypot(it.x - px, it.y - py);
     if (bars && it.b) d = Math.min(d, Math.hypot(it.x - px, py < it.y1 ? it.y1 - py : py > it.y2 ? py - it.y2 : 0) + 5);
     if (d < bd) { bd = d; best = it; }
@@ -295,18 +367,19 @@ function pick(f, e) {
   return best;
 }
 const around = it => { const reach = matchMedia("(max-width:700px)").matches ? 13 : 7;
-  return it.f.items.map(o => [Math.hypot(o.x - it.x, o.y - it.y), o]).filter(o => o[0] <= reach).sort((a, b) => a[0] - b[0]).map(o => o[1]); };
+  return it.f.items.filter(o => lit(o.r)).map(o => [Math.hypot(o.x - it.x, o.y - it.y), o]).filter(o => o[0] <= reach).sort((a, b) => a[0] - b[0]).map(o => o[1]); };
 const frameAt = e => frames.find(f => f.svg.contains(e.target) || f.svg === e.target);
 $("plot").addEventListener("pointermove", e => { if (pinned || e.pointerType !== "mouse") return; const f = frameAt(e), it = f && pick(f, e);
   if (it) { if (it !== cur) show(it, false); } else if (cur) close(); });
 $("plot").addEventListener("pointerleave", () => { if (!pinned) close(); });
 $("plot").addEventListener("click", e => { const f = frameAt(e); if (!f) return; const it = pick(f, e); it ? show(it, true) : close(); });
 $("plot").addEventListener("keydown", e => {
-  const order = [...hits].sort((a, b) => a.r.x - b.r.x || a.r.p - b.r.p); let i = order.indexOf(cur);
+  const order = hits.filter(it => lit(it.r)).sort((a, b) => a.r.x - b.r.x || a.r.p - b.r.p); let i = order.indexOf(cur);
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); if (!order.length) return;
     i = e.key === "ArrowRight" ? (i + 1) % order.length : (i <= 0 ? order.length : i) - 1; show(order[i], false); }
   else if (e.key === "Enter" && cur && e.target === $("plot")) { e.preventDefault(); show(cur, true); $("card").querySelector("button")?.focus(); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && cur) { close(); $("plot").focus(); } });
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return;
+  if (cur) { close(); $("plot").focus(); } else if (trend !== null && e.target === $("plot")) follow(""); });
 
 // --------------------------------------------------------------- details
 const PREF = "[paraphrase]";
@@ -331,9 +404,12 @@ function details(r, full) {
   add("Survey", T[r.sv].toLowerCase().includes(T[r.o].toLowerCase()) ? T[r.sv] : `${T[r.o]}: ${T[r.sv]}`);
   add("In the field", T[r.w]); add("Period asked", T[r.r]);
   add("Asked about", T[r.tl].replace(/^other: /, ""));
-  add("Asked of", base === "all" ? pop : base === "workers" ? (/employ|worker/i.test(pop) ? pop : `${pop}, workers`) :
-    base.startsWith("users") ? `${pop}, ${base === "users_weekly" ? "weekly" : ""} AI users only`.replace("  ", " ") : base === "other" ? `${pop}, a subset (see the source)` : `${pop}: ${base.replace(/^other\((.*)\)$/, "$1")}`);
-  if (r.g) add("Group", `${cap(r.g)}: ${T[r.gl]}`);
+  add("Who was asked", `${WHO[r.m]}: ` + (base === "all" ? pop : base === "workers" ? (/employ|worker/i.test(pop) ? pop : `${pop}, workers`) :
+    base.startsWith("users") ? `${pop}, ${base === "users_weekly" ? "weekly" : ""} AI users only`.replace("  ", " ") : base === "other" ? `${pop}, a subset (see the source)` : `${pop}: ${base.replace(/^other\((.*)\)$/, "$1")}`));
+  if (r.g) add("Result for", `${cap(r.g)}: ${T[r.gl]}`);
+  if (r.rq !== null) { const q = REPEATED[r.rq], mine = q.lines.find(l => l.includes(r)), rest = q.waves.filter(o => o.d !== r.d);
+    add("Asked again", mine ? `${new Set(mine.map(o => o.d)).size} dates, ${monthOf(mine[0])} to ${monthOf(mine[mine.length - 1])}` :
+      `${rest.length > 4 ? `On ${rest.length} other dates` : `Also in ${list([...new Set(rest.map(monthOf))])}`}, not joined to this one because the ${list(q.changed)} changed`); }
   add("Sample size", r.n ? r.n.toLocaleString("en-US") : "Not recorded"); if (full) add("No answer", T[r.na]); add("Sample", sampleText(r));
   add("Calculated as", T[r.h]); if (full && r.lo !== null) add("Error bar", cap(T[r.cs] || "source not recorded"));
   if (full && PLACE[r.ds]) add("Placed at", PLACE[r.ds]);
@@ -350,12 +426,17 @@ function show(it, pin) {
       p.onclick = () => go(-1); n.onclick = () => go(1); bar.append(el("span", {}, p, ` ${i + 1} of ${near.length} here `, n)); } else bar.append(el("span"));
     const x = el("button", {type: "button", "aria-label": "Close", text: "\u2715"}); x.onclick = () => { close(); $("plot").focus({preventScroll: true}); }; bar.append(x); C.append(bar); }
   C.append(details(r, pin));
+  const q = r.rq === null ? null : REPEATED[r.rq], line = q && visible(q).some(s => s.includes(r));
+  if (pin && line) { const b = el("button", {type: "button", class: "act", text: trend === r.rq ? "Hide its line" : "Show its line"});
+    b.onclick = () => { follow(trend === r.rq ? "" : q.key); $("plot").focus({preventScroll: true}); }; C.querySelector(".what").after(el("p", {class: "line"}, b)); }
   if (!pin) C.append(el("p", {class: "tip", text: near.length > 1 ? `Click to keep this open and use the link. ${near.length - 1} more ${near.length > 2 ? "marks" : "mark"} right here.` : "Click to keep this open and use the link."}));
   C.scrollTop = 0; hot?.remove(); hot = sv("g");
+  if (line && trend === null) hot.append(joined(it.f, q, {"stroke-width": 1.5}));
   if (r.lo !== null) hot.append(sv("line", {x1: it.x, x2: it.x, y1: it.y1, y2: it.y2, stroke: "var(--ink)", "stroke-width": 2}));
   hot.append(sv("circle", {cx: it.x, cy: it.y, r: it.f.size + 5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6}), mark(r, it.x, it.y, it.f.size + 1)); it.f.over.append(hot);
   // Beside the mark, inside the page; phones get a sheet at the bottom
-  const M = $("card").offsetParent.getBoundingClientRect(), b = it.f.svg.getBoundingClientRect();
+  if (!C.offsetParent) return;
+  const M = C.offsetParent.getBoundingClientRect(), b = it.f.svg.getBoundingClientRect();
   const x = b.left - M.left + it.x * b.width / it.f.w, y = b.top + it.y * b.height / it.f.h, cw = C.offsetWidth, ch = C.offsetHeight;
   let left = x + 18; if (left + cw > M.width - 8) left = x - cw - 18; left = Math.max(8, left);
   const top = Math.max(8, Math.min(innerHeight - ch - 8, y - 60)) - M.top;
@@ -365,24 +446,77 @@ function close() { cur = null; pinned = false; near = []; $("card").hidden = tru
 
 // ----------------------------------------------------------------- table
 const PER = 50;
+const newest = () => [...shown].sort((a, b) => (b.x ?? -1e15) - (a.x ?? -1e15));
 function table() {
-  const list = [...shown].sort((a, b) => (b.x ?? -1e15) - (a.x ?? -1e15)), pages = Math.max(1, Math.ceil(list.length / PER));
-  $("rows").replaceChildren(...list.slice(page * PER, page * PER + PER).map(r => el("tr", {},
+  const sorted = newest(), pages = Math.max(1, Math.ceil(sorted.length / PER));
+  $("rows").replaceChildren(...sorted.slice(page * PER, page * PER + PER).map(r => el("tr", {},
     el("td", {class: "num", text: T[r.w]}), el("td", {}, `${T[r.sv].toLowerCase().includes(T[r.o].toLowerCase()) ? T[r.sv] : T[r.o] + ": " + T[r.sv]} `, link(r)),
-    el("td", {text: cap(KINDS[r.k]) + (r.g ? `, ${T[r.gl]}` : "")}), el("td", {text: FREQ[r.f] + (r.t === "use" ? "" : ` (${TYPE[r.t].toLowerCase()})`) + (r.v ? "" : " (not yet checked)")}),
+    el("td", {}, WHO[r.m], el("div", {class: "soft", text: T[r.pop].replace(/ \([^)]{60,}\)/, "")}), r.g ? el("div", {text: `Result for ${r.g === "other" ? "" : `${r.g}: `}${T[r.gl]}`}) : null),
+    el("td", {text: cap(KINDS[r.k])}), el("td", {text: FREQ[r.f] + (r.t === "use" ? "" : ` (${TYPE[r.t].toLowerCase()})`) + (r.v ? "" : " (not yet checked)")}),
     el("td", {class: "num", text: pct(r.p) + (r.lo === null ? "" : ` (${pct(r.lo)} to ${pct(r.hi)})`)}),
     el("td", {class: "num", text: r.n ? r.n.toLocaleString("en-US") : "Not recorded"}), el("td", {text: SAMPLE[r.s]}), el("td", {text: question(r)}))));
   $("page").textContent = `${page + 1} of ${pages}`; $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
 }
 $("prev").onclick = () => { page--; table(); }; $("next").onclick = () => { page++; table(); $("tablehead").scrollIntoView(); };
 
+// -------------------------------------------------------------- downloads
+const tell = text => { $("told").textContent = text; };
+const COLUMNS = {
+  row_id: r => r.id, date_on_chart: r => r.d, date_basis: r => ({field_end: "end of fieldwork", ...PLACE})[r.ds] || r.ds, field_dates: r => T[r.w],
+  organization: r => T[r.o], survey: r => T[r.sv], question: r => T[r.q], kind_of_use: r => KINDS[r.k], how_often: r => FREQ[r.f], period_asked: r => T[r.r], asked_about: r => T[r.tl],
+  share_percent: r => +(100 * r.p).toFixed(3), ci95_low_percent: r => r.lo === null ? "" : +(100 * r.lo).toFixed(3), ci95_high_percent: r => r.hi === null ? "" : +(100 * r.hi).toFixed(3), ci95_basis: r => r.lo === null ? "" : T[r.cs],
+  the_number_is: r => TYPE[r.t], sample_size: r => r.n ?? "", sample_type: r => SAMPLE[r.s], who_was_asked: r => WHO[r.m], population: r => T[r.pop], share_of: r => ({all: "everyone surveyed", users_ever: "AI users", users_weekly: "weekly AI users", other: "a subset (see the source)"})[T[r.b]] || T[r.b].replace(/^other\((.*)\)$/, "$1"),
+  result_for: r => r.g ? `${r.g}: ${T[r.gl]}` : "overall", repeated_question: r => r.rq === null ? "" : REPEATED[r.rq].key, checked_against_source: r => r.v ? "yes" : "no", calculated_as: r => T[r.h], notes: r => T[r.nt], source_url: r => T[r.u]};
+const csv = rows => [Object.keys(COLUMNS), ...rows.map(r => Object.values(COLUMNS).map(get => String(get(r))))]
+  .map(cells => cells.map(c => /[",\n\r]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(",")).join("\r\n") + "\r\n";
+$("save").onclick = () => { const now = new Date(), two = n => String(n).padStart(2, "0");
+  const name = `ai-use-us-surveys_${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}.csv`;
+  // The byte order mark makes spreadsheet programs read the file as UTF-8
+  const url = URL.createObjectURL(new Blob(["\ufeff", csv(newest())], {type: "text/csv;charset=utf-8"})), a = el("a", {href: url, download: name});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000); tell(`Saved as ${name}.`); };
+
+// ------------------------------------------------------------------ links
+// The part of the address after # holds whatever differs from the opening
+// view, in words, so that a link still works when figures are added.
+const code = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const PARAM = {g: "kind", s: "sample", m: "who", f: "often", a: "share", t: "number", v: "source"};
+const FIELD = {org: "org", year: "from", q: "search"};
+function address() { const h = new URLSearchParams(), base = MAIN();
+  for (const k in PARAM) if (st[k].size !== base[k].size || [...st[k]].some(v => !base[k].has(v)))
+    h.set(PARAM[k], FACETS[k].opts.filter(([v]) => st[k].has(v)).map(([, name]) => code(name)).join(" ") || "any");
+  if (st.sub !== base.sub) h.set("results", st.sub || "all");
+  if (st.kind !== "") h.set("exact", code(KINDS[st.kind]));
+  for (const k in FIELD) if (st[k]) h.set(FIELD[k], st[k]);
+  if (split) h.set("layout", "split"); if (!bars) h.set("bars", "off"); if (trend !== null) h.set("line", REPEATED[trend].key);
+  return h.toString(); }
+const here = () => location.href.split("#")[0] + (address() ? `#${address()}` : "");
+let saved = "", timer = 0;
+function remember() { clearTimeout(timer); timer = setTimeout(() => { saved = address();
+  try { history.replaceState(null, "", here()); } catch { /* the page still works without it */ } }, 250); }
+function restore() { const h = new URLSearchParams(location.hash.slice(1)), next = MAIN(); let lost = false;
+  const take = (name, find) => { if (!h.has(name)) return undefined; const v = find(h.get(name)); if (v === undefined) lost = true; return v; };
+  for (const k in PARAM) { const text = h.get(PARAM[k]); if (text === null) continue;
+    const picked = text.split(" ").map(c => FACETS[k].opts.find(([, name]) => code(name) === c)?.[0]).filter(v => v !== undefined);
+    if (picked.length || text === "any") next[k] = new Set(picked); if (text !== "any" && picked.length !== text.split(" ").length) lost = true; }
+  next.sub = take("results", v => v === "all" ? "" : subs.find(s => s === v)) ?? next.sub;
+  const kind = take("exact", v => { const i = KINDS.findIndex(k => code(k) === v); return i < 0 ? undefined : i; }); if (kind !== undefined) next.kind = String(kind);
+  next.org = take("org", v => orgs.find(o => o === v)) ?? ""; next.year = take("from", v => YEARS.slice(1).map(String).find(y => y === v)) ?? "";
+  next.q = (h.get("search") || "").trim().toLowerCase();
+  split = h.get("layout") === "split"; bars = h.get("bars") !== "off"; $("bars").checked = bars;
+  const i = take("line", v => { const n = REPEATED.findIndex(q => q.key === v); return n < 0 ? undefined : n; }); trend = i ?? null;
+  reset(next); if (lost) tell("Part of this link no longer matches the data, so that part was left out."); }
+$("copy").onclick = async () => { const text = here();
+  try { await navigator.clipboard.writeText(text); tell("Link copied."); }
+  catch { const field = el("input", {type: "text", readonly: "", "aria-label": "Link to this view"}); field.value = text; $("told").replaceChildren("Copy this link: ", field); field.focus(); field.select(); } };
+addEventListener("hashchange", () => { if (location.hash.slice(1) !== saved) restore(); });
+
 // ------------------------------------------------------------------ start
 const pending = ROWS.filter(r => !r.v).length;
 if (pending) $("unchecked").textContent = `${pending} ${pending === 1 ? "figure has" : "figures have"} a dashed ring, because ${pending === 1 ? "it has" : "they have"} not yet been checked against the original source.`;
-for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"], [{v: 0}, "dashed ring: not yet checked against the source"]])
+for (const [o, text] of [[{}, "share of everyone surveyed"], [{a: "workers"}, "share of workers or another subset"], [{a: "users"}, "share of AI users only"], [{t: "never"}, "slash: not a share who use AI"], ...(pending ? [[{v: 0}, "dashed ring: not yet checked against the source"]] : [])])
   $("key").append(el("li", {}, glyphOf(o), text));
 let width = 0; const watch = new ResizeObserver(() => { const w = $("plot").clientWidth; if (w && w !== width) { width = w; close(); draw(); } });
-update(); width = $("plot").clientWidth; watch.observe($("plot"));
+restore(); width = $("plot").clientWidth; watch.observe($("plot"));
 }
 </script>
 </body>

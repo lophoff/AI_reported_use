@@ -68,7 +68,8 @@ do not (`moe_note`), so two surveys' intervals are not always comparable. A row
 with no n, margin or standard error has no interval, and no n is estimated.
 Subgroup rows use the subgroup's own n or margin. For Census sums of answers,
 the standard errors are combined as if independent, because no covariance is
-published. For opt-in samples an interval describes sampling noise only.
+published. For opt-in samples an interval shows only the variation expected from
+the sample size. It does not cover error from who chooses to join the panel.
 
 **D-09. `category` and `value_type`.** `category` says what the use was for,
 judged from the question wording: general use, work, personal, news, politics,
@@ -403,9 +404,37 @@ wording, for every survey in the other two tables.
 
 ## Interactive chart: every US figure
 
-**D-e1. No lines.** The chart shows every US row, so neighboring marks usually
-come from different questions. No marks are joined, not even repeats of one
-question; figure (a) is the place for trends.
+**D-e1. Lines, one question at a time.** The chart shows every US row, so
+neighboring marks usually come from different questions, and the page opens
+without lines. A reader can follow one question that was asked more than once.
+Its line is drawn and the other marks fade. `code/07_interactive_chart.py` finds
+these questions and prints how many there are.
+- *What counts as one question:* the same `series_id`, base, frequency, reference
+  period, type of number and subgroup. "Any use" and "daily" from one item are two
+  lines, and each age group has its own.
+- *What a line may join:* neighboring waves with the same wording, the same people
+  and the same type of sample. Where one of these changed, the waves stay
+  highlighted but are not joined, and the page says what changed. A question can
+  therefore have two separate lines, or none (all Census items, D-10). This is
+  stricter than the dashed lines of figure (a), which join comparable questions,
+  and than `tab_use_trends`, which keeps such changes and marks them.
+- *Same wording:* lead-ins, word order and "AI" for "artificial intelligence (AI)"
+  do not count as a change (`MINOR_EDITS`). A change in the examples or tools
+  named, or in the answer scale, does (Ipsos 2026, Echelon August 2026, Navigator
+  August 2026, YouGov December 2023).
+- *Same people:* US adults and US adult citizens are kept apart, as are adults and
+  registered voters. Gallup's Gen Z ages 13-28 in 2025 and 14-29 in 2026 are the
+  same birth years and are joined. **[check]**
+- *Changes known only from the notes:* Epoch AI / Ipsos counted days of use per
+  service in August 2026, and YouGov showed each person 15 of 23 items in April
+  2026. Neither is joined to the earlier waves (`CHANGED`).
+- *Dashed line:* one organization repeats the figure, but the wording of at least
+  one wave is not printed, is known only as a paraphrase or was not confirmed
+  (Gallup's work item, SurveyMonkey, Menlo, Deloitte and others). A solid line has
+  printed wording for every wave.
+- *Not found by the rule:* repeats kept under two `series_id` values because the
+  survey provider changed, such as the University of South Carolina politics item
+  (D-a6).
 
 **D-e2. Three things must not be confused, so each has its own mark.** Filled =
 share of everyone surveyed; hollow = share of workers or another subset; hollow
@@ -434,8 +463,37 @@ stated". **[check]**
 **D-e6. Error bars.** Read from `ci_lo` and `ci_hi`; a row without them is
 drawn without a bar and says so. The details show `ci_source` and the
 pollster's note on its margin. Some bars assume simple random sampling, which
-is too narrow for a weighted sample, and no margin of error has a strict
-meaning for an opt-in sample; the page says both.
+is too narrow for a weighted sample. Opt-in samples are not random draws, so
+their bars show only the variation expected from the sample size and leave out
+error from who chooses to join the panel. The page says both.
+
+**D-e7. Who was asked.** `population` is free text, so
+`code/07_interactive_chart.py` sorts each text into one of eight groups (`WHO`).
+The page filters on the group and prints the full text beside it. A question put
+only to workers (`base` = `workers`) counts as workers, whatever the survey's
+population. An age group within a survey of adults is a subgroup, not a survey of
+that group: it stays under adults and has its own filter ("Results for"). A text
+that is not in the list goes under other, and the script prints it.
+
+| Group | Population texts |
+|---|---|
+| Adults | US adults (18+, 18-64, 18-49, 15+), adult residents and citizens, online adults, household heads (NY Fed), adults who use generative AI |
+| Voters | Registered voters, likely voters, 2026 voters, and US adults weighted to registered voters (Epoch AI / Blue Rose) |
+| Workers | Workers, employees and employed adults, voters or consumers |
+| Teens and children | Ages 13-17, ages 9-17, middle and high school students |
+| Teens and young adults | One figure for both: ages 12-21, 13-24, 14-22, and Gen Z (13-28, 14-29) |
+| Young adults | Ages 18-24 and 18-30 |
+| Adults 50 and over | Ages 50+ and 50-97 |
+| Other | Ages 12+ or 13+ in one figure; Black adults, LGBTQ+ young people, college students and Prolific users, who are limited by something other than age, work or voting; and texts that do not say clearly who was covered ("US consumers", "Americans") |
+
+**[check]** Gallup World Poll's adults start at 15, and a survey of ages 18-49 or
+18-64 leaves out older adults; both are under adults, with the ages in the details.
+
+**D-e8. Links and downloads.** The part of the page's address after `#` holds
+whatever differs from the opening view, in words, so a link still works after
+figures are added. The download holds the figures shown, one per row, with the
+question, dates, population, sample, interval and its basis, notes and source
+link, and the name of the repeated question where there is one.
 
 ## Therapy, mental health, emotional support and companionship
 
