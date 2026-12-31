@@ -64,7 +64,7 @@ PAL <- base::c(
 )
 SRC_SHAPES <- base::c(
   "Pew filled" = 16, "Pew hollow" = 1,
-  "Elon filled" = 15, "Elon hollow" = 0,
+  "Elon filled" = 15,
   "Ipsos/Epoch filled" = 18, "Ipsos/Epoch hollow" = 5,
   "Rutgers filled" = 17, "USC filled" = 8,
   "Poynter filled" = 25, "Poynter hollow" = 6
@@ -118,9 +118,9 @@ p <- ggplot2::ggplot(df, ggplot2::aes(x = plot_date, y = estimate, color = level
   ggplot2::scale_fill_manual(values = PAL, guide = "none") +
   ggplot2::scale_shape_manual(
     values = SRC_SHAPES, name = "Survey",
-    breaks = base::c("Pew filled", "Elon filled", "Elon hollow", "Ipsos/Epoch hollow",
+    breaks = base::c("Pew filled", "Elon filled", "Ipsos/Epoch hollow",
                      "USC filled", "Rutgers filled", "Poynter hollow", "Poynter filled"),
-    labels = base::c("Pew", "Elon", "Elon (2026 breakdowns not yet checked)",
+    labels = base::c("Pew", "Elon",
                      "Ipsos/Epoch (personal use, past 7 days)",
                      "USC", "Rutgers (opt-in)", "Poynter (sum of printed categories)",
                      "Poynter")

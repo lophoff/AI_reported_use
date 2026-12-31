@@ -26,7 +26,11 @@ drawn as a hollow point.
 **D-03. Status.** `verified` = value read from the source page or file.
 `to_verify` = taken from a chart read by a tool, a secondary write-up, or
 an earlier source list, and not yet matched to the source. Plotted as hollow
-points.
+points. A share printed as a number on a chart counts as read from the source once
+the label and the number have been matched on the page itself; a value estimated
+from the length of an unlabeled bar does not. As of December 2026 every US row is
+`verified`; the remaining `to_verify` rows are values for other countries and
+multi-country averages.
 
 **D-04. Plot date.** Field end date where printed. Where only a field window
 start is known, start + 45 days (RPS quarters, Gallup workplace, Menlo, NY Fed
@@ -94,6 +98,32 @@ as Artificial Intelligence or AI", with a new definition. The rise from 56.9% to
 search results" (15% and 7%) were removed: the 2026 topline has no such use
 question and prints 15% for trust in that source. Figures seen only in news
 write-ups of someone else's poll, or with an unclear base, are not in the file.
+
+**D-12. Figures a source revised.** When a source reissues the same wave with new
+values, the latest edition is used. Work use by group in the Real-Time Population
+Survey (`us_156` to `us_164`, August and November 2024 pooled) follows Figure 3 of
+the October 2025 revision of Bick, Blandin and Deming
+([doi.org/10.20955/wp.2024.027](https://doi.org/10.20955/wp.2024.027)). The
+authors reweighted the 2024 waves because asking about awareness first had
+understated use, which raises the shares by 5 to 7 points over the February 2025
+version (NBER w32966, Figure 5):
+
+| Group | February 2025 | October 2025 |
+|---|---|---|
+| Men | 29.1 | 35.0 |
+| Women | 21.6 | 29.0 |
+| 18-29 | 28.7 | 34.6 |
+| 30-39 | 31.0 | 36.9 |
+| 40-49 | 30.5 | 35.7 |
+| 50-64 | 17.5 | 22.6 |
+| Less than college | 18.1 | 23.7 |
+| Bachelor's | 36.2 | 41.1 |
+| Graduate degree | 41.1 | 47.5 |
+
+The February 2025 column was read from that file's text, not matched on the page, and
+is shown only for reference. The revised values agree with the FRED series for the
+same two waves (33.3% and 31.0% of workers overall), which already carry the
+adjustment.
 
 ## Figure (a): US trends, all adults
 
@@ -247,7 +277,7 @@ apart; they are in `data/estimates.csv`. **[check]** Party: Pew and USC count
 leaners, Elon does not, Rutgers does not say; independents dropped.
 
 **D-c3. Weekly row.** Three surveys exist (Poynter/Minnesota Mar 2025;
-Elon May 2026, its breakdowns not yet checked; Ipsos/Epoch Oct and Nov 2026).
+Elon May 2026; Ipsos/Epoch Oct and Nov 2026).
 Only Ipsos/Epoch repeats a weekly item by group, five weeks apart.
 
 ## Figure (d): US vs regions

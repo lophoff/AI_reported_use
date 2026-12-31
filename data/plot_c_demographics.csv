@@ -35,17 +35,17 @@ us_018,Elon University Imagining the Digital Future Center,elon_llm_use_2025,202
 us_019,Elon University Imagining the Digital Future Center,elon_llm_use_2025,2025-01-23,0.58,prob,verified,USA,education,College degree,all,False,,Any use,College+,,Elon,Any use
 us_020,Elon University Imagining the Digital Future Center,elon_llm_use_2025,2025-01-23,0.49,prob,verified,USA,party,Republican,all,False,,Any use,Rep,,Elon,Any use
 us_021,Elon University Imagining the Digital Future Center,elon_llm_use_2025,2025-01-23,0.54,prob,verified,USA,party,Democrat,all,False,,Any use,Dem,,Elon,Any use
-us_035,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.67,prob,to_verify,USA,gender,Male,all,False,,Weekly use,Men,,Elon,Weekly use
-us_036,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.62,prob,to_verify,USA,gender,Female,all,False,,Weekly use,Women,,Elon,Weekly use
-us_037,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.75,prob,to_verify,USA,age,18-29,all,False,,Weekly use,18-29,,Elon,Weekly use
-us_038,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.77,prob,to_verify,USA,age,30-49,all,False,,Weekly use,30-49,,Elon,Weekly use
-us_039,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.6,prob,to_verify,USA,age,50-64,all,False,,Weekly use,50-64,,Elon,Weekly use
-us_040,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.41,prob,to_verify,USA,age,65+,all,False,,Weekly use,65+,,Elon,Weekly use
-us_045,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.64,prob,to_verify,USA,party,Republican,all,False,,Weekly use,Rep,,Elon,Weekly use
-us_046,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.62,prob,to_verify,USA,party,Democrat,all,False,,Weekly use,Dem,,Elon,Weekly use
-us_048,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.58,prob,to_verify,USA,education,HS or less,all,False,,Weekly use,HS or less,,Elon,Weekly use
-us_049,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.64,prob,to_verify,USA,education,Some college,all,False,,Weekly use,Some college,,Elon,Weekly use
-us_050,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.7,prob,to_verify,USA,education,College +,all,False,,Weekly use,College+,,Elon,Weekly use
+us_035,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.67,prob,verified,USA,gender,Male,all,False,,Weekly use,Men,,Elon,Weekly use
+us_036,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.62,prob,verified,USA,gender,Female,all,False,,Weekly use,Women,,Elon,Weekly use
+us_037,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.75,prob,verified,USA,age,18-29,all,False,,Weekly use,18-29,,Elon,Weekly use
+us_038,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.77,prob,verified,USA,age,30-49,all,False,,Weekly use,30-49,,Elon,Weekly use
+us_039,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.6,prob,verified,USA,age,50-64,all,False,,Weekly use,50-64,,Elon,Weekly use
+us_040,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.41,prob,verified,USA,age,65+,all,False,,Weekly use,65+,,Elon,Weekly use
+us_045,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.64,prob,verified,USA,party,Republican,all,False,,Weekly use,Rep,,Elon,Weekly use
+us_046,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.62,prob,verified,USA,party,Democrat,all,False,,Weekly use,Dem,,Elon,Weekly use
+us_048,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.58,prob,verified,USA,education,HS or less,all,False,,Weekly use,HS or less,,Elon,Weekly use
+us_049,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.64,prob,verified,USA,education,Some college,all,False,,Weekly use,Some college,,Elon,Weekly use
+us_050,Elon University Imagining the Digital Future Center,elon_llm_pastweek_2026,2026-05-18,0.7,prob,verified,USA,education,College +,all,False,,Weekly use,College+,,Elon,Weekly use
 naiom_004,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2024-11-08,0.56,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
 naiom_005,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2025-08-18,0.68,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
 naiom_006,Rutgers National AI Opinion Monitor (NAIOM),naiom_any5_ever,2026-08-01,0.75,opt-in,verified,USA,gender,Men,all,False,,Any use,Men,,Rutgers,Any use
