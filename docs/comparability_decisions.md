@@ -437,8 +437,9 @@ wording, for every survey in the other two tables.
 **D-e1. Lines, one question at a time.** The chart shows every US row, so
 neighboring marks usually come from different questions, and the page opens
 without lines. A reader can follow one question that was asked more than once.
-Its line is drawn and the other marks fade. `code/07_interactive_chart.py` finds
-these questions and prints how many there are.
+Its line is drawn and the other marks fade, also while the pointer is on one of
+its marks. `code/07_interactive_chart.py` finds these questions and prints how
+many there are.
 - *What counts as one question:* the same `series_id`, base, frequency, reference
   period, type of number and subgroup. "Any use" and "daily" from one item are two
   lines, and each age group has its own.
