@@ -61,7 +61,7 @@ What these can and cannot say:
 
 ## Data and comparability
 
-- `data/estimates.csv`: every number collected (2,230 rows, 1,556 of them for the
+- `data/estimates.csv`: every number collected (2,315 rows, 1,641 of them for the
   US), one row per figure, with organization, field dates, population, base,
   question wording, sample type, sample size, 95% interval, source link and check
   status. `category` says what the use was for (work, personal, news, politics,
