@@ -436,3 +436,50 @@ drawn without a bar and says so. The details show `ci_source` and the
 pollster's note on its margin. Some bars assume simple random sampling, which
 is too narrow for a weighted sample, and no margin of error has a strict
 meaning for an opt-in sample; the page says both.
+
+## Therapy, mental health, emotional support and companionship
+
+**D-s1. What the category holds.** `therapy or companionship` covers use of AI for
+one's own mental health or emotional wellbeing, for therapy, and for friendship or
+romance. Asking for advice on a personal matter or a relationship, and casual
+conversation, is `personal`. An item that pools physical and mental health
+(West Health-Gallup) stays under `health`.
+
+**D-s2. These items are not one series.** The questions differ in what they name
+(information, support, therapy, confiding, a friend, a romantic partner), in the
+period (ever, past year, past 30 days) and in the tool (any AI, chatbots, apps made
+for companionship). In one YouGov poll 6% have used AI for therapy and 14% for
+companionship. Each wording keeps its own `series_id` and no two are joined.
+Verasight repeated its question word for word in September 2025 and December
+2025, so both waves share a `series_id`. RAND asked again in November 2025, but the wording could not be
+confirmed as identical, so it has a separate `series_id`.
+
+**D-s3. Main figures or full view.** The starting view (D-e3) follows from `base`,
+so a survey is kept out of it by stating who was asked:
+- Asked of AI users only: American Psychological Association (four items), Iowa,
+  Elon January 2025 and May 2026, Stanford, Common Sense Media 2026.
+- Base not printed: Google/Ipsos, for the reason in D-b3.
+- A narrower group than the population named: Secret Soulmates (people dating,
+  engaged or married), Surgo/JED (youths who report mental health struggles).
+- Not nationally representative by the source's own account, or recruited through
+  social media: Ueda et al., Word In Black, Trevor Project, JED Student Survey.
+
+Quota and opt-in samples meant to represent the population stay in the starting view, as
+elsewhere in the chart. So does the Healthy Minds Study, whose colleges take part
+by choice; its population is given as students at participating colleges.
+**[check]**
+
+**D-s4. Not a share who use AI.** Elon January 2025 asks for the main purpose
+(`single category`). Elon May 2026 asks weekly users whether their chatbot gives
+them the emotional support they need (`contact or comparison`). Neither is a share
+who use AI for support.
+
+**D-s5. Sample type of Common Sense Media 2025.** Coded `mixed`: 719 teens from a
+probability panel and 341 from an opt-in panel.
+
+**D-s6. Sample size of the Trevor Project item.** The brief prints n = 316 beside
+40%, which is the number who had used AI this way; `n` holds the 788 respondents.
+
+**D-s7. Left out.** Stade et al. (2024) and YouGov July 2025, whose figures could
+not be confirmed at the source, and the Center for Democracy and Technology item,
+which asks whether the student or a friend has done so.
