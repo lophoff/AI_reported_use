@@ -108,7 +108,7 @@ number taken from that source was matched against the source itself.
 | Elon University, Imagining the Digital Future | 2024 | prob | a | yes | [link](https://imaginingthedigitalfuture.org/reports-and-publications/ai-politics-24/news-release-ai-politics-24/) |
 | Elon University, Imagining the Digital Future | 2025 | prob | a, b, c | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2025/03/ITDF-LLM-User-Report-3-12-25.pdf) |
 | Elon University, Imagining the Digital Future | 2026 | prob | a, b | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-Resilience-topline-methodology.pdf) |
-| Elon University, Imagining the Digital Future | 2026 | prob | c | no | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-resilience-report-9-15-26.pdf) |
+| Elon University, Imagining the Digital Future | 2026 | prob | c | yes | [link](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/09/ITDF-AI-resilience-report-9-15-26.pdf) |
 | Epoch AI / Ipsos | 2026 | prob | a | yes | [link](https://www.ipsos.com/en-us/half-americans-report-using-ai-services-information-and-productivity-leading-use-cases) |
 | Epoch AI / Ipsos | 2026 | prob | a, c | yes | [October](https://epoch.ai/data/polling/polling_on_ai_usage_oct_2026_microdata.csv), [November](https://epoch.ai/data/polling/polling_on_ai_usage_nov_2026_microdata.csv) |
 | Epoch AI / PF Global | 2026 | opt-in | a, e | yes | [report](https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms), [results by group](https://epoch.ai/data/polling/pf-global-2026-11) |
