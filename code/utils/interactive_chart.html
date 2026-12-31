@@ -21,7 +21,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-main{position:relative;max-width:1320px;margin:0 auto;padding:24px 20px 56px}
+main{position:relative;max-width:1560px;margin:0 auto;padding:24px 20px 56px}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
 h2{font-size:20px;margin:40px 0 8px}
 p{margin:0 0 10px;max-width:74ch}.soft{color:var(--soft)}
@@ -45,6 +45,12 @@ details>summary{cursor:pointer;font-size:14px;padding:8px 0}
 .more select,.more input{min-height:38px;padding:4px 8px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink);max-width:260px}
 #count{font-size:15px;margin:12px 0 4px;max-width:none}#count b{font-size:20px}
 #plot{position:relative;outline-offset:4px;touch-action:pan-y pinch-zoom}
+.base{transition:opacity .15s}.base.back{opacity:.12}
+#side{display:none}
+@media(min-width:900px){
+.stage.one{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}
+.stage.one #side{display:block}#side p{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0 0;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.base{transition:none}}
 #plot.split{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px 22px}
 figure{margin:0}figcaption{font-size:14px;font-weight:600;display:flex;gap:7px;align-items:center}
 figcaption span{font-weight:400;color:var(--soft)}
@@ -53,7 +59,7 @@ svg text{fill:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
 .views label{display:inline-flex;gap:6px;align-items:center;min-height:38px}
 .key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--soft);margin:8px 0 0;padding:0;list-style:none}
 .key li{display:flex;gap:6px;align-items:center}
-#card{position:absolute;z-index:5;width:360px;background:var(--card);border:1px solid var(--axis);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.42;box-shadow:0 8px 28px rgb(0 0 0/.18);pointer-events:none}
+#card{position:absolute;z-index:5;width:360px;background:var(--card);border:1px solid var(--axis);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.42;box-shadow:0 8px 28px rgb(0 0 0/.18);pointer-events:none;max-height:calc(100vh - 16px);overflow:hidden}
 #card[hidden]{display:none}#card.pin{pointer-events:auto;max-height:min(560px,80vh);overflow:auto;border-color:var(--ink)}
 #card .big{font-size:26px;font-weight:700;line-height:1.1}#card .ci{color:var(--soft);font-size:13px}
 #card .what{font-weight:600;margin:4px 0 6px;display:flex;gap:7px;align-items:baseline}
@@ -108,7 +114,10 @@ main{padding:18px 14px 48px}
 <p id="hint" class="soft" aria-live="polite" hidden></p>
 <div id="told" class="soft" role="status"></div>
 <div id="trend" role="status" hidden></div>
+<div class="stage" id="stage">
 <div id="plot" tabindex="0" role="group" aria-label="Chart of survey figures by date. Use the left and right arrow keys to step through the marks, Enter to keep the details open and Escape to close them."></div>
+<div id="side"><p class="soft">Hover over a mark to see its question, source and sample size here. Click to keep them open.</p></div>
+</div>
 <ul class="key" id="key"></ul>
 <div id="card" role="dialog" aria-label="Survey figure" hidden></div>
 <h2>How to read the error bars</h2>
@@ -234,7 +243,7 @@ const sKind = select("kind", "Exact kind", [["", "All kinds"], ...KINDS.map((k, 
 const reset = s => { st = s; box.value = st.q; sYear.value = st.year; sOrg.value = st.org; sKind.value = st.kind; sSub.value = st.sub; update(); };
 $("v-main").onclick = () => reset(MAIN()); $("v-all").onclick = () => reset(ALL());
 $("l-one").onclick = () => { split = false; update(); }; $("l-split").onclick = () => { split = true; update(); };
-$("bars").onchange = e => { bars = e.target.checked; draw(); remember(); };
+$("bars").onchange = e => { bars = e.target.checked; close(); draw(); remember(); };
 $("follow").onchange = e => follow(e.target.value);
 
 // ----------------------------------------------------------------- chart
@@ -310,7 +319,7 @@ function joined(f, q, at) { const G = sv("g"), on = new Map(f.items.map(it => [i
   return G; }
 
 function draw() {
-  const P = $("plot"), W = P.clientWidth; P.replaceChildren(); P.classList.toggle("split", split); frames = []; hits = [];
+  const P = $("plot"); $("stage").classList.toggle("one", !split); P.classList.toggle("split", split); P.replaceChildren(); const W = width = P.clientWidth; frames = []; hits = [];
   const pts = shown.filter(r => r.x !== null);
   if (!pts.length) { P.append(el("p", {class: "empty", text: "No figure fits these filters. Remove one to see more."})); return; }
   const from = Date.UTC(st.year ? +st.year : YEARS[0] < 2023 ? 2022 : YEARS[0], st.year || YEARS[0] >= 2023 ? 0 : 11, 1);
@@ -333,24 +342,30 @@ function draw() {
       s.append(sv("line", {x1: x, x2: x, y1: q ? h - m.b : m.t, y2: h - m.b + 5, stroke: q ? "var(--axis)" : "var(--line)"}));
       if (x > w - 26) continue;
       const t = sv("text", {x, y: h - 7, "text-anchor": "middle"}); t.textContent = q ? ["Jan", "Apr", "Jul", "Oct"][q / 3] : String(y); s.append(t); }
-    const gb = sv("g"), gl = sv("g"), gm = sv("g"), gh = sv("g"); s.append(gb, gl, gm, gh); fig.append(s);
+    const base = sv("g", {class: "base"}), front = sv("g"), over = sv("g"), gb = sv("g"), gm = sv("g"); base.append(gb, gm); s.append(base, front, over); fig.append(s);
     // Common kinds first, so that rare ones are drawn on top of them
     const size_ = {}; for (const r of set) size_[r.c] = (size_[r.c] || 0) + 1;
-    const f = {svg: s, over: gh, w, h, size, items: []};
-    const top = r => trend !== null && r.rq === trend;
-    for (const r of [...set].sort((p, q) => top(p) - top(q) || size_[q.c] - size_[p.c])) {
+    const f = {svg: s, base, front, over, w, h, size, items: []};
+    for (const r of [...set].sort((p, q) => size_[q.c] - size_[p.c])) {
       const x = X(r.x), y = Y(r.p), it = {r, x, y, y1: r.lo === null ? y : Y(r.hi), y2: r.lo === null ? y : Y(r.lo), f};
-      if (bars && r.lo !== null) { it.b = sv("line", {x1: x, x2: x, y1: it.y1, y2: it.y2, stroke: `var(--k${r.c})`, "stroke-width": 1.3, "stroke-opacity": .45}); gb.append(it.b); }
-      it.m = mark(r, x, y, size); gm.append(it.m); f.items.push(it); hits.push(it);
+      if (bars && r.lo !== null) gb.append(bar(it)); gm.append(mark(r, x, y, size)); f.items.push(it); hits.push(it);
     }
-    if (trend !== null) { f.line = joined(f, REPEATED[trend], {"stroke-width": 2}); gl.append(f.line); }
     frames.push(f);
   }
   dim();
 }
-function dim() { for (const it of hits) { const o = lit(it.r) ? 1 : .1;
-  it.m.setAttribute("opacity", o); if (it.b) it.b.setAttribute("opacity", o); }
-  for (const f of frames) f.line?.setAttribute("opacity", focusGroup === null || REPEATED[trend].waves[0].c === focusGroup ? 1 : .1); }
+const bar = it => sv("line", {x1: it.x, x2: it.x, y1: it.y1, y2: it.y2, stroke: `var(--k${it.r.c})`, "stroke-width": 1.3, "stroke-opacity": .45});
+// The question whose line is drawn: the one followed, or the one under the pointer
+const hasLine = r => r.rq !== null && visible(REPEATED[r.rq]).some(s => s.includes(r));
+const drawn = () => trend ?? (cur && hasLine(cur.r) ? cur.r.rq : null);
+// Highlighting fades the whole chart as one layer, so that overlapping marks
+// do not add up, and draws the highlighted marks and line again in front
+function dim() { const i = drawn(), q = i === null ? null : REPEATED[i];
+  const on = focusGroup !== null ? r => r.c === focusGroup : q ? r => r.rq === i : null;
+  for (const f of frames) { f.base.classList.toggle("back", on !== null); f.front.replaceChildren(); if (!on) continue;
+    const items = f.items.filter(it => on(it.r));
+    if (q && on(q.waves[0])) f.front.append(joined(f, q, {"stroke-width": 2}));
+    f.front.append(...items.filter(it => bars && it.r.lo !== null).map(bar), ...items.map(it => mark(it.r, it.x, it.y, f.size))); } }
 
 // --------------------------------------------------------------- picking
 // The nearest mark or error bar within reach wins; marks lying on top of
@@ -361,7 +376,7 @@ function pick(f, e) {
   for (const it of f.items) {
     if (!lit(it.r)) continue;
     let d = Math.hypot(it.x - px, it.y - py);
-    if (bars && it.b) d = Math.min(d, Math.hypot(it.x - px, py < it.y1 ? it.y1 - py : py > it.y2 ? py - it.y2 : 0) + 5);
+    if (bars && it.r.lo !== null) d = Math.min(d, Math.hypot(it.x - px, py < it.y1 ? it.y1 - py : py > it.y2 ? py - it.y2 : 0) + 5);
     if (d < bd) { bd = d; best = it; }
   }
   return best;
@@ -426,23 +441,39 @@ function show(it, pin) {
       p.onclick = () => go(-1); n.onclick = () => go(1); bar.append(el("span", {}, p, ` ${i + 1} of ${near.length} here `, n)); } else bar.append(el("span"));
     const x = el("button", {type: "button", "aria-label": "Close", text: "\u2715"}); x.onclick = () => { close(); $("plot").focus({preventScroll: true}); }; bar.append(x); C.append(bar); }
   C.append(details(r, pin));
-  const q = r.rq === null ? null : REPEATED[r.rq], line = q && visible(q).some(s => s.includes(r));
-  if (pin && line) { const b = el("button", {type: "button", class: "act", text: trend === r.rq ? "Hide its line" : "Show its line"});
-    b.onclick = () => { follow(trend === r.rq ? "" : q.key); $("plot").focus({preventScroll: true}); }; C.querySelector(".what").after(el("p", {class: "line"}, b)); }
+  if (pin && hasLine(r)) { const b = el("button", {type: "button", class: "act", text: trend === r.rq ? "Hide its line" : "Show its line"});
+    b.onclick = () => { follow(trend === r.rq ? "" : REPEATED[r.rq].key); $("plot").focus({preventScroll: true}); }; C.querySelector(".what").after(el("p", {class: "line"}, b)); }
   if (!pin) C.append(el("p", {class: "tip", text: near.length > 1 ? `Click to keep this open and use the link. ${near.length - 1} more ${near.length > 2 ? "marks" : "mark"} right here.` : "Click to keep this open and use the link."}));
   C.scrollTop = 0; hot?.remove(); hot = sv("g");
-  if (line && trend === null) hot.append(joined(it.f, q, {"stroke-width": 1.5}));
   if (r.lo !== null) hot.append(sv("line", {x1: it.x, x2: it.x, y1: it.y1, y2: it.y2, stroke: "var(--ink)", "stroke-width": 2}));
   hot.append(sv("circle", {cx: it.x, cy: it.y, r: it.f.size + 5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6}), mark(r, it.x, it.y, it.f.size + 1)); it.f.over.append(hot);
-  // Beside the mark, inside the page; phones get a sheet at the bottom
-  if (!C.offsetParent) return;
-  const M = C.offsetParent.getBoundingClientRect(), b = it.f.svg.getBoundingClientRect();
-  const x = b.left - M.left + it.x * b.width / it.f.w, y = b.top + it.y * b.height / it.f.h, cw = C.offsetWidth, ch = C.offsetHeight;
-  let left = x + 18; if (left + cw > M.width - 8) left = x - cw - 18; left = Math.max(8, left);
-  const top = Math.max(8, Math.min(innerHeight - ch - 8, y - 60)) - M.top;
-  C.style.left = left + "px"; C.style.top = top + "px";
+  dim(); place(it);
 }
-function close() { cur = null; pinned = false; near = []; $("card").hidden = true; hot?.remove(); hot = null; }
+// The details never cover the chart they belong to where there is room beside
+// it: in the column kept free for them, or over a neighboring small chart.
+// Phones get a sheet at the bottom of the screen.
+function place(it) {
+  const C = $("card"), side = $("side").getBoundingClientRect(); C.style.width = side.width ? `${side.width}px` : "";
+  if (!C.offsetParent) return;
+  const M = C.offsetParent.getBoundingClientRect(), b = it.f.svg.getBoundingClientRect(), cw = C.offsetWidth, ch = C.offsetHeight;
+  const upright = y => Math.max(8, Math.min(innerHeight - ch - 8, y));
+  const [left, top] = side.width ? [side.left, upright(b.top + 10)] : b.right + cw + 16 <= M.right ? [b.right + 8, upright(b.top)] :
+    b.left - cw - 16 >= M.left ? [b.left - cw - 8, upright(b.top)] : clear(it, b, M, cw, ch, upright);
+  C.style.left = `${left - M.left}px`; C.style.top = `${top - M.top}px`;
+}
+// With no room beside the chart, the spot next to the mark that hides the
+// least of the line
+function clear(it, b, M, cw, ch, upright) {
+  const X = x => b.left + x * b.width / it.f.w, Y = y => b.top + y * b.height / it.f.h, x = X(it.x), y = Y(it.y), i = drawn(), keep = [];
+  const at = new Map(it.f.items.map(o => [o.r, o]));
+  if (i !== null) for (const [p, q] of visible(REPEATED[i])) { const s = at.get(p), e = at.get(q); if (s && e) for (let k = 0; k <= 12; k++) keep.push([X(s.x + (e.x - s.x) * k / 12), Y(s.y + (e.y - s.y) * k / 12)]); }
+  const middle = Math.max(M.left + 8, Math.min(M.right - cw - 8, x - cw / 2));
+  const spots = [x + 18, x - cw - 18].filter(l => l >= M.left + 8 && l + cw <= M.right - 8).flatMap(l => [y - 60, Y(it.y1) - ch - 16, Y(it.y2) + 16, b.top, b.bottom - ch].map(t => [l, upright(t)]));
+  for (const t of [Y(it.y1) - ch - 16, Y(it.y2) + 16]) if (t === upright(t)) spots.push([middle, t]);
+  const hidden = ([l, t]) => keep.filter(([px, py]) => px > l - 8 && px < l + cw + 8 && py > t - 8 && py < t + ch + 8).length;
+  return spots.map(s => [hidden(s), s]).sort((p, q) => p[0] - q[0])[0]?.[1] ?? [middle, upright(y + 16)];
+}
+function close() { const open = cur !== null; cur = null; pinned = false; near = []; $("card").hidden = true; hot?.remove(); hot = null; if (open) dim(); }
 
 // ----------------------------------------------------------------- table
 const PER = 50;
