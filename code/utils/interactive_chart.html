@@ -235,8 +235,9 @@ function update() {
   const simple = barred.filter(r => T[r.cs].includes("simple random sample")).length;
   $("barnote").textContent = `Bars are 95% intervals. Of the ${num(shown.length)} figures shown, ${num(barred.length - simple)} take theirs from a margin of error or standard error, ` +
     `and ${num(simple)} from the sample size alone, as if the survey were a simple random sample, which is too narrow for a weighted survey. ` +
-    `The other ${num(shown.length - barred.length)} have no bar, because no margin or sample size is recorded for them. An opt-in sample has no margin of error in the strict sense, ` +
-    "so read its bar as the least uncertainty there is. No bar covers differences in wording. Each figure's details say where its bar comes from.";
+    `The other ${num(shown.length - barred.length)} have no bar, because no margin or sample size is recorded for them. ` +
+    "Opt-in samples are not random draws, so their bars show only the variation expected from sample size. They do not cover error from who chooses to join the panel, so the true uncertainty is probably larger. " +
+    "No bar covers differences in wording. Each figure's details say where its bar comes from.";
   draw(); table();
 }
 function draw() {
